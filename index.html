@@ -202,9 +202,7 @@ header{
   animation:popupOpen .25s ease both;
 }
 
-.login-popup.show{
-  display:block;
-}
+.login-popup.show{display:block}
 
 /* SIGNUP DROPDOWN */
 .signup-popup{
@@ -315,7 +313,7 @@ header{
             signupGradient 4s ease infinite;
 }
 
-/* SEPARATE EXTERNAL e-REGISTER BUTTON */
+/* e-REGISTER BUTTON */
 .eregister-btn{
   display:inline-flex;
   align-items:center;
@@ -821,7 +819,7 @@ footer{
     margin-left:0;
   }
 
-  .login-dropdown, .signup-dropdown{flex:1}
+  .login-dropdown,.signup-dropdown{flex:1}
 
   .login-main-btn,
   .signup-btn,
@@ -831,7 +829,7 @@ footer{
     font-size:11px;
   }
 
-  .login-popup, .signup-popup{
+  .login-popup,.signup-popup{
     width:min(320px,92vw);
     right:0;
   }
@@ -904,9 +902,7 @@ footer{
 
     <div class="login-buttons">
 
-      <!-- LOGIN BUTTON AND POPUP -->
       <div class="login-dropdown" id="loginDropdown">
-
         <button
           type="button"
           class="login-main-btn"
@@ -918,10 +914,7 @@ footer{
         </button>
 
         <div class="login-popup" id="loginPopup">
-
-          <div class="login-popup-title">
-            SELECT YOUR LOGIN PORTAL
-          </div>
+          <div class="login-popup-title">SELECT YOUR LOGIN PORTAL</div>
 
           <a href="student-login.html" class="login-panel student-panel">
             <span class="login-panel-icon">🎓</span>
@@ -940,11 +933,9 @@ footer{
             </span>
             <span class="login-panel-arrow">›</span>
           </a>
-
         </div>
       </div>
 
-      <!-- SINGLE BLINKING SIGNUP BUTTON WITH TWO OPTIONS -->
       <div class="signup-dropdown" id="signupDropdown">
         <button
           type="button"
@@ -1055,7 +1046,6 @@ footer{
 
     <div class="hero-card tilt-panel">
       <div class="depth-content">
-
         <h3>🚀 Your Learning Journey Starts Here</h3>
 
         <div class="hero-feature small-3d">
@@ -1089,7 +1079,6 @@ footer{
             <small>Build practical knowledge and confidence.</small>
           </div>
         </div>
-
       </div>
     </div>
 
@@ -1470,6 +1459,7 @@ menuToggle.addEventListener("click",()=>{
   closeSignupPopup();
 });
 
+/* FOOTER YEAR */
 document.getElementById("year").textContent=
   new Date().getFullYear();
 
@@ -1522,8 +1512,6 @@ function updateDailyMessage(){
 }
 
 updateDailyMessage();
-
-/* FIREBASE ANNOUNCEMENTS */
 
 /* FIREBASE ANNOUNCEMENTS */
 
@@ -1615,53 +1603,6 @@ loadAnnouncements();
 // Automatically refresh every 60 seconds
 setInterval(loadAnnouncements,60000);
 
-
-async function loadAnnouncements(){
-  try{
-    const {db}=await import("./firebase-config.js");
-
-    const {
-      collection,getDocs,query,where,orderBy,limit
-    }=await import(
-      "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
-    );
-
-    const q=query(
-      collection(db,"announcements"),
-      where("status","==","published"),
-      orderBy("createdAt","desc"),
-      limit(20)
-    );
-
-    const snapshot=await getDocs(q);
-    const messages=[];
-
-    snapshot.forEach(doc=>{
-      const data=doc.data();
-      const title=data.title||"Notice";
-
-      const body=
-        data.message||
-        data.announcement||
-        data.content||
-        data.text||
-        "";
-
-      messages.push(title+(body?" — "+body:""));
-    });
-
-    showAnnouncements(messages);
-
-  }catch(error){
-    console.error("Announcement loading error:",error);
-
-    showAnnouncements([
-      "Please visit the Announcements page for the latest updates."
-    ]);
-  }
-}
-
-loadAnnouncements();
 
 /* 3D TILT EFFECT */
 if(
