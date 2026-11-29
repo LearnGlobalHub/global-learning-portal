@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b50">
 
-<title>Student Registration | Global Learning Hub</title>
+<title>e-Learning | Global Learning Hub</title>
 
 <style>
 * {
@@ -119,8 +119,9 @@ main {
   inset: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   z-index: 99999;
-  background: #f8faff;
+  background: #ffffff;
 }
 
 .popup.active {
@@ -129,6 +130,7 @@ main {
 }
 
 .popup-header {
+  flex-shrink: 0;
   min-height: 60px;
   padding: 10px 18px;
   background: linear-gradient(120deg,#101b50,#1769e8,#7042e8);
@@ -162,8 +164,8 @@ main {
 .popup-content {
   flex: 1;
   min-height: 0;
-  background: white;
   position: relative;
+  background: white;
 }
 
 .popup-content iframe {
@@ -177,12 +179,13 @@ main {
 .loading {
   position: absolute;
   inset: 0;
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   background: white;
   color: #1769e8;
   font-size: 16px;
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -226,7 +229,7 @@ body.popup-open {
   }
 
   .popup-header h3 {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 </style>
@@ -244,21 +247,24 @@ body.popup-open {
   <div class="heading">
     <h1>e-Learning</h1>
     <p>
-      Register with Global Learning Hub and begin your learning journey.
+      Access the online learning portal of Global Learning Hub.
     </p>
   </div>
 
   <div class="registration-card">
 
-    <h2>Student Registration</h2>
+    <h2>Online Learning Portal</h2>
 
     <p>
       Welcome to Global Learning Hub.<br>
-      Click below to open the student registration form.
+      Click below to open the online portal within this page.
     </p>
 
-    <button class="register-btn" onclick="openRegistration()">
-      Open Student Registration ↗
+    <button
+      type="button"
+      class="register-btn"
+      onclick="openPortal()">
+      Open Learning Portal ↗
     </button>
 
   </div>
@@ -269,17 +275,19 @@ body.popup-open {
   © 2026 Global Learning Hub. All Rights Reserved.
 </footer>
 
-<!-- FULL SCREEN REGISTRATION POPUP -->
+<!-- FULL SCREEN PORTAL POPUP -->
 
-<div class="popup" id="registrationPopup">
+<div class="popup" id="portalPopup">
 
   <div class="popup-header">
 
-    <h3>🌐 Global Learning Hub | Student Registration</h3>
+    <h3>🌐 Global Learning Hub | Online Portal</h3>
 
-    <button class="close-btn"
-      onclick="closeRegistration()"
-      aria-label="Close registration form">
+    <button
+      type="button"
+      class="close-btn"
+      onclick="closePortal()"
+      aria-label="Close portal">
       ×
     </button>
 
@@ -287,13 +295,13 @@ body.popup-open {
 
   <div class="popup-content">
 
-    <div class="loading" id="formLoading">
-      Loading registration form...
+    <div class="loading" id="portalLoading">
+      Loading online portal...
     </div>
 
     <iframe
-      id="registrationFrame"
-      title="Student Registration Form"
+      id="portalFrame"
+      title="Global Learning Hub Online Portal"
       allow="clipboard-write">
     </iframe>
 
@@ -303,43 +311,50 @@ body.popup-open {
 
 <script>
 
-const registrationURL =
-"https://script.google.com/macros/s/AKfycby4ElCaBto8DfEQMDw-PyR7rCN_5DQPkN8EN2Qxk-IiUJaYShCchZSmdAQJZn8wvVlR/exec";
+// LATEST GOOGLE APPS SCRIPT URL
 
-function openRegistration() {
+const portalURL =
+"https://script.google.com/macros/s/AKfycbwfpSD2Vx3LjeMWtDclHTLMFKFoJ9orWjzUMwHQ7g1RjPVYr80r07PJ4z8yuAN7JzZr/exec";
 
-  const popup = document.getElementById("registrationPopup");
-  const frame = document.getElementById("registrationFrame");
-  const loading = document.getElementById("formLoading");
+function openPortal() {
+
+  const popup = document.getElementById("portalPopup");
+  const frame = document.getElementById("portalFrame");
+  const loading = document.getElementById("portalLoading");
 
   popup.classList.add("active");
   document.body.classList.add("popup-open");
 
-  loading.style.display = "flex";
-
-  if (!frame.src || frame.src === "about:blank") {
-    frame.src = registrationURL;
+  if (!frame.getAttribute("src")) {
+    loading.style.display = "flex";
+    frame.src = portalURL;
   }
 
 }
 
-function closeRegistration() {
+function closePortal() {
 
-  const popup = document.getElementById("registrationPopup");
+  document.getElementById("portalPopup")
+    .classList.remove("active");
 
-  popup.classList.remove("active");
   document.body.classList.remove("popup-open");
 
 }
 
-document.getElementById("registrationFrame").addEventListener("load", function() {
-  document.getElementById("formLoading").style.display = "none";
-});
+document.getElementById("portalFrame")
+  .addEventListener("load", function() {
+
+    document.getElementById("portalLoading")
+      .style.display = "none";
+
+  });
 
 document.addEventListener("keydown", function(event) {
+
   if (event.key === "Escape") {
-    closeRegistration();
+    closePortal();
   }
+
 });
 
 </script>
