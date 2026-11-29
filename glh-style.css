@@ -1,0 +1,121 @@
+
+/* =====================================
+   GLOBAL LEARNING HUB
+   COMMON 3D LIGHT GRADIENT DESIGN
+===================================== */
+
+:root {
+  --glh-blue: #dceeff;
+  --glh-purple: #eee4ff;
+  --glh-pink: #ffe5f0;
+  --glh-green: #ddf8ed;
+  --glh-yellow: #fff3d6;
+  --glh-text: #172554;
+}
+
+/* MAIN PANELS */
+.glh-panel {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e5efff,
+    #f0e8ff
+  );
+  border: 1px solid #d6e4ff;
+  border-radius: 18px;
+  padding: 22px;
+  color: var(--glh-text);
+  box-shadow:
+    0 8px 18px rgba(40, 65, 120, 0.12),
+    inset 0 2px 5px rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+}
+
+.glh-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 26px rgba(40,65,120,0.18);
+}
+
+/* INNER CARDS */
+.glh-card {
+  background: linear-gradient(145deg, #ffffff, #eaf2ff);
+  border: 1px solid #dce8ff;
+  border-radius: 15px;
+  padding: 18px;
+  color: #172554;
+  box-shadow:
+    0 5px 12px rgba(40,65,120,0.10),
+    inset 0 1px 4px #ffffff;
+  transition: 0.3s ease;
+}
+
+.glh-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(40,65,120,0.16);
+}
+
+/* 3D GRADIENT BUTTONS */
+.glh-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 1px solid #c8dcff;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #dceaff,
+    #e9ddff
+  );
+  color: #172554;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 #b8cbea,
+    0 8px 14px rgba(40,65,120,0.15);
+  transition: all 0.2s ease;
+}
+
+.glh-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #e8f4ff, #e8dcff);
+}
+
+.glh-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b8cbea;
+}
+
+/* DIFFERENT LIGHT GRADIENT PANELS */
+.glh-blue {
+  background: linear-gradient(135deg, #ffffff, #dceeff);
+}
+
+.glh-purple {
+  background: linear-gradient(135deg, #ffffff, #eee4ff);
+}
+
+.glh-pink {
+  background: linear-gradient(135deg, #ffffff, #ffe5f0);
+}
+
+.glh-green {
+  background: linear-gradient(135deg, #ffffff, #ddf8ed);
+}
+
+.glh-yellow {
+  background: linear-gradient(135deg, #ffffff, #fff3d6);
+}
+
+/* COMMON TEXT */
+.glh-panel h2,
+.glh-panel h3,
+.glh-card h3 {
+  color: #172554;
+}
+
+.glh-panel p,
+.glh-card p {
+  color: #334155;
+  line-height: 1.6;
+}
