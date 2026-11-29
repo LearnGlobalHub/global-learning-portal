@@ -1524,19 +1524,97 @@ function updateDailyMessage(){
 updateDailyMessage();
 
 /* FIREBASE ANNOUNCEMENTS */
+
+/* FIREBASE ANNOUNCEMENTS */
+
 function showAnnouncements(messages){
-  const fallback=
+
+  const fallback =
     "Welcome to Global Learning Hub. Important announcements and notices will appear here.";
 
-  const message=messages.length?
-    messages.join("     ✦     "):fallback;
+  const message = messages.length
+    ? messages.join("     ✦     ")
+    : fallback;
 
-  document.getElementById("announcementContent").textContent=
-    "📢 "+message+"     ✦     ";
+  const first = document.getElementById("announcementContent");
+  const second = document.getElementById("announcementContentClone");
 
-  document.getElementById("announcementContentClone").textContent=
-    "📢 "+message+"     ✦     ";
+  if(first) first.textContent = "📢 " + message + "     ✦     ";
+  if(second) second.textContent = "📢 " + message + "     ✦     ";
 }
+
+async function loadAnnouncements(){
+
+  try{
+
+    const {db} = await import("./firebase-config.js");
+
+    const {
+      collection,
+      getDocs,
+      query,
+      where
+    } = await import(
+      "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+    );
+
+    // Retrieve published announcements only
+    const announcementsQuery = query(
+      collection(db,"announcements"),
+      where("status","==","published")
+    );
+
+    const snapshot = await getDocs(announcementsQuery);
+
+    const announcements = snapshot.docs.map(doc => doc.data());
+
+    // Latest announcements first
+    announcements.sort((a,b) => {
+
+      const dateA =
+        a.createdAt?.toMillis?.() ||
+        a.updatedAt?.toMillis?.() || 0;
+
+      const dateB =
+        b.createdAt?.toMillis?.() ||
+        b.updatedAt?.toMillis?.() || 0;
+
+      return dateB - dateA;
+    });
+
+    const messages = announcements.map(data => {
+
+      const title = data.title || "Notice";
+
+      const body =
+        data.message ||
+        data.announcement ||
+        data.content ||
+        data.text ||
+        "";
+
+      return title + (body ? " — " + body : "");
+    });
+
+    showAnnouncements(messages);
+
+  }catch(error){
+
+    console.error("Announcement loading error:",error);
+
+    showAnnouncements([
+      "Unable to load announcements. Please visit the Announcements page."
+    ]);
+
+  }
+}
+
+// Initial announcement loading
+loadAnnouncements();
+
+// Automatically refresh every 60 seconds
+setInterval(loadAnnouncements,60000);
+
 
 async function loadAnnouncements(){
   try{
