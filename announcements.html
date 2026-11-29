@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Announcements | Global Learning Hub</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#eff6ff,#f5f3ff,#ecfeff);
+  color:#172554;
+  min-height:100vh;
+}
+
+header{
+  background:linear-gradient(120deg,#dbeafe,#ede9fe,#cffafe);
+  padding:25px 16px;
+  text-align:center;
+  border-bottom:1px solid #c7d2fe;
+}
+
+header h1{
+  font-size:27px;
+  font-weight:800;
+  background:linear-gradient(120deg,#1d4ed8,#7c3aed,#0891b2);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+
+header p{color:#475569;margin-top:9px;font-size:14px}
+
+.container{
+  width:min(900px,92%);
+  margin:30px auto;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.topbar h2{font-size:21px}
+
+.back{
+  text-decoration:none;
+  padding:11px 17px;
+  border-radius:10px;
+  background:linear-gradient(120deg,#2563eb,#7c3aed);
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 4px 0 #312e81;
+}
+
+.announcement{
+  background:rgba(255,255,255,.95);
+  border:1px solid #dbeafe;
+  border-left:5px solid #6366f1;
+  border-radius:15px;
+  padding:21px;
+  margin-bottom:17px;
+  box-shadow:0 7px 20px rgba(30,41,59,.08);
+}
+
+.announcement h3{
+  color:#1e40af;
+  font-size:19px;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+
+.announcement p{
+  color:#334155;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.date{
+  margin-top:13px;
+  color:#64748b;
+  font-size:12px;
+}
+
+.state{
+  background:white;
+  padding:25px;
+  text-align:center;
+  border-radius:14px;
+  color:#64748b;
+  box-shadow:0 5px 18px rgba(30,41,59,.06);
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#64748b;
+  font-size:13px;
+}
+
+@media(max-width:500px){
+  header h1{font-size:22px}
+  .announcement{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>GLOBAL LEARNING HUB</h1>
+  <p>Learn Anywhere. Achieve Beyond Limits.</p>
+</header>
+
+<main class="container">
+
+  <div class="topbar">
+    <h2>Latest Announcements</h2>
+    <a class="back" href="index.html">← Back to Home</a>
+  </div>
+
+  <div id="announcementList">
+    <div class="state">Loading announcements...</div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Global Learning Hub. All Rights Reserved.
+</footer>
+
+<script type="module">
+import { db } from "./firebase-config.js";
+
+import {
+  collection,
+  query,
+  where,
+  orderBy,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const list = document.getElementById("announcementList");
+
+function formatDate(value){
+  if(!value) return "Recently published";
+
+  const date = value.toDate
+    ? value.toDate()
+    : new Date(value);
+
+  if(Number.isNaN(date.getTime())) return "Recently published";
+
+  return date.toLocaleString("en-IN",{
+    day:"2-digit",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+async function loadAnnouncements(){
+
+  try{
+
+    const announcementsQuery = query(
+      collection(db,"announcements"),
+      where("status","==","published")
+    );
+
+    const snapshot = await getDocs(announcementsQuery);
+
+    if(snapshot.empty){
+      list.innerHTML =
+        '<div class="state">No announcements available at present.</div>';
+      return;
+    }
+
+    const announcements = snapshot.docs.map(doc=>({
+      id:doc.id,
+      ...doc.data()
+    }));
+
+    announcements.sort((a,b)=>{
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+      return dateB-dateA;
+    });
+
+    list.innerHTML = "";
+
+    announcements.forEach(item=>{
+
+      const card = document.createElement("article");
+      card.className = "announcement";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "Announcement";
+
+      const message = document.createElement("p");
+      message.textContent = item.message || "";
+
+      const date = document.createElement("div");
+      date.className = "date";
+      date.textContent = "Published: " + formatDate(
+        item.updatedAt || item.createdAt
+      );
+
+      card.append(title,message,date);
+      list.appendChild(card);
+
+    });
+
+  }catch(error){
+
+    console.error("Announcement loading error:",error);
+
+    list.innerHTML =
+      '<div class="state">Unable to load announcements. Please try again later.</div>';
+
+  }
+}
+
+loadAnnouncements();
+
+// Refresh announcements periodically.
+setInterval(loadAnnouncements,60000);
+</script>
+
+</body>
+</html>
