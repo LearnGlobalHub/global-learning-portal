@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FF0000">
+
 <title>Student Registration | Global Learning Hub</title>
 
 <style>
@@ -71,19 +73,45 @@ main {
 
 .form-container {
   background: white;
-  padding: 12px;
+  padding: 55px 20px;
   border-radius: 20px;
   box-shadow: 0 12px 40px rgba(37,51,110,.13);
-  overflow: hidden;
+  text-align: center;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-iframe {
-  display: block;
-  width: 100%;
-  height: 1500px;
-  border: none;
-  border-radius: 12px;
-  background: white;
+.form-container h2 {
+  color: #172554;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.form-container p {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.register-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: linear-gradient(120deg,#1769e8,#7042e8);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 30px;
+  box-shadow: 0 7px 20px rgba(23,105,232,.25);
+  transition: .3s;
+}
+
+.register-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(23,105,232,.35);
 }
 
 footer {
@@ -109,11 +137,16 @@ footer {
   }
 
   .form-container {
-    padding: 5px;
+    padding: 40px 15px;
   }
 
-  iframe {
-    height: 1300px;
+  .form-container h2 {
+    font-size: 22px;
+  }
+
+  .register-btn {
+    width: 100%;
+    max-width: 300px;
   }
 }
 </style>
@@ -127,19 +160,33 @@ footer {
 </header>
 
 <main>
+
   <div class="heading">
     <h1>e-Learning</h1>
-    <p>Register with Global Learning Hub and begin your learning journey.</p>
+    <p>
+      Register with Global Learning Hub and begin your learning journey.
+    </p>
   </div>
 
   <div class="form-container">
-    <iframe
-      src="https://script.google.com/macros/s/AKfycby4ElCaBto8DfEQMDw-PyR7rCN_5DQPkN8EN2Qxk-IiUJaYShCchZSmdAQJZn8wvVlR/exec"
-      title="Global Learning Hub Student Registration"
-      loading="lazy"
-      allow="clipboard-write">
-    </iframe>
+
+    <h2>Student Registration</h2>
+
+    <p>
+      Welcome to Global Learning Hub.<br>
+      Click the button below to access the student registration form.
+    </p>
+
+    <a
+      class="register-btn"
+      href="https://script.google.com/macros/s/AKfycby4ElCaBto8DfEQMDw-PyR7rCN_5DQPkN8EN2Qxk-IiUJaYShCchZSmdAQJZn8wvVlR/exec"
+      target="_blank"
+      rel="noopener noreferrer">
+      Open Student Registration ↗
+    </a>
+
   </div>
+
 </main>
 
 <footer>
