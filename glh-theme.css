@@ -1,0 +1,184 @@
+
+/* GLOBAL LEARNING HUB
+   MAROON + GOLD 3D THEME
+   For remaining pages only
+*/
+
+:root {
+  --maroon: #741b32;
+  --deep-maroon: #4b1023;
+  --gold: #e9bd50;
+  --light-gold: #fff0bd;
+  --cream: #fff9e9;
+  --dark-text: #351b22;
+}
+
+/* PAGE BACKGROUND */
+.glh-theme {
+  background: linear-gradient(135deg,#fff9e9,#f8e5ae,#f4dadd);
+  color: var(--dark-text);
+  font-family: Arial, sans-serif;
+}
+
+/* MAIN PANELS */
+.glh-theme .glh-panel {
+  background: linear-gradient(135deg,#fffdf4,#f5dfa0,#f0d8d8);
+  border: 1px solid #d5ae52;
+  border-radius: 18px;
+  padding: 22px;
+  color: var(--dark-text);
+  box-shadow:
+    0 7px 0 #c7a34c,
+    0 12px 22px rgba(75,16,35,.16),
+    inset 0 2px 5px #fff;
+  margin-bottom: 20px;
+}
+
+/* INNER PANELS AND CARDS */
+.glh-theme .glh-card {
+  background: linear-gradient(145deg,#fffef8,#ffeab0,#f3dddd);
+  border: 1px solid #d8b45e;
+  border-radius: 16px;
+  padding: 18px;
+  color: var(--dark-text);
+  box-shadow: 0 6px 14px rgba(75,16,35,.15);
+  transition: .3s ease;
+}
+
+.glh-theme .glh-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 22px rgba(75,16,35,.22);
+}
+
+/* PANEL HEADINGS */
+.glh-theme .glh-heading {
+  background: linear-gradient(135deg,#8c2945,#4b1023);
+  color: #fff5d9;
+  padding: 13px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #d1a443;
+}
+
+/* 3D BUTTONS */
+.glh-theme .glh-btn {
+  display: inline-block;
+  background: linear-gradient(135deg,#922d49,#551326);
+  color: #fff8e8;
+  border: 1px solid #e4bd65;
+  border-radius: 12px;
+  padding: 11px 22px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #3e0d1c,
+              0 8px 15px rgba(75,16,35,.2);
+  transition: .2s ease;
+}
+
+.glh-theme .glh-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+  box-shadow: 0 8px 0 #3e0d1c,
+              0 12px 20px rgba(75,16,35,.2);
+}
+
+.glh-theme .glh-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #3e0d1c;
+}
+
+/* GOLD BUTTON VARIANT */
+.glh-theme .glh-btn-gold {
+  background: linear-gradient(135deg,#fff4c9,#e6b83e);
+  color: #421d24;
+  border: 1px solid #c99b34;
+  box-shadow: 0 5px 0 #bd963b;
+}
+
+/* FORMS */
+.glh-theme input,
+.glh-theme select,
+.glh-theme textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg,#fffefa,#fff2cf);
+  color: #351b22;
+  border: 1px solid #d5b45e;
+  border-radius: 10px;
+  padding: 11px;
+  outline-color: #8c2945;
+  margin-bottom: 12px;
+}
+
+/* TABLES */
+.glh-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffaf0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.glh-theme th {
+  background: linear-gradient(135deg,#842640,#4b1023);
+  color: #fff4d4;
+  padding: 13px;
+}
+
+.glh-theme td {
+  padding: 12px;
+  color: #351b22;
+  border-bottom: 1px solid #ead9ad;
+}
+
+.glh-theme tr:nth-child(even) {
+  background: #fff0c9;
+}
+
+/* DASHBOARD SECTIONS */
+.glh-theme .glh-dashboard {
+  background: linear-gradient(135deg,#fffdf4,#f5dfa0,#f0d8d8);
+  border: 1px solid #d5ae52;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 7px 18px rgba(75,16,35,.14);
+}
+
+/* RESPONSIVE */
+.glh-theme img {
+  max-width: 100%;
+  height: auto;
+}
+
+.glh-theme .glh-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+@media(max-width:900px) {
+  .glh-theme .glh-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  .glh-theme .glh-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .glh-theme .glh-panel,
+  .glh-theme .glh-card {
+    padding: 14px;
+  }
+
+  .glh-theme .glh-btn {
+    max-width: 100%;
+  }
+
+  .glh-theme table {
+    display: block;
+    overflow-x: auto;
+  }
+}
