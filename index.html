@@ -1987,5 +1987,21 @@ body video {
 
 <!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
 
+
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", {
+      scope: "./"
+    })
+    .then(registration => {
+      console.log("Global Learning Hub PWA registered:", registration.scope);
+    })
+    .catch(error => {
+      console.error("PWA registration failed:", error);
+    });
+  });
+}
+</script>
 </body>
 </html>
