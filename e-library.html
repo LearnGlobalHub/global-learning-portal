@@ -260,6 +260,348 @@ footer{
   © 2026 Global Learning Hub | Learn Anywhere. Achieve Beyond Limits.
 </footer>
 
+
+
+  
+<!-- =====================================================
+ GLOBAL LEARNING HUB
+ RANDOM MULTICOLOUR 3D MASTER THEME
+ Paste before </body> in remaining HTML pages only.
+===================================================== -->
+
+<style id="GLH_RANDOM_3D_THEME">
+
+:root {
+  --glh-text: #202044;
+}
+
+/* PAGE BACKGROUND */
+body {
+  background: linear-gradient(
+    135deg,
+    #fffdf2,
+    #edf1ff,
+    #fff0e8,
+    #f5edff
+  ) !important;
+  color: var(--glh-text);
+}
+
+/* INDIVIDUAL 3D PANELS */
+.glh-random-panel {
+  color: #202044 !important;
+  border: 1px solid rgba(70,60,110,.25) !important;
+  border-radius: 17px !important;
+
+  box-shadow:
+    0 6px 0 rgba(50,50,100,.14),
+    0 11px 22px rgba(30,40,90,.15),
+    inset 0 2px 6px rgba(255,255,255,.85) !important;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease !important;
+}
+
+.glh-random-panel:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 0 rgba(50,50,100,.10),
+    0 16px 26px rgba(30,40,90,.20),
+    inset 0 2px 6px rgba(255,255,255,.85) !important;
+}
+
+/* 3D BUTTONS */
+body button,
+body input[type="button"],
+body input[type="submit"],
+body input[type="reset"],
+body .btn,
+body a.btn,
+body .button {
+  background: linear-gradient(
+    135deg,
+    #70234d,
+    #352080,
+    #173b91
+  ) !important;
+
+  color: #ffffff !important;
+  border: 1px solid #e5d5ff !important;
+  border-radius: 11px !important;
+
+  box-shadow:
+    0 5px 0 #25164f,
+    0 8px 15px rgba(30,30,90,.22) !important;
+
+  transition: all .2s ease !important;
+  cursor: pointer;
+}
+
+body button:hover,
+body input[type="button"]:hover,
+body input[type="submit"]:hover,
+body .btn:hover,
+body a.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+body button:active,
+body input[type="submit"]:active,
+body .btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #25164f !important;
+}
+
+/* FORM FIELDS */
+body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body select,
+body textarea {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #f2edff
+  ) !important;
+
+  color: #202044 !important;
+  border: 1px solid #c9b8e9 !important;
+  border-radius: 9px !important;
+  max-width: 100%;
+}
+
+/* TABLES */
+body table {
+  max-width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body th {
+  background: linear-gradient(
+    135deg,
+    #512080,
+    #243b91
+  ) !important;
+
+  color: #ffffff !important;
+  padding: 12px !important;
+}
+
+body td {
+  color: #202044 !important;
+  padding: 10px !important;
+  border-bottom: 1px solid #ddd6ef !important;
+}
+
+body tr:nth-child(even) {
+  background: #f0edff !important;
+}
+
+/* RESPONSIVE IMAGES */
+body img,
+body video {
+  max-width: 100%;
+}
+
+/* MOBILE TABLE SUPPORT */
+@media(max-width:600px) {
+  body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+</style>
+
+<script id="GLH_RANDOM_PANEL_ENGINE">
+(function () {
+  "use strict";
+
+  /* DIFFERENT GRADIENT COLOURS */
+  const gradients = [
+    "linear-gradient(135deg,#d9edff,#80bfff)",
+    "linear-gradient(135deg,#ddffe5,#83dda0)",
+    "linear-gradient(135deg,#f1e0ff,#c39af2)",
+    "linear-gradient(135deg,#fff0ce,#ffbd62)",
+    "linear-gradient(135deg,#d8fbff,#70dce9)",
+    "linear-gradient(135deg,#ffe0f0,#f39ac6)",
+    "linear-gradient(135deg,#fff5c9,#f2d65e)",
+    "linear-gradient(135deg,#e0e4ff,#9daeff)",
+    "linear-gradient(135deg,#ffe4d9,#ffad91)",
+    "linear-gradient(135deg,#dcf5ed,#8bd6c0)",
+    "linear-gradient(135deg,#fce1ff,#e1a3ed)",
+    "linear-gradient(135deg,#e5f0d2,#b7d47b)",
+    "linear-gradient(135deg,#d8e8ff,#8b9eff)",
+    "linear-gradient(135deg,#ffe8bd,#f6b45b)",
+    "linear-gradient(135deg,#e0fff5,#77d8b8)",
+    "linear-gradient(135deg,#f8dfff,#d28de8)",
+    "linear-gradient(135deg,#ffe1e1,#f28d9d)",
+    "linear-gradient(135deg,#e1f6ff,#80cde5)",
+    "linear-gradient(135deg,#f4f0c9,#d5d878)",
+    "linear-gradient(135deg,#e9e0ff,#a99af5)",
+    "linear-gradient(135deg,#ffe9d5,#f5a77c)",
+    "linear-gradient(135deg,#e2ffe0,#a4df7a)",
+    "linear-gradient(135deg,#ffe2f4,#e99acb)",
+    "linear-gradient(135deg,#d9f3f0,#78c9c1)",
+    "linear-gradient(135deg,#fce7ce,#edc078)",
+    "linear-gradient(135deg,#e4e8ff,#9ba7e8)",
+    "linear-gradient(135deg,#f8e2ff,#c69ce8)",
+    "linear-gradient(135deg,#e4ffed,#91d9b0)",
+    "linear-gradient(135deg,#fff0df,#edbd92)",
+    "linear-gradient(135deg,#dceaff,#a1c7f0)"
+  ];
+
+  /* SHUFFLE COLOURS RANDOMLY */
+  function shuffle(array) {
+    const copy = array.slice();
+
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+  }
+
+  let colourPool = shuffle(gradients);
+  let colourIndex = 0;
+
+  const assigned = new WeakSet();
+
+  /* COMMON PANEL SELECTORS */
+  const panelSelector = [
+    ".card",
+    ".panel",
+    ".box",
+    ".course-card",
+    ".dashboard-card",
+    ".stat-card",
+    ".content-card",
+    ".info-card",
+    ".section-card",
+    ".main-panel",
+    ".inner-panel",
+    ".dashboard-section",
+    ".announcement-card",
+    ".exam-card",
+    ".tutor-card",
+    ".profile-card",
+    ".feature-card",
+    ".widget",
+    ".modal-content",
+    ".form-container",
+    "[class*='card']",
+    "[class*='panel']",
+    "[class*='widget']",
+    "[class*='tile']"
+  ].join(",");
+
+  function nextColour() {
+    if (colourIndex >= colourPool.length) {
+      colourPool = shuffle(gradients);
+      colourIndex = 0;
+    }
+
+    return colourPool[colourIndex++];
+  }
+
+  function applyColours(root) {
+    if (!root || !root.querySelectorAll) return;
+
+    const elements = [];
+
+    if (root.matches && root.matches(panelSelector)) {
+      elements.push(root);
+    }
+
+    root.querySelectorAll(panelSelector).forEach(element => {
+      elements.push(element);
+    });
+
+    elements.forEach(panel => {
+
+      if (assigned.has(panel)) return;
+
+      /* PROTECT IMPORTANT WEBSITE ELEMENTS */
+      if (
+        panel.closest("nav, header, footer") ||
+        panel.matches(
+          "button,a,input,select,textarea,form,table,tr,td,th"
+        ) ||
+        panel.classList.contains("no-glh-theme") ||
+        panel.closest(".no-glh-theme")
+      ) return;
+
+      assigned.add(panel);
+
+      const colour = nextColour();
+
+      panel.classList.add("glh-random-panel");
+
+      panel.style.setProperty(
+        "background",
+        colour,
+        "important"
+      );
+
+      panel.style.setProperty(
+        "color",
+        "#202044",
+        "important"
+      );
+
+      panel.style.setProperty(
+        "border-radius",
+        "17px",
+        "important"
+      );
+
+      panel.style.setProperty(
+        "box-shadow",
+        "0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)",
+        "important"
+      );
+
+    });
+  }
+
+  function startTheme() {
+    applyColours(document.body);
+
+    /* SUPPORT PANELS ADDED LATER BY FIREBASE */
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === 1) {
+            applyColours(node);
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      startTheme,
+      { once: true }
+    );
+  } else {
+    startTheme();
+  }
+
+})();
+</script>
+
+<!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
+
 </body>
 </html>
 <link rel="stylesheet" href="glh-style.css">
