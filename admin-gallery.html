@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef2ff">
+<title>Gallery Management | Global Learning Hub</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#fffdf2,#edf1ff,#fff0e8,#f5edff);
+  color:#202044;
+  min-height:100vh;
+}
+
+header{
+  padding:24px 7%;
+  background:linear-gradient(120deg,#dbeafe,#ede9fe,#fce7f3);
+  box-shadow:0 7px 20px #64748b30;
+}
+
+header h1{font-size:26px;margin-bottom:7px}
+header p{color:#334155}
+
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:17px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#172554;
+  background:linear-gradient(145deg,#fff,#dbeafe);
+  padding:11px 16px;
+  border-radius:12px;
+  font-weight:bold;
+  box-shadow:0 4px 10px #64748b30;
+}
+
+main{
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.panel{
+  background:linear-gradient(145deg,#fff,#f0f4ff);
+  padding:26px;
+  border-radius:22px;
+  box-shadow:0 10px 25px #64748b30;
+  margin-bottom:25px;
+}
+
+.panel h2{margin-bottom:18px}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+
+label{font-weight:bold;font-size:14px}
+
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd5e1;
+  border-radius:11px;
+  background:#fff;
+  color:#172554;
+  font-size:15px;
+}
+
+textarea{min-height:90px;resize:vertical}
+
+button{
+  border:0;
+  padding:12px 18px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed,#2563eb);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 12px #64748b35;
+}
+
+button:disabled{opacity:.6;cursor:not-allowed}
+
+.primary-btn{margin-top:20px}
+
+.upload-panel{
+  background:linear-gradient(145deg,#dbeafe,#e0e7ff,#fce7f3);
+  border:1px solid #c7d2fe;
+  border-radius:17px;
+  padding:19px;
+}
+
+.upload-panel h3{margin-bottom:9px}
+.upload-panel p{
+  color:#475569;
+  line-height:1.6;
+  font-size:14px;
+  margin:10px 0;
+}
+
+.message{
+  display:none;
+  padding:13px;
+  margin-top:16px;
+  border-radius:12px;
+  line-height:1.5;
+}
+
+.success{background:#d1fae5;color:#065f46}
+.failure{background:#fee2e2;color:#991b1b}
+
+.gallery-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery-card{
+  padding:17px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#dbeafe,#ede9fe);
+  box-shadow:0 7px 17px #64748b30;
+  overflow-wrap:anywhere;
+}
+
+.gallery-card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:13px;
+  margin-bottom:13px;
+  background:#e2e8f0;
+}
+
+.gallery-card h3{margin-bottom:8px}
+.gallery-card p{line-height:1.6;margin:6px 0;color:#334155}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+
+.actions button{font-size:12px;padding:9px 12px}
+
+.delete-btn{background:linear-gradient(145deg,#ef4444,#be123c)}
+.preview{
+  width:100%;
+  max-height:260px;
+  object-fit:contain;
+  background:#f1f5f9;
+  border-radius:12px;
+  display:none;
+  margin-top:12px;
+}
+
+#loading{text-align:center;padding:50px 15px;font-weight:bold}
+
+.empty{
+  background:linear-gradient(145deg,#fef3c7,#ffedd5);
+  padding:20px;
+  border-radius:14px;
+}
+
+footer{text-align:center;padding:25px;color:#475569}
+
+@media(max-width:650px){
+  header{padding:21px 5%}
+  header h1{font-size:22px}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .panel{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Global Learning Hub</h1>
+  <p>Administrator – Gallery Management</p>
+  <nav>
+    <a href="admin-dashboard.html">Admin Dashboard</a>
+    <a href="gallery.html">Public Gallery</a>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<main>
+
+<div id="loading">Verifying administrator access...</div>
+
+<div id="mainContent" style="display:none">
+
+<section class="panel">
+  <h2>🖼️ Add Gallery Achievement</h2>
+
+  <form id="galleryForm">
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="title">Achievement Title *</label>
+        <input id="title" required placeholder="Example: Student Achievement">
+      </div>
+
+      <div class="field">
+        <label for="category">Category *</label>
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option>Student Achievements</option>
+          <option>Faculty Achievements</option>
+          <option>Events and Celebrations</option>
+          <option>Workshops and Seminars</option>
+          <option>Academic Activities</option>
+          <option>Competitions</option>
+          <option>Campus Activities</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="description">Description</label>
+        <textarea id="description"
+          placeholder="Enter achievement or event details"></textarea>
+      </div>
+
+      <div class="field full">
+        <div class="upload-panel">
+          <h3>☁️ Upload Photograph from Your Computer</h3>
+          <p>
+            Open the existing Google Drive Upload Centre.
+            Upload your photograph and copy its generated link.
+          </p>
+          <button type="button" id="openUploadBtn">
+            Open Google Drive Upload Centre
+          </button>
+          <p>
+            Paste the generated Google Drive link in the field below.
+            The uploaded image must be accessible to public visitors.
+          </p>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label for="imageUrl">Google Drive Image Link *</label>
+        <input id="imageUrl" type="url" required
+          placeholder="Paste Google Drive image link">
+        <img id="imagePreview" class="preview" alt="Gallery image preview">
+      </div>
+
+    </div>
+
+    <button type="submit" class="primary-btn" id="saveBtn">
+      Publish Gallery Entry
+    </button>
+
+    <button type="button" id="cancelBtn" style="display:none;margin-top:20px">
+      Cancel Edit
+    </button>
+
+    <div id="formMessage" class="message"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>📸 Manage Gallery Entries</h2>
+  <div id="galleryLoading">Loading gallery entries...</div>
+  <div id="galleryList" class="gallery-list"></div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  © 2026 Global Learning Hub. All Rights Reserved.
+</footer>
+
+<script type="module">
+import {auth,db} from "./firebase-config.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  collection,getDocs,addDoc,doc,updateDoc,deleteDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const ADMIN_UID="eCDFaDWCPvTDkh6Vz0JYGlQd30c2";
+const ADMIN_EMAIL="jeeclassroom@gmail.com";
+
+const UPLOAD_URL=
+"https://script.google.com/macros/s/AKfycbwpmQiqpVQweAsXb4XBq9A5QzcusZW5fE9yepp9ZkNzyoY-4oktSOSU-1icHNf_hbn0bA/exec";
+
+const loading=document.getElementById("loading");
+const mainContent=document.getElementById("mainContent");
+const form=document.getElementById("galleryForm");
+const saveBtn=document.getElementById("saveBtn");
+const galleryList=document.getElementById("galleryList");
+const galleryLoading=document.getElementById("galleryLoading");
+const formMessage=document.getElementById("formMessage");
+const imageInput=document.getElementById("imageUrl");
+const imagePreview=document.getElementById("imagePreview");
+
+let currentEditId=null;
+
+const galleryRef=collection(db,"gallery");
+
+function showMessage(text,type){
+  formMessage.textContent=text;
+  formMessage.className="message "+type;
+  formMessage.style.display="block";
+}
+
+function resetForm(){
+  form.reset();
+  currentEditId=null;
+  saveBtn.textContent="Publish Gallery Entry";
+  document.getElementById("cancelBtn").style.display="none";
+  imagePreview.style.display="none";
+  imagePreview.removeAttribute("src");
+}
+
+function getImageDisplayUrl(url){
+  try{
+    const parsed=new URL(url);
+    if(parsed.hostname==="drive.google.com"){
+      const id=parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
+        ||parsed.searchParams.get("id");
+      if(id){
+        return "https://drive.google.com/thumbnail?id="
+          +encodeURIComponent(id)+"&sz=w1200";
+      }
+    }
+    return url;
+  }catch{
+    return "";
+  }
+}
+
+imageInput.addEventListener("input",()=>{
+  const url=imageInput.value.trim();
+  const displayUrl=getImageDisplayUrl(url);
+
+  if(!displayUrl){
+    imagePreview.style.display="none";
+    return;
+  }
+
+  imagePreview.onload=()=>imagePreview.style.display="block";
+  imagePreview.onerror=()=>{
+    imagePreview.style.display="none";
+  };
+  imagePreview.src=displayUrl;
+});
+
+document.getElementById("openUploadBtn").addEventListener("click",()=>{
+  window.open(UPLOAD_URL,"_blank","noopener");
+});
+
+function makeImage(url,alt){
+  const img=document.createElement("img");
+  img.src=getImageDisplayUrl(url);
+  img.alt=alt;
+  img.loading="lazy";
+  img.onerror=()=>{
+    img.alt="Image preview unavailable – check Drive sharing permissions";
+    img.style.display="none";
+  };
+  return img;
+}
+
+async function loadGallery(){
+  galleryList.innerHTML="";
+  galleryLoading.textContent="Loading gallery entries...";
+
+  try{
+    const snapshot=await getDocs(galleryRef);
+
+    if(snapshot.empty){
+      galleryLoading.textContent="No gallery entries have been added yet.";
+      return;
+    }
+
+    galleryLoading.textContent="";
+
+    snapshot.forEach(item=>{
+      const data=item.data();
+
+      const card=document.createElement("article");
+      card.className="gallery-card";
+
+      if(data.imageUrl){
+        card.appendChild(makeImage(data.imageUrl,data.title||"Gallery image"));
+      }
+
+      const heading=document.createElement("h3");
+      heading.textContent=data.title||"Untitled";
+
+      const category=document.createElement("p");
+      category.textContent="Category: "+(data.category||"Other");
+
+      const description=document.createElement("p");
+      description.textContent=data.description||"";
+
+      const status=document.createElement("p");
+      status.textContent="Status: "+(data.published?"Published":"Unpublished");
+
+      const actions=document.createElement("div");
+      actions.className="actions";
+
+      const edit=document.createElement("button");
+      edit.textContent="Edit";
+      edit.addEventListener("click",()=>editEntry(item.id,data));
+
+      const toggle=document.createElement("button");
+      toggle.textContent=data.published?"Unpublish":"Publish";
+      toggle.addEventListener("click",()=>toggleEntry(item.id,data.published));
+
+      const remove=document.createElement("button");
+      remove.textContent="Delete";
+      remove.className="delete-btn";
+      remove.addEventListener("click",()=>deleteEntry(item.id));
+
+      actions.append(edit,toggle,remove);
+      card.append(heading,category,description,status,actions);
+      galleryList.appendChild(card);
+    });
+
+  }catch(error){
+    console.error(error);
+    galleryLoading.textContent="Unable to load gallery. Check Firebase permissions.";
+  }
+}
+
+function editEntry(id,data){
+  currentEditId=id;
+
+  document.getElementById("title").value=data.title||"";
+  document.getElementById("category").value=data.category||"";
+  document.getElementById("description").value=data.description||"";
+  imageInput.value=data.imageUrl||"";
+
+  if(data.imageUrl){
+    imagePreview.src=getImageDisplayUrl(data.imageUrl);
+    imagePreview.style.display="block";
+  }
+
+  saveBtn.textContent="Update Gallery Entry";
+  document.getElementById("cancelBtn").style.display="inline-block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function toggleEntry(id,isPublished){
+  try{
+    await updateDoc(doc(db,"gallery",id),{
+      published:!isPublished,
+      updatedAt:serverTimestamp()
+    });
+    await loadGallery();
+    alert("Gallery status updated.");
+  }catch(error){
+    console.error(error);
+    alert("Unable to update status. Check Firebase rules.");
+  }
+}
+
+async function deleteEntry(id){
+  if(!confirm("Are you sure you want to delete this gallery entry?"))return;
+
+  try{
+    await deleteDoc(doc(db,"gallery",id));
+    await loadGallery();
+    alert("Gallery entry deleted.");
+  }catch(error){
+    console.error(error);
+    alert("Unable to delete entry. Check Firebase rules.");
+  }
+}
+
+document.getElementById("cancelBtn").addEventListener("click",resetForm);
+
+form.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+
+  const title=document.getElementById("title").value.trim();
+  const category=document.getElementById("category").value;
+  const description=document.getElementById("description").value.trim();
+  const imageUrl=imageInput.value.trim();
+
+  try{
+    const parsed=new URL(imageUrl);
+    if(!["https:","http:"].includes(parsed.protocol))throw new Error();
+  }catch{
+    showMessage("Please enter a valid image link.","failure");
+    return;
+  }
+
+  if(!title||!category||!imageUrl){
+    showMessage("Please complete all required fields.","failure");
+    return;
+  }
+
+  const data={
+    title,
+    category,
+    description,
+    imageUrl,
+    published:true,
+    updatedAt:serverTimestamp()
+  };
+
+  saveBtn.disabled=true;
+  saveBtn.textContent="Saving...";
+
+  try{
+    if(currentEditId){
+      await updateDoc(doc(db,"gallery",currentEditId),data);
+      showMessage("Gallery entry updated successfully.","success");
+    }else{
+      await addDoc(galleryRef,{
+        ...data,
+        createdAt:serverTimestamp(),
+        createdBy:auth.currentUser.uid
+      });
+      showMessage("Gallery entry published successfully.","success");
+    }
+
+    resetForm();
+    await loadGallery();
+
+  }catch(error){
+    console.error(error);
+    showMessage(error.message||"Unable to save. Check Firebase security rules.","failure");
+  }finally{
+    saveBtn.disabled=false;
+    if(!currentEditId)saveBtn.textContent="Publish Gallery Entry";
+  }
+});
+
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){
+    window.location.replace("admin-login.html");
+    return;
+  }
+
+  if(user.uid!==ADMIN_UID ||
+     user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+    loading.textContent="Access denied. Administrator account required.";
+    return;
+  }
+
+  try{
+    await loadGallery();
+    loading.style.display="none";
+    mainContent.style.display="block";
+  }catch(error){
+    console.error(error);
+    loading.textContent="Unable to load gallery. Please refresh.";
+  }
+});
+</script>
+
+</body>
+</html>
