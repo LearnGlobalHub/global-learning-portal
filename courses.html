@@ -531,5 +531,196 @@ searchInput.addEventListener("input",filterCourses);
 filterCourses();
 </script>
 
+<!-- GLOBAL LEARNING HUB MULTICOLOUR 3D THEME -->
+<style id="glh-multicolour-theme">
+
+/* COLOUR PALETTE */
+:root {
+  --glh-text: #202044;
+  --glh-blue: linear-gradient(135deg,#e1f0ff,#91c9ff);
+  --glh-green: linear-gradient(135deg,#e3ffe9,#8de6a5);
+  --glh-purple: linear-gradient(135deg,#f3e5ff,#c5a0f5);
+  --glh-orange: linear-gradient(135deg,#fff0d4,#ffc36e);
+  --glh-cyan: linear-gradient(135deg,#dcfbff,#83dfea);
+  --glh-pink: linear-gradient(135deg,#ffe6f2,#f6a8ce);
+}
+
+/* PAGE BACKGROUND */
+body {
+  background: linear-gradient(135deg,#fffdf3,#edf1ff,#fff0e8) !important;
+  color: var(--glh-text);
+}
+
+/* AUTOMATIC PANEL DETECTION */
+body :is(
+  .card,.panel,.box,.course-card,.dashboard-card,
+  .stat-card,.content-card,.info-card,.section-card,
+  .main-panel,.inner-panel,.dashboard-section,
+  .announcement-card,.exam-card,.tutor-card,
+  .profile-card,.feature-card,.widget,
+  [class*="card"],[class*="panel"]
+):not(button):not(.no-glh-theme) {
+  border: 1px solid rgba(70,70,130,.20) !important;
+  border-radius: 16px !important;
+  color: #202044 !important;
+  box-shadow:
+    0 6px 0 rgba(40,50,100,.12),
+    0 10px 20px rgba(30,40,90,.13),
+    inset 0 2px 5px rgba(255,255,255,.8) !important;
+  transition: transform .25s ease,box-shadow .25s ease;
+}
+
+/* DIFFERENT COLOUR FOR EACH PANEL */
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):nth-child(6n+1) {
+  background: var(--glh-blue) !important;
+}
+
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):nth-child(6n+2) {
+  background: var(--glh-green) !important;
+}
+
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):nth-child(6n+3) {
+  background: var(--glh-purple) !important;
+}
+
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):nth-child(6n+4) {
+  background: var(--glh-orange) !important;
+}
+
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):nth-child(6n+5) {
+  background: var(--glh-cyan) !important;
+}
+
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):nth-child(6n+6) {
+  background: var(--glh-pink) !important;
+}
+
+/* 3D HOVER */
+body :is(.card,.panel,.course-card,.dashboard-card,
+.stat-card,.content-card,.info-card,.section-card,
+[class*="card"],[class*="panel"]):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(30,40,90,.20) !important;
+}
+
+/* COLOURFUL 3D BUTTONS */
+body button,
+body input[type="button"],
+body input[type="submit"],
+body input[type="reset"],
+body .btn,
+body a.btn,
+body .button {
+  background: linear-gradient(135deg,#263caa,#7028b5) !important;
+  color: white !important;
+  border: 1px solid #d9c8ff !important;
+  border-radius: 11px !important;
+  box-shadow: 0 5px 0 #30236f,
+              0 8px 15px rgba(30,30,90,.2) !important;
+  transition: all .2s ease !important;
+  cursor: pointer;
+}
+
+body button:hover,
+body input[type="submit"]:hover,
+body .btn:hover,
+body a.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+body button:active,
+body input[type="submit"]:active {
+  transform: translateY(2px);
+}
+
+/* MAROON BUTTON OPTION */
+.glh-maroon-btn {
+  background: linear-gradient(135deg,#a52d50,#541326) !important;
+  color: white !important;
+}
+
+/* GOLD BUTTON OPTION */
+.glh-gold-btn {
+  background: linear-gradient(135deg,#fff0a8,#e9b52f) !important;
+  color: #38230b !important;
+}
+
+/* FORMS */
+body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body select,body textarea {
+  background: linear-gradient(135deg,#ffffff,#f5f0ff) !important;
+  color: #202044 !important;
+  border: 1px solid #c8b9e8 !important;
+  border-radius: 9px !important;
+  max-width: 100%;
+}
+
+/* TABLES */
+body table {
+  max-width: 100%;
+  border-collapse: collapse;
+  background: #fff !important;
+}
+
+body th {
+  background: linear-gradient(135deg,#512080,#243b91) !important;
+  color: white !important;
+  padding: 12px !important;
+}
+
+body td {
+  color: #202044 !important;
+  border-bottom: 1px solid #ddd6ef !important;
+  padding: 10px !important;
+}
+
+body tr:nth-child(even) {
+  background: #f0edff !important;
+}
+
+/* RESPONSIVE */
+body img,body video {
+  max-width: 100%;
+}
+
+@media(max-width:900px) {
+  .dashboard-grid,.course-grid,.card-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+@media(max-width:600px) {
+  .dashboard-grid,.course-grid,.card-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* PRESERVE ORIGINAL DESIGN WHERE REQUIRED */
+.no-glh-theme {
+  background: unset !important;
+  box-shadow: none !important;
+}
+
+</style>
+<!-- END GLH MULTICOLOUR 3D THEME -->
+
 </body>
 </html>
