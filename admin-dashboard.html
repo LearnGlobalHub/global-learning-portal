@@ -24,6 +24,7 @@ main{max-width:1200px;margin:28px auto;padding:0 18px}
 .manage-card{display:block;text-decoration:none;color:#fff;padding:23px;border-radius:18px;min-height:135px;background:linear-gradient(135deg,#2563eb,#4f46e5,#7c3aed);box-shadow:0 10px 22px #3730a344;transition:.2s}
 .manage-card:nth-child(2){background:linear-gradient(135deg,#0f766e,#0891b2,#2563eb)}
 .manage-card:nth-child(3){background:linear-gradient(135deg,#9333ea,#6d28d9,#4338ca)}
+.manage-card:nth-child(4){background:linear-gradient(135deg,#be185d,#7c3aed,#2563eb)}
 .manage-card:hover{transform:translateY(-4px)}
 .manage-card h3{font-size:18px;margin-bottom:10px}
 .manage-card p{font-size:13px;line-height:1.5;opacity:.95}
@@ -73,18 +74,28 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:30px 10px}
 
   <h2 class="section-title">Management Centre</h2>
   <section class="management">
+
     <a class="manage-card" href="admin-study-materials.html">
       <h3>Study Materials Management</h3>
       <p>Upload and manage study materials for students.</p>
     </a>
+
     <a class="manage-card" href="#enrollments">
       <h3>Student Enrolment Management</h3>
       <p>View, approve and reject student course enrolment requests.</p>
     </a>
+
     <a class="manage-card" href="admin-announcements.html">
       <h3>Announcement Management</h3>
       <p>Create, edit, publish and manage website announcements.</p>
     </a>
+
+    <!-- NEW: GALLERY AND 3D IMAGE MANAGEMENT -->
+    <a class="manage-card" href="admin-gallery.html">
+      <h3>Gallery & 3D Image Management</h3>
+      <p>Upload Achievement Gallery photographs and manage transparent 3D images for every portal page and panel.</p>
+    </a>
+
   </section>
 
   <h2 class="section-title">Enrolment Statistics</h2>
@@ -294,6 +305,7 @@ body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),body 
 body img,body video{max-width:100%}
 @media(max-width:600px){body table{display:block;overflow-x:auto}}
 </style>
+
 <script id="GLH_RANDOM_PANEL_ENGINE">
 (()=>{
 "use strict";
