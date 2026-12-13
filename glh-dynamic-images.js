@@ -1,24 +1,29 @@
- 
+
 /*
  GLOBAL LEARNING HUB
- DYNAMIC + MANUAL EDUCATION IMAGE DISPLAY
- Version: 2.0
+ DYNAMIC TRANSPARENT EDUCATION IMAGES
+ Version: 3.0
 */
 
 (() => {
   "use strict";
 
-  const script = document.currentScript;
+  const script =
+    document.currentScript ||
+    document.querySelector('script[src*="glh-dynamic-images.js"]');
 
-  if (!script) return;
+  if (!script) {
+    console.warn("GLH image script was not found.");
+    return;
+  }
 
+  // Resolve all paths from the actual script location.
+  const scriptURL = new URL(script.src, document.baseURI);
+  const siteRoot = new URL("./", scriptURL);
   const configURL = new URL(
-    "./data/education-images.json",
-    script.src
-  ).href;
-
-  // Resolve image paths from the website root.
-  const siteRoot = new URL("../", configURL);
+    "data/education-images.json",
+    siteRoot
+  );
 
   const states = new Map();
   let config = null;
@@ -38,12 +43,10 @@
   function getState(key, group) {
     if (!states.has(key)) {
       states.set(key, {
-        index: Math.max(
-          0,
-          Number(group.selectedIndex) || 0
-        ),
+        index: Number(group.selectedIndex) || 0,
         paused: false,
-        timer: null
+        timer: null,
+        controls: new Set()
       });
     }
 
@@ -51,12 +54,54 @@
   }
 
   function getImageURL(image) {
+    if (!image || !image.src) return "";
+
     return new URL(image.src, siteRoot).href;
   }
 
-  function showImage(element, group, state) {
-    if (!group.images || !group.images.length) return;
+  function updateControls(state, group) {
+    state.controls.forEach(controls => {
+      const counter = controls.querySelector(
+        ".glh-image-counter"
+      );
 
+      const toggle = controls.querySelector(
+        '[data-action="toggle"]'
+      );
+
+      if (counter) {
+        counter.textContent =
+          `${state.index + 1} / ${group.images.length}`;
+      }
+
+      if (toggle && group.mode === "automatic") {
+        toggle.hidden = false;
+        toggle.textContent = state.paused ? "▶" : "Ⅱ";
+
+        toggle.setAttribute(
+          "aria-label",
+          state.paused
+            ? "Resume automatic rotation"
+            : "Pause automatic rotation"
+        );
+      } else if (toggle) {
+        toggle.hidden = true;
+      }
+    });
+  }
+
+  function showGroup(key) {
+    const group = getGroup(key);
+
+    if (
+      !group ||
+      !Array.isArray(group.images) ||
+      group.images.length === 0
+    ) {
+      return;
+    }
+
+    const state = getState(key, group);
     const total = group.images.length;
 
     state.index = ((state.index % total) + total) % total;
@@ -64,50 +109,92 @@
     const image = group.images[state.index];
     const imageURL = getImageURL(image);
 
-    if (element.tagName === "IMG") {
-      element.src = imageURL;
-      element.alt = image.alt || "Learning illustration";
-    } else {
-      element.style.backgroundImage =
-        `url(${JSON.stringify(imageURL)})`;
-
-      element.style.backgroundSize = "contain";
-      element.style.backgroundPosition = "center";
-      element.style.backgroundRepeat = "no-repeat";
-    }
-
-    element.dataset.glhCurrentImage = String(state.index);
-  }
-
-  function showGroup(key) {
-    const group = getGroup(key);
-
-    if (!group || !Array.isArray(group.images)) return;
-
-    const state = getState(key, group);
+    if (!imageURL) return;
 
     document
       .querySelectorAll("[data-glh-image]")
       .forEach(element => {
-        if (element.getAttribute("data-glh-image") === key) {
-          showImage(element, group, state);
+        if (
+          element.getAttribute("data-glh-image") !== key
+        ) {
+          return;
         }
+
+        if (element.tagName === "IMG") {
+          element.src = imageURL;
+          element.alt =
+            image.alt || "Global Learning Hub illustration";
+        } else {
+          element.style.backgroundImage =
+            `url("${imageURL}")`;
+
+          element.style.backgroundSize = "contain";
+          element.style.backgroundPosition = "center";
+          element.style.backgroundRepeat = "no-repeat";
+        }
+
+        element.dataset.glhCurrentImage =
+          String(state.index);
       });
+
+    updateControls(state, group);
+  }
+
+  function addControlStyle() {
+    if (document.getElementById("glh-image-controls-style")) {
+      return;
+    }
+
+    const style = document.createElement("style");
+    style.id = "glh-image-controls-style";
+
+    style.textContent = `
+      .glh-image-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 10px auto;
+        flex-wrap: wrap;
+      }
+
+      .glh-image-controls button {
+        min-width: 36px;
+        min-height: 34px;
+        padding: 5px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #172554;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .glh-image-controls button:hover {
+        background: #e0e7ff;
+      }
+
+      .glh-image-counter {
+        font: 13px Arial, sans-serif;
+        color: #475569;
+      }
+    `;
+
+    document.head.appendChild(style);
   }
 
   function addControls(element, key, group, state) {
     if (element.dataset.glhControlsAdded === "true") return;
 
-    const controlsRequested =
+    const requested =
       group.controls === true ||
       element.dataset.glhControls === "true";
 
-    if (!controlsRequested || group.images.length < 2) return;
+    if (!requested || group.images.length < 2) return;
 
-    element.dataset.glhControlsAdded = "true";
+    addControlStyle();
 
     const controls = document.createElement("div");
-
     controls.className = "glh-image-controls";
 
     controls.innerHTML = `
@@ -120,113 +207,49 @@
         aria-label="Next image">›</button>
 
       <button type="button" data-action="toggle"
-        aria-label="Pause automatic rotation"></button>
+        aria-label="Pause automatic rotation">Ⅱ</button>
     `;
-
-    const style = document.createElement("style");
-
-    style.textContent = `
-      .glh-image-controls {
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        gap:10px;
-        margin:10px auto;
-        flex-wrap:wrap;
-      }
-
-      .glh-image-controls button {
-        min-width:36px;
-        min-height:34px;
-        padding:5px 12px;
-        border:1px solid #cbd5e1;
-        border-radius:9px;
-        background:#ffffff;
-        color:#172554;
-        font-size:19px;
-        cursor:pointer;
-      }
-
-      .glh-image-controls button:hover {
-        background:#e0e7ff;
-      }
-
-      .glh-image-counter {
-        font:13px Arial,sans-serif;
-        color:#475569;
-      }
-    `;
-
-    if (!document.getElementById("glh-image-controls-style")) {
-      style.id = "glh-image-controls-style";
-      document.head.appendChild(style);
-    }
 
     element.insertAdjacentElement("afterend", controls);
+    element.dataset.glhControlsAdded = "true";
 
-    const previous = controls.querySelector(
-      '[data-action="previous"]'
-    );
+    state.controls.add(controls);
 
-    const next = controls.querySelector(
-      '[data-action="next"]'
-    );
+    controls.addEventListener("click", event => {
+      const button = event.target.closest("button");
 
-    const toggle = controls.querySelector(
-      '[data-action="toggle"]'
-    );
+      if (!button) return;
 
-    const counter = controls.querySelector(
-      ".glh-image-counter"
-    );
+      const action = button.dataset.action;
 
-    function updateControls() {
-      counter.textContent =
-        `${state.index + 1} / ${group.images.length}`;
-
-      if (group.mode === "automatic") {
-        toggle.hidden = false;
-        toggle.textContent = state.paused ? "▶" : "Ⅱ";
-        toggle.setAttribute(
-          "aria-label",
-          state.paused
-            ? "Resume automatic rotation"
-            : "Pause automatic rotation"
-        );
-      } else {
-        toggle.hidden = true;
+      if (action === "previous") {
+        state.index--;
+        state.paused = true;
+        showGroup(key);
       }
-    }
 
-    previous.addEventListener("click", () => {
-      state.index--;
-      state.paused = true;
+      if (action === "next") {
+        state.index++;
+        state.paused = true;
+        showGroup(key);
+      }
 
-      showGroup(key);
-      updateControls();
+      if (action === "toggle") {
+        state.paused = !state.paused;
+        updateControls(state, group);
+      }
     });
 
-    next.addEventListener("click", () => {
-      state.index++;
-      state.paused = true;
-
-      showGroup(key);
-      updateControls();
-    });
-
-    toggle.addEventListener("click", () => {
-      state.paused = !state.paused;
-
-      updateControls();
-    });
-
-    updateControls();
-
-    state.updateControls = updateControls;
+    updateControls(state, group);
   }
 
   function initializeGroup(key, elements, group) {
-    if (!group.images || !group.images.length) return;
+    if (
+      !Array.isArray(group.images) ||
+      group.images.length === 0
+    ) {
+      return;
+    }
 
     const state = getState(key, group);
 
@@ -236,7 +259,17 @@
       addControls(element, key, group, state);
     });
 
-    if (group.mode !== "automatic") return;
+    if (state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+
+    if (
+      group.mode !== "automatic" ||
+      group.images.length < 2
+    ) {
+      return;
+    }
 
     const interval = Math.max(
       2000,
@@ -245,80 +278,65 @@
       7000
     );
 
-    if (state.timer) {
-      clearInterval(state.timer);
-    }
+    state.timer = window.setInterval(() => {
+      if (state.paused) return;
 
-    if (group.images.length > 1) {
-      state.timer = window.setInterval(() => {
-        if (state.paused) return;
-
-        state.index++;
-
-        showGroup(key);
-
-        if (state.updateControls) {
-          state.updateControls();
-        }
-      }, interval);
-    }
+      state.index++;
+      showGroup(key);
+    }, interval);
   }
 
   async function initialize() {
     try {
-      const response = await fetch(
-        configURL,
-        { cache: "no-cache" }
-      );
+      const response = await fetch(configURL.href, {
+        cache: "no-cache"
+      });
 
       if (!response.ok) {
         throw new Error(
-          "Image configuration not found"
+          `Image configuration could not be loaded (${response.status}).`
         );
       }
 
       config = await response.json();
 
       if (!Array.isArray(config.groups)) {
-        throw new Error(
-          "Invalid image configuration"
-        );
+        throw new Error("Invalid education-images.json format.");
       }
-
-      const elements = [
-        ...document.querySelectorAll("[data-glh-image]")
-      ];
 
       const groupedElements = new Map();
 
-      elements.forEach(element => {
-        const key = element.getAttribute("data-glh-image");
+      document
+        .querySelectorAll("[data-glh-image]")
+        .forEach(element => {
+          const key = element.getAttribute("data-glh-image");
 
-        if (!key) return;
+          if (!key) return;
 
-        if (!groupedElements.has(key)) {
-          groupedElements.set(key, []);
-        }
+          if (!groupedElements.has(key)) {
+            groupedElements.set(key, []);
+          }
 
-        groupedElements.get(key).push(element);
-      });
+          groupedElements.get(key).push(element);
+        });
 
-      groupedElements.forEach((groupElements, key) => {
+      groupedElements.forEach((elements, key) => {
         const group = getGroup(key);
 
         if (group) {
-          initializeGroup(key, groupElements, group);
+          initializeGroup(key, elements, group);
         }
       });
 
       console.log(
-        "Global Learning Hub image system loaded."
+        "Global Learning Hub dynamic image system loaded.",
+        configURL.href
       );
 
     } catch (error) {
       console.warn(
         "Global Learning Hub image system:",
-        error.message
+        error
       );
     }
   }
