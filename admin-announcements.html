@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102347">
+<title>Announcement Management | Global Learning Hub</title>
+
+<style>
+:root{
+  --navy:#102347;
+  --blue:#2563eb;
+  --text:#172b4d;
+  --muted:#64748b;
+  --bg:#f4f7fc;
+  --border:#e2e8f0;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+}
+button,a,input,textarea,select{font:inherit}
+.topbar{
+  background:linear-gradient(110deg,#102347,#173b70);
+  color:white;padding:19px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:14px;flex-wrap:wrap;
+  box-shadow:0 5px 20px #10234722;
+}
+.brand h1{font-size:22px}
+.brand p{font-size:12px;color:#cbd5e1;margin-top:5px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.top-actions a,.top-actions button{
+  padding:10px 14px;border-radius:8px;
+  font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;
+}
+.back-link{
+  color:white;background:#ffffff12;
+  border:1px solid #ffffff40;
+}
+.logout{
+  background:white;color:#991b1b;border:0;
+}
+.container{max-width:1100px;width:94%;margin:27px auto}
+.page-intro{margin-bottom:20px}
+.page-intro h2{font-size:21px;margin-bottom:7px}
+.page-intro p{font-size:13px;line-height:1.6;color:var(--muted)}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:22px;margin-bottom:18px;
+  box-shadow:0 4px 16px #10234708;
+}
+.panel-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:17px;
+}
+.panel h2{font-size:17px;color:#18345e}
+.panel-description{
+  font-size:12px;color:var(--muted);
+  line-height:1.6;margin-top:8px;
+}
+label{
+  display:block;font-size:12px;font-weight:bold;
+  color:#334155;margin:15px 0 7px;
+}
+input,textarea,select{
+  width:100%;padding:12px 13px;
+  border:1px solid #cbd5e1;border-radius:8px;
+  background:white;color:var(--text);
+  font-size:13px;outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#6094ef;
+  box-shadow:0 0 0 3px #dbeafe;
+}
+textarea{min-height:125px;resize:vertical;line-height:1.6}
+.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.btn{
+  border:0;border-radius:8px;padding:10px 15px;
+  font-size:12px;font-weight:bold;cursor:pointer;
+  text-decoration:none;display:inline-block;
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:#2563eb;color:white}
+.secondary{background:#eaf0f8;color:#334155}
+.publish{background:#dcfce7;color:#166534}
+.unpublish{background:#fff7e6;color:#92400e}
+.delete{background:#fee2e2;color:#991b1b}
+.edit{background:#dbeafe;color:#1d4ed8}
+.notice{
+  display:none;padding:12px 14px;border-radius:9px;
+  margin-bottom:15px;font-size:13px;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.notice.error{display:block;background:#fee2e2;color:#991b1b}
+.notice.success{display:block;background:#dcfce7;color:#166534}
+.notice.info{display:block;background:#eff6ff;color:#1d4ed8}
+.announcement{
+  border:1px solid var(--border);border-radius:11px;
+  padding:17px;margin-top:12px;background:white;
+}
+.announcement h3{font-size:15px;color:#18345e;margin-bottom:9px}
+.announcement p{
+  font-size:13px;line-height:1.7;color:#475569;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.meta{font-size:11px;color:var(--muted);margin-top:10px}
+.status{
+  display:inline-block;border-radius:20px;
+  padding:5px 10px;font-size:10px;font-weight:bold;
+  margin-top:10px;
+}
+.status.published{background:#dcfce7;color:#166534}
+.status.draft{background:#f1f5f9;color:#475569}
+.empty{
+  padding:24px;text-align:center;color:var(--muted);
+  font-size:13px;background:#f8fafc;border-radius:10px;
+  margin-top:12px;
+}
+#adminArea{display:none}
+footer{
+  text-align:center;color:#94a3b8;
+  padding:25px 10px;font-size:12px;
+}
+button:focus-visible,a:focus-visible{
+  outline:3px solid #93c5fd;outline-offset:3px;
+}
+@media(max-width:600px){
+  .topbar{padding:17px}
+  .brand h1{font-size:20px}
+  .container{margin:19px auto}
+  .panel{padding:16px}
+  .button-row .btn{flex:1 1 auto;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Global Learning Hub</h1>
+    <p>Announcement Management Centre</p>
+  </div>
+
+  <div class="top-actions">
+    <a href="admin-dashboard.html" class="back-link">← Dashboard</a>
+    <button type="button" class="logout" id="logoutButton">Sign Out</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="page-intro">
+    <h2>Announcement Management</h2>
+    <p>Create and manage announcements for the Global Learning Hub website.</p>
+  </section>
+
+  <section class="panel" id="loginMessage">
+    <h2>Administrator Login Required</h2>
+    <p class="panel-description" id="loginText">
+      Please sign in using your authorised administrator account.
+    </p>
+    <div class="button-row">
+      <a class="btn primary" href="admin-login.html">Go to Admin Login</a>
+    </div>
+  </section>
+
+  <div id="adminArea">
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2 id="formHeading">Create New Announcement</h2>
+      </div>
+
+      <div id="messageBox" class="notice" role="status" aria-live="polite"></div>
+
+      <form id="announcementForm">
+
+        <label for="announcementTitle">Announcement Title</label>
+        <input
+          type="text"
+          id="announcementTitle"
+          maxlength="120"
+          placeholder="Enter announcement title"
+          required>
+
+        <label for="announcementMessage">Announcement Message</label>
+        <textarea
+          id="announcementMessage"
+          maxlength="1500"
+          placeholder="Enter announcement details"
+          required></textarea>
+
+        <label for="announcementStatus">Publication Status</label>
+        <select id="announcementStatus">
+          <option value="draft">Save as Draft</option>
+          <option value="published">Publish Announcement</option>
+        </select>
+
+        <div class="button-row">
+          <button type="submit" class="btn primary" id="saveButton">
+            Save Announcement
+          </button>
+
+          <button type="button" class="btn secondary"
+            id="cancelButton" style="display:none">
+            Cancel Edit
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Manage Announcements</h2>
+        <button type="button" class="btn secondary" id="refreshButton">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <p class="panel-description">
+        Published announcements can be displayed on the homepage.
+        Draft announcements remain hidden from visitors.
+      </p>
+
+      <div id="announcementList">
+        <div class="empty">Loading announcements...</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Administrator Account</h2>
+      <p class="panel-description" id="adminEmail"></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>© 2026 Global Learning Hub | Administrator Centre</footer>
+
+<script type="module">
+import {auth,db} from "./firebase-config.js";
+
+import {
+  onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  collection,addDoc,getDocs,doc,updateDoc,
+  deleteDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const ADMIN_UID="eCDFaDWCPvTDkh6Vz0JYGlQd30c2";
+const ADMIN_EMAIL="jeeclassroom@gmail.com";
+
+const loginMessage=document.getElementById("loginMessage");
+const loginText=document.getElementById("loginText");
+const adminArea=document.getElementById("adminArea");
+const form=document.getElementById("announcementForm");
+const titleInput=document.getElementById("announcementTitle");
+const messageInput=document.getElementById("announcementMessage");
+const statusInput=document.getElementById("announcementStatus");
+const saveButton=document.getElementById("saveButton");
+const cancelButton=document.getElementById("cancelButton");
+const list=document.getElementById("announcementList");
+const messageBox=document.getElementById("messageBox");
+
+let currentAdmin=null;
+let editingId=null;
+let saving=false;
+
+function showMessage(message,type="info"){
+  messageBox.textContent=message;
+  messageBox.className="notice "+type;
+}
+
+function clearMessage(){
+  messageBox.textContent="";
+  messageBox.className="notice";
+}
+
+function escapeHTML(value=""){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function resetForm(){
+  form.reset();
+  editingId=null;
+  saveButton.textContent="Save Announcement";
+  cancelButton.style.display="none";
+  document.getElementById("formHeading").textContent="Create New Announcement";
+  clearMessage();
+}
+
+function formatDate(timestamp){
+  if(!timestamp||!timestamp.toDate)return "Date not available";
+  return timestamp.toDate().toLocaleString("en-IN",{
+    timeZone:"Asia/Kolkata",
+    dateStyle:"medium",
+    timeStyle:"short"
+  });
+}
+
+/* VERIFY ADMINISTRATOR */
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    window.location.replace("admin-login.html");
+    return;
+  }
+
+  const isAdmin=
+    user.uid===ADMIN_UID &&
+    user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase() &&
+    sessionStorage.getItem("glh_admin_verified")==="true";
+
+  if(!isAdmin){
+    adminArea.style.display="none";
+    loginMessage.style.display="block";
+    loginText.textContent="Access denied. Please sign in using the authorised administrator account.";
+    sessionStorage.removeItem("glh_admin_verified");
+    await signOut(auth);
+    window.location.replace("admin-login.html");
+    return;
+  }
+
+  currentAdmin=user;
+  loginMessage.style.display="none";
+  adminArea.style.display="block";
+
+  document.getElementById("adminEmail").textContent=
+    "Signed in as: "+user.email;
+
+  await loadAnnouncements();
+});
+
+/* SAVE OR UPDATE */
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!currentAdmin||saving)return;
+
+  const title=titleInput.value.trim();
+  const message=messageInput.value.trim();
+  const status=statusInput.value;
+
+  if(!title||!message){
+    showMessage("Please enter both the announcement title and message.","error");
+    return;
+  }
+
+  if(!["draft","published"].includes(status)){
+    showMessage("Please select a valid publication status.","error");
+    return;
+  }
+
+  const wasEditing=Boolean(editingId);
+  const targetId=editingId;
+
+  saving=true;
+  saveButton.disabled=true;
+  cancelButton.disabled=true;
+  saveButton.textContent="Saving...";
+
+  try{
+    const data={
+      title,
+      message,
+      status,
+      updatedAt:serverTimestamp()
+    };
+
+    if(wasEditing){
+      await updateDoc(doc(db,"announcements",targetId),data);
+    }else{
+      data.createdAt=serverTimestamp();
+      await addDoc(collection(db,"announcements"),data);
+    }
+
+    resetForm();
+
+    showMessage(
+      wasEditing
+        ?"Announcement updated successfully."
+        :"Announcement saved successfully.",
+      "success"
+    );
+
+    await loadAnnouncements();
+
+  }catch(error){
+    console.error(error);
+    showMessage("Unable to save announcement: "+error.message,"error");
+
+  }finally{
+    saving=false;
+    saveButton.disabled=false;
+    cancelButton.disabled=false;
+    saveButton.textContent=editingId
+      ?"Update Announcement"
+      :"Save Announcement";
+  }
+});
+
+/* LOAD ANNOUNCEMENTS */
+async function loadAnnouncements(){
+  if(!currentAdmin)return;
+
+  list.innerHTML='<div class="empty">Loading announcements...</div>';
+
+  try{
+    const snapshot=await getDocs(collection(db,"announcements"));
+
+    const items=snapshot.docs.map(item=>({
+      id:item.id,
+      ...item.data()
+    }));
+
+    items.sort((a,b)=>
+      (b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)
+    );
+
+    if(items.length===0){
+      list.innerHTML='<div class="empty">No announcements created yet.</div>';
+      return;
+    }
+
+    list.innerHTML="";
+
+    items.forEach(item=>{
+      const card=document.createElement("article");
+      card.className="announcement";
+
+      const published=item.status==="published";
+
+      card.innerHTML=`
+        <h3>${escapeHTML(item.title||"Untitled")}</h3>
+        <p>${escapeHTML(item.message||"")}</p>
+        <span class="status ${published?"published":"draft"}">
+          ${published?"PUBLISHED":"DRAFT"}
+        </span>
+        <div class="meta">
+          Created: ${escapeHTML(formatDate(item.createdAt))}
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn edit" data-action="edit">Edit</button>
+          <button type="button"
+            class="btn ${published?"unpublish":"publish"}"
+            data-action="toggle">
+            ${published?"Unpublish":"Publish"}
+          </button>
+          <button type="button" class="btn delete" data-action="delete">Delete</button>
+        </div>
+      `;
+
+      card.querySelector('[data-action="edit"]').addEventListener(
+        "click",()=>editAnnouncement(item)
+      );
+
+      card.querySelector('[data-action="toggle"]').addEventListener(
+        "click",()=>togglePublication(item)
+      );
+
+      card.querySelector('[data-action="delete"]').addEventListener(
+        "click",()=>removeAnnouncement(item)
+      );
+
+      list.appendChild(card);
+    });
+
+  }catch(error){
+    console.error(error);
+    list.innerHTML=
+      '<div class="empty">Could not load announcements. Please check Firestore security rules and try again.</div>';
+  }
+}
+
+/* EDIT */
+function editAnnouncement(item){
+  if(saving)return;
+
+  editingId=item.id;
+  titleInput.value=item.title||"";
+  messageInput.value=item.message||"";
+  statusInput.value=item.status==="published"?"published":"draft";
+
+  saveButton.textContent="Update Announcement";
+  cancelButton.style.display="inline-block";
+  document.getElementById("formHeading").textContent="Edit Announcement";
+
+  clearMessage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* PUBLISH / UNPUBLISH */
+async function togglePublication(item){
+  if(!currentAdmin||saving)return;
+
+  const newStatus=item.status==="published"?"draft":"published";
+
+  const confirmed=window.confirm(
+    newStatus==="published"
+      ?"Publish this announcement?"
+      :"Unpublish this announcement?"
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await updateDoc(doc(db,"announcements",item.id),{
+      status:newStatus,
+      updatedAt:serverTimestamp()
+    });
+
+    showMessage(
+      newStatus==="published"
+        ?"Announcement published successfully."
+        :"Announcement unpublished successfully.",
+      "success"
+    );
+
+    await loadAnnouncements();
+
+  }catch(error){
+    console.error(error);
+    showMessage("Unable to change publication status: "+error.message,"error");
+  }
+}
+
+/* DELETE */
+async function removeAnnouncement(item){
+  if(!currentAdmin||saving)return;
+
+  const confirmed=window.confirm(
+    "Are you sure you want to permanently delete this announcement?"
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await deleteDoc(doc(db,"announcements",item.id));
+
+    if(editingId===item.id)resetForm();
+
+    showMessage("Announcement deleted successfully.","success");
+    await loadAnnouncements();
+
+  }catch(error){
+    console.error(error);
+    showMessage("Unable to delete announcement: "+error.message,"error");
+  }
+}
+
+cancelButton.addEventListener("click",()=>{
+  if(!saving)resetForm();
+});
+
+document.getElementById("refreshButton").addEventListener(
+  "click",loadAnnouncements
+);
+
+document.getElementById("logoutButton").addEventListener(
+  "click",async()=>{
+    try{
+      sessionStorage.removeItem("glh_admin_verified");
+      await signOut(auth);
+      window.location.replace("admin-login.html");
+    }catch(error){
+      showMessage("Sign out failed: "+error.message,"error");
+    }
+  }
+);
+</script>
+
+</body>
+</html>
