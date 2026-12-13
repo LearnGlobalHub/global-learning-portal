@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,490 +7,86 @@
 <meta name="theme-color" content="#e0e7ff">
 <title>Student Dashboard | Global Learning Hub</title>
 
+<link rel="stylesheet" href="./glh-dynamic-images.css">
+
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#eff6ff,#f5f0ff,#ecfeff);
-  color: #172554;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-header {
-  background: linear-gradient(120deg,#dbeafe,#e9d5ff,#cffafe);
-  color: #1e1b4b;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  box-shadow: 0 8px 24px rgba(79,70,229,.13);
-  border-bottom: 1px solid #c7d2fe;
-}
-
-.brand {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: .2px;
-  color: #312e81;
-}
-
-.brand span {
-  color: #7c3aed;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.header-email {
-  font-size: 13px;
-  color: #334155;
-  overflow-wrap: anywhere;
-}
-
-button {
-  font-family: inherit;
-}
-
-.logout {
-  background: linear-gradient(135deg,#fce7f3,#fbcfe8);
-  color: #831843;
-  border: 1px solid #f9a8d4;
-  border-radius: 10px;
-  padding: 11px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 5px 12px rgba(190,24,93,.10);
-  transition: .25s;
-}
-
-.logout:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 18px rgba(190,24,93,.16);
-}
-
-.logout:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 32px auto;
-  padding: 0 22px;
-}
-
-.welcome {
-  background: linear-gradient(120deg,#dbeafe,#e9d5ff,#cffafe);
-  color: #1e1b4b;
-  padding: 36px;
-  border-radius: 22px;
-  margin-bottom: 26px;
-  border: 1px solid #c4b5fd;
-  box-shadow: 0 12px 28px rgba(79,70,229,.13),
-              inset 0 2px 5px rgba(255,255,255,.8);
-}
-
-.welcome h2 {
-  font-size: 29px;
-  margin-bottom: 10px;
-  color: #312e81;
-}
-
-.welcome p {
-  color: #334155;
-  line-height: 1.8;
-  max-width: 720px;
-}
-
-.welcome-label {
-  display: inline-block;
-  background: linear-gradient(135deg,#c7d2fe,#ddd6fe);
-  color: #3730a3;
-  padding: 7px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  margin-bottom: 14px;
-  font-weight: 800;
-  border: 1px solid #a5b4fc;
-}
-
-.profile {
-  background: linear-gradient(145deg,#ffffff,#eff6ff);
-  border: 1px solid #bfdbfe;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 10px 25px rgba(30,64,175,.09),
-              inset 0 2px 5px rgba(255,255,255,.9);
-  margin-bottom: 32px;
-}
-
-.profile-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.profile h3 {
-  color: #312e81;
-  font-size: 20px;
-}
-
-.status {
-  display: inline-block;
-  background: linear-gradient(135deg,#dcfce7,#bbf7d0);
-  color: #166534;
-  padding: 7px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 800;
-  border: 1px solid #86efac;
-}
-
-.profile-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-}
-
-.profile-item {
-  background: linear-gradient(135deg,#e0f2fe,#dbeafe);
-  padding: 16px;
-  border-radius: 13px;
-  min-width: 0;
-  border: 1px solid #bfdbfe;
-  box-shadow: 0 5px 12px rgba(59,130,246,.07);
-}
-
-.profile-item:nth-child(2) {
-  background: linear-gradient(135deg,#f3e8ff,#ede9fe);
-  border-color: #ddd6fe;
-}
-
-.profile-item:nth-child(3) {
-  background: linear-gradient(135deg,#dcfce7,#d1fae5);
-  border-color: #a7f3d0;
-}
-
-.profile-item:nth-child(4) {
-  background: linear-gradient(135deg,#fef3c7,#ffedd5);
-  border-color: #fde68a;
-}
-
-.profile-item small {
-  display: block;
-  color: #475569;
-  margin-bottom: 5px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .4px;
-}
-
-.profile-item strong {
-  display: block;
-  color: #172554;
-  overflow-wrap: anywhere;
-  font-size: 14px;
-}
-
-.reset-button {
-  background: linear-gradient(135deg,#ddd6fe,#bfdbfe);
-  color: #312e81;
-  border: 1px solid #a5b4fc;
-  border-radius: 10px;
-  padding: 11px 17px;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 5px 12px rgba(79,70,229,.10);
-  transition: .25s;
-}
-
-.reset-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 17px rgba(79,70,229,.16);
-}
-
-.reset-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-#message {
-  display: none;
-  margin: 16px 0 0;
-  padding: 13px;
-  border-radius: 11px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-#message.success {
-  display: block;
-  background: linear-gradient(135deg,#dcfce7,#bbf7d0);
-  color: #166534;
-  border: 1px solid #86efac;
-}
-
-#message.error {
-  display: block;
-  background: linear-gradient(135deg,#fee2e2,#fecaca);
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.section-heading h2 {
-  font-size: 23px;
-  color: #312e81;
-}
-
-.section-heading p {
-  color: #475569;
-  font-size: 13px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 20px;
-}
-
-.card {
-  display: block;
-  text-decoration: none;
-  background: linear-gradient(145deg,#ffffff,#eff6ff);
-  padding: 25px;
-  border-radius: 19px;
-  box-shadow: 0 9px 22px rgba(30,64,175,.09),
-              inset 0 2px 5px rgba(255,255,255,.9);
-  border: 1px solid #dbeafe;
-  transition: transform .25s, box-shadow .25s;
-  color: #172554;
-  min-width: 0;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 28px rgba(79,70,229,.16);
-}
-
-.card:focus-visible {
-  outline: 3px solid #6366f1;
-  outline-offset: 3px;
-}
-
-.card:nth-child(2) {
-  background: linear-gradient(145deg,#fef3c7,#ffedd5);
-  border-color: #fde68a;
-}
-
-.card:nth-child(3) {
-  background: linear-gradient(145deg,#dcfce7,#ccfbf1);
-  border-color: #a7f3d0;
-}
-
-.card:nth-child(4) {
-  background: linear-gradient(145deg,#f3e8ff,#ede9fe);
-  border-color: #ddd6fe;
-}
-
-.card:nth-child(5) {
-  background: linear-gradient(145deg,#cffafe,#dbeafe);
-  border-color: #a5f3fc;
-}
-
-.card:nth-child(6) {
-  background: linear-gradient(145deg,#fce7f3,#fce7f3);
-  border-color: #fbcfe8;
-}
-
-.card:nth-child(7) {
-  background: linear-gradient(145deg,#e0e7ff,#dbeafe);
-  border-color: #c7d2fe;
-}
-
-.card:nth-child(8) {
-  background: linear-gradient(145deg,#fef3c7,#fef9c3);
-  border-color: #fde68a;
-}
-
-.symbol {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: linear-gradient(135deg,#ffffff,#dbeafe);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 28px;
-  margin-bottom: 17px;
-  box-shadow: 0 6px 13px rgba(30,64,175,.12);
-  border: 1px solid rgba(255,255,255,.9);
-}
-
-.card h3 {
-  color: #172554;
-  font-size: 17px;
-  margin-bottom: 9px;
-}
-
-.card p {
-  color: #334155;
-  font-size: 13px;
-  line-height: 1.75;
-  min-height: 46px;
-}
-
-.card-status {
-  display: inline-block;
-  margin-top: 16px;
-  background: linear-gradient(135deg,#e0e7ff,#c7d2fe);
-  color: #312e81;
-  padding: 7px 12px;
-  border-radius: 9px;
-  font-size: 11px;
-  font-weight: 800;
-  border: 1px solid #a5b4fc;
-}
-
-.available {
-  background: linear-gradient(135deg,#dcfce7,#bbf7d0);
-  color: #166534;
-  border-color: #86efac;
-}
-
-.coming {
-  background: linear-gradient(135deg,#f1f5f9,#e2e8f0);
-  color: #475569;
-  border-color: #cbd5e1;
-}
-
-.notice {
-  margin-top: 30px;
-  padding: 20px;
-  background: linear-gradient(135deg,#fef3c7,#ffedd5);
-  color: #78350f;
-  border: 1px solid #fde68a;
-  border-radius: 15px;
-  line-height: 1.8;
-  font-size: 13px;
-  box-shadow: 0 7px 16px rgba(180,83,9,.08);
-}
-
-footer {
-  background: linear-gradient(120deg,#dbeafe,#e9d5ff,#cffafe);
-  color: #334155;
-  text-align: center;
-  padding: 25px;
-  margin-top: 48px;
-  font-size: 13px;
-  border-top: 1px solid #c7d2fe;
-}
-
-#loading {
-  text-align: center;
-  padding: 110px 20px;
-  color: #3730a3;
-  font-weight: 800;
-}
-
-#pageError {
-  display: none;
-  text-align: center;
-  max-width: 520px;
-  margin: 100px auto;
-  padding: 30px;
-  line-height: 1.8;
-  background: linear-gradient(135deg,#ffffff,#ede9fe);
-  border: 1px solid #c4b5fd;
-  border-radius: 18px;
-  box-shadow: 0 10px 25px rgba(79,70,229,.12);
-}
-
-#pageError h2 {
-  color: #312e81;
-}
-
-#pageError a {
-  color: #4338ca;
-  font-weight: 800;
-}
-
-@media(max-width:850px) {
-  .grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-}
-
-@media(max-width:560px) {
-  header {
-    padding: 17px 5%;
-  }
-
-  .brand {
-    font-size: 20px;
-  }
-
-  .header-email {
-    display: none;
-  }
-
-  .container {
-    margin: 22px auto;
-    padding: 0 15px;
-  }
-
-  .welcome {
-    padding: 25px;
-  }
-
-  .welcome h2 {
-    font-size: 24px;
-  }
-
-  .profile {
-    padding: 19px;
-  }
-
-  .profile-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .section-heading h2 {
-    font-size: 21px;
-  }
-
-  .card {
-    padding: 22px;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#eff6ff,#f5f0ff,#ecfeff);color:#172554;line-height:1.6;min-height:100vh}
+header{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#cffafe);color:#1e1b4b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(79,70,229,.13);border-bottom:1px solid #c7d2fe}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px;color:#312e81}
+.brand span{color:#7c3aed}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-email{font-size:13px;color:#334155;overflow-wrap:anywhere}
+button{font-family:inherit}
+.logout{background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#831843;border:1px solid #f9a8d4;border-radius:10px;padding:11px 20px;font-weight:bold;cursor:pointer;box-shadow:0 5px 12px rgba(190,24,93,.10);transition:.25s}
+.logout:hover{transform:translateY(-3px);box-shadow:0 9px 18px rgba(190,24,93,.16)}
+.logout:disabled{opacity:.6;cursor:not-allowed}
+.container{max-width:1200px;margin:32px auto;padding:0 22px}
+.welcome{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#cffafe);color:#1e1b4b;padding:36px;border-radius:22px;margin-bottom:26px;border:1px solid #c4b5fd;box-shadow:0 12px 28px rgba(79,70,229,.13),inset 0 2px 5px rgba(255,255,255,.8);display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:20px}
+.welcome h2{font-size:29px;margin-bottom:10px;color:#312e81}
+.welcome p{color:#334155;line-height:1.8;max-width:720px}
+.welcome-label{display:inline-block;background:linear-gradient(135deg,#c7d2fe,#ddd6fe);color:#3730a3;padding:7px 14px;border-radius:20px;font-size:12px;margin-bottom:14px;font-weight:800;border:1px solid #a5b4fc}
+.profile{background:linear-gradient(145deg,#ffffff,#eff6ff);border:1px solid #bfdbfe;border-radius:20px;padding:25px;box-shadow:0 10px 25px rgba(30,64,175,.09),inset 0 2px 5px rgba(255,255,255,.9);margin-bottom:32px}
+.profile-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.profile h3{color:#312e81;font-size:20px}
+.status{display:inline-block;background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#166534;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:800;border:1px solid #86efac}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.profile-item{background:linear-gradient(135deg,#e0f2fe,#dbeafe);padding:16px;border-radius:13px;min-width:0;border:1px solid #bfdbfe;box-shadow:0 5px 12px rgba(59,130,246,.07)}
+.profile-item:nth-child(2){background:linear-gradient(135deg,#f3e8ff,#ede9fe);border-color:#ddd6fe}
+.profile-item:nth-child(3){background:linear-gradient(135deg,#dcfce7,#d1fae5);border-color:#a7f3d0}
+.profile-item:nth-child(4){background:linear-gradient(135deg,#fef3c7,#ffedd5);border-color:#fde68a}
+.profile-item small{display:block;color:#475569;margin-bottom:5px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.profile-item strong{display:block;color:#172554;overflow-wrap:anywhere;font-size:14px}
+.reset-button{background:linear-gradient(135deg,#ddd6fe,#bfdbfe);color:#312e81;border:1px solid #a5b4fc;border-radius:10px;padding:11px 17px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 5px 12px rgba(79,70,229,.10);transition:.25s}
+.reset-button:hover{transform:translateY(-3px);box-shadow:0 9px 17px rgba(79,70,229,.16)}
+.reset-button:disabled{opacity:.6;cursor:not-allowed}
+#message{display:none;margin:16px 0 0;padding:13px;border-radius:11px;font-size:13px;overflow-wrap:anywhere}
+#message.success{display:block;background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#166534;border:1px solid #86efac}
+#message.error{display:block;background:linear-gradient(135deg,#fee2e2,#fecaca);color:#991b1b;border:1px solid #fca5a5}
+.section-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.section-heading h2{font-size:23px;color:#312e81}
+.section-heading p{color:#475569;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:block;text-decoration:none;background:linear-gradient(145deg,#ffffff,#eff6ff);padding:25px;border-radius:19px;box-shadow:0 9px 22px rgba(30,64,175,.09),inset 0 2px 5px rgba(255,255,255,.9);border:1px solid #dbeafe;transition:transform .25s,box-shadow .25s;color:#172554;min-width:0}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 28px rgba(79,70,229,.16)}
+.card:focus-visible{outline:3px solid #6366f1;outline-offset:3px}
+.card:nth-child(2){background:linear-gradient(145deg,#fef3c7,#ffedd5);border-color:#fde68a}
+.card:nth-child(3){background:linear-gradient(145deg,#dcfce7,#ccfbf1);border-color:#a7f3d0}
+.card:nth-child(4){background:linear-gradient(145deg,#f3e8ff,#ede9fe);border-color:#ddd6fe}
+.card:nth-child(5){background:linear-gradient(145deg,#cffafe,#dbeafe);border-color:#a5f3fc}
+.card:nth-child(6){background:linear-gradient(145deg,#fce7f3,#fce7f3);border-color:#fbcfe8}
+.card:nth-child(7){background:linear-gradient(145deg,#e0e7ff,#dbeafe);border-color:#c7d2fe}
+.card:nth-child(8){background:linear-gradient(145deg,#fef3c7,#fef9c3);border-color:#fde68a}
+.symbol{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#ffffff,#dbeafe);display:flex;justify-content:center;align-items:center;font-size:28px;margin-bottom:17px;box-shadow:0 6px 13px rgba(30,64,175,.12);border:1px solid rgba(255,255,255,.9)}
+.card h3{color:#172554;font-size:17px;margin-bottom:9px}
+.card p{color:#334155;font-size:13px;line-height:1.75;min-height:46px}
+.card-status{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#312e81;padding:7px 12px;border-radius:9px;font-size:11px;font-weight:800;border:1px solid #a5b4fc}
+.available{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#166534;border-color:#86efac}
+.coming{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);color:#475569;border-color:#cbd5e1}
+.notice{margin-top:30px;padding:20px;background:linear-gradient(135deg,#fef3c7,#ffedd5);color:#78350f;border:1px solid #fde68a;border-radius:15px;line-height:1.8;font-size:13px;box-shadow:0 7px 16px rgba(180,83,9,.08)}
+footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#cffafe);color:#334155;text-align:center;padding:25px;margin-top:48px;font-size:13px;border-top:1px solid #c7d2fe}
+#loading{text-align:center;padding:110px 20px;color:#3730a3;font-weight:800}
+#pageError{display:none;text-align:center;max-width:520px;margin:100px auto;padding:30px;line-height:1.8;background:linear-gradient(135deg,#ffffff,#ede9fe);border:1px solid #c4b5fd;border-radius:18px;box-shadow:0 10px 25px rgba(79,70,229,.12)}
+#pageError h2{color:#312e81}
+#pageError a{color:#4338ca;font-weight:800}
+
+/* TRANSPARENT STUDENT HERO IMAGE */
+.glh-student-hero-image{width:100%;max-width:300px;max-height:240px;object-fit:contain;background:transparent}
+
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.welcome{grid-template-columns:1fr}.glh-student-hero-image{max-height:210px;margin:auto}}
+@media(max-width:560px){
+header{padding:17px 5%}
+.brand{font-size:20px}
+.header-email{display:none}
+.container{margin:22px auto;padding:0 15px}
+.welcome{padding:25px}
+.welcome h2{font-size:24px}
+.profile{padding:19px}
+.profile-grid{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr;gap:15px}
+.section-heading h2{font-size:21px}
+.card{padding:22px}
 }
 </style>
 </head>
@@ -500,726 +96,298 @@ footer {
 <div id="loading">Loading your student dashboard...</div>
 
 <div id="pageError">
-  <h2>Unable to Open Dashboard</h2>
-  <p id="errorText">Please log in to continue.</p>
-  <p><a href="student-login.html">Go to Student Login</a></p>
+<h2>Unable to Open Dashboard</h2>
+<p id="errorText">Please log in to continue.</p>
+<p><a href="student-login.html">Go to Student Login</a></p>
 </div>
 
 <div id="dashboard" hidden>
 
 <header>
-  <div class="brand">Global <span>Learning Hub</span></div>
-
-  <div class="header-right">
-    <span class="header-email" id="headerEmail"></span>
-    <button class="logout" id="logoutButton">Logout</button>
-  </div>
+<div class="brand">Global <span>Learning Hub</span></div>
+<div class="header-right">
+<span class="header-email" id="headerEmail"></span>
+<button class="logout" id="logoutButton">Logout</button>
+</div>
 </header>
 
 <main class="container">
 
-  <section class="welcome">
-    <div class="welcome-label">STUDENT LEARNING PORTAL</div>
-    <h2>Welcome, <span id="studentName">Student</span>!</h2>
-    <p>
-      Your learning journey starts here. Explore courses, access
-      learning resources, participate in examinations and track
-      your academic progress.
-    </p>
-  </section>
+<section class="welcome">
+<div>
+<div class="welcome-label">STUDENT LEARNING PORTAL</div>
+<h2>Welcome, <span id="studentName">Student</span>!</h2>
+<p>Your learning journey starts here. Explore courses, access learning resources, participate in examinations and track your academic progress.</p>
+</div>
 
-  <section class="profile">
+<div class="glh-image-panel">
+<img
+data-glh-image="student|dashboard|hero"
+class="glh-transparent-image glh-student-hero-image"
+src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+alt="Student learning illustration"
+loading="eager">
+</div>
+</section>
 
-    <div class="profile-heading">
-      <h3>My Student Profile</h3>
-      <span class="status" id="accountStatus">Verified Account</span>
-    </div>
+<section class="profile">
+<div class="profile-heading">
+<h3>My Student Profile</h3>
+<span class="status" id="accountStatus">Verified Account</span>
+</div>
 
-    <div class="profile-grid">
+<div class="profile-grid">
+<div class="profile-item"><small>Student Name</small><strong id="profileName">Loading...</strong></div>
+<div class="profile-item"><small>Email Address</small><strong id="profileEmail">Loading...</strong></div>
+<div class="profile-item"><small>Account Status</small><strong id="emailStatus">Checking...</strong></div>
+<div class="profile-item"><small>Registration Date</small><strong id="registrationDate">Loading...</strong></div>
+</div>
 
-      <div class="profile-item">
-        <small>Student Name</small>
-        <strong id="profileName">Loading...</strong>
-      </div>
+<div style="margin-top:20px">
+<button class="reset-button" id="resetPasswordButton">Reset My Password</button>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+</section>
 
-      <div class="profile-item">
-        <small>Email Address</small>
-        <strong id="profileEmail">Loading...</strong>
-      </div>
+<div class="section-heading">
+<h2>My Learning Dashboard</h2>
+<p>Explore your learning services</p>
+</div>
 
-      <div class="profile-item">
-        <small>Account Status</small>
-        <strong id="emailStatus">Checking...</strong>
-      </div>
+<section class="grid">
+<a href="my-courses.html" class="card">
+<div class="symbol">📚</div><h3>My Courses</h3>
+<p>Explore available courses, subjects and learning programmes.</p>
+<span class="card-status available">Available →</span>
+</a>
 
-      <div class="profile-item">
-        <small>Registration Date</small>
-        <strong id="registrationDate">Loading...</strong>
-      </div>
+<a href="my-enrollments.html" class="card">
+<div class="symbol">🎓</div><h3>My Enrolments</h3>
+<p>View your course requests and check pending or approved enrolments.</p>
+<span class="card-status available">Available →</span>
+</a>
 
-    </div>
+<article class="card">
+<div class="symbol">📝</div><h3>Online Examinations</h3>
+<p>Participate in online tests, assessments and examinations.</p>
+<span class="card-status coming">Coming Soon</span>
+</article>
 
-    <div style="margin-top:20px">
-      <button class="reset-button" id="resetPasswordButton">
-        Reset My Password
-      </button>
-    </div>
+<a href="study-materials.html" class="card">
+<div class="symbol">📖</div><h3>Study Materials</h3>
+<p>Access digital notes, lessons, assignments and resources.</p>
+<span class="card-status available">Available →</span>
+</a>
 
-    <div id="message" role="status" aria-live="polite"></div>
+<article class="card">
+<div class="symbol">📊</div><h3>Results & Performance</h3>
+<p>Monitor examination results and academic performance.</p>
+<span class="card-status coming">Coming Soon</span>
+</article>
 
-  </section>
+<article class="card">
+<div class="symbol">👤</div><h3>My Profile</h3>
+<p>View your registered account details and verification status.</p>
+<span class="card-status available">Available</span>
+</article>
 
-  <div class="section-heading">
-    <h2>My Learning Dashboard</h2>
-    <p>Explore your learning services</p>
-  </div>
+<article class="card">
+<div class="symbol">🏅</div><h3>Certificates</h3>
+<p>Access course completion certificates and achievements.</p>
+<span class="card-status coming">Coming Soon</span>
+</article>
 
-  <section class="grid">
+<article class="card">
+<div class="symbol">🌐</div><h3>Learning Hub</h3>
+<p>Discover more learning opportunities and student services.</p>
+<span class="card-status coming">Coming Soon</span>
+</article>
+</section>
 
-    <a href="my-courses.html" class="card">
-      <div class="symbol">📚</div>
-      <h3>My Courses</h3>
-      <p>Explore available courses, subjects and learning programmes.</p>
-      <span class="card-status available">Available →</span>
-    </a>
-
-    <a href="my-enrollments.html" class="card">
-      <div class="symbol">🎓</div>
-      <h3>My Enrolments</h3>
-      <p>View your course requests and check pending or approved enrolments.</p>
-      <span class="card-status available">Available →</span>
-    </a>
-
-    <article class="card">
-      <div class="symbol">📝</div>
-      <h3>Online Examinations</h3>
-      <p>Participate in online tests, assessments and examinations.</p>
-      <span class="card-status coming">Coming Soon</span>
-    </article>
-
-    <a href="study-materials.html" class="card">
-      <div class="symbol">📖</div>
-      <h3>Study Materials</h3>
-      <p>Access digital notes, lessons, assignments and resources.</p>
-      <span class="card-status available">Available →</span>
-    </a>
-
-    <article class="card">
-      <div class="symbol">📊</div>
-      <h3>Results & Performance</h3>
-      <p>Monitor examination results and academic performance.</p>
-      <span class="card-status coming">Coming Soon</span>
-    </article>
-
-    <article class="card">
-      <div class="symbol">👤</div>
-      <h3>My Profile</h3>
-      <p>View your registered account details and verification status.</p>
-      <span class="card-status available">Available</span>
-    </article>
-
-    <article class="card">
-      <div class="symbol">🏅</div>
-      <h3>Certificates</h3>
-      <p>Access course completion certificates and achievements.</p>
-      <span class="card-status coming">Coming Soon</span>
-    </article>
-
-    <article class="card">
-      <div class="symbol">🌐</div>
-      <h3>Learning Hub</h3>
-      <p>Discover more learning opportunities and student services.</p>
-      <span class="card-status coming">Coming Soon</span>
-    </article>
-
-  </section>
-
-  <div class="notice">
-    <strong>Learning Hub Notice:</strong>
-    Additional student services will be activated progressively.
-    Please check your dashboard for future updates.
-  </div>
+<div class="notice">
+<strong>Learning Hub Notice:</strong>
+Additional student services will be activated progressively.
+Please check your dashboard for future updates.
+</div>
 
 </main>
 
 <footer>
-  © 2026 Global Learning Hub. All Rights Reserved.
-  <p style="margin-top:6px">Learn Anywhere. Achieve Beyond Limits.</p>
+© 2026 Global Learning Hub. All Rights Reserved.
+<p style="margin-top:6px">Learn Anywhere. Achieve Beyond Limits.</p>
 </footer>
 
 </div>
 
 <script type="module">
-
 import { auth, db } from "./firebase-config.js";
+import { onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-import {
-  onAuthStateChanged,
-  signOut,
-  sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+const loading=document.getElementById("loading");
+const dashboard=document.getElementById("dashboard");
+const pageError=document.getElementById("pageError");
+const errorText=document.getElementById("errorText");
+const message=document.getElementById("message");
+let currentUser=null;
 
-import {
-  doc,
-  getDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const loading = document.getElementById("loading");
-const dashboard = document.getElementById("dashboard");
-const pageError = document.getElementById("pageError");
-const errorText = document.getElementById("errorText");
-const message = document.getElementById("message");
-
-let currentUser = null;
-
-function showError(text) {
-  loading.hidden = true;
-  loading.style.display = "none";
-  dashboard.hidden = true;
-  pageError.style.display = "block";
-  errorText.textContent = text;
+function showError(text){
+loading.hidden=true;
+loading.style.display="none";
+dashboard.hidden=true;
+pageError.style.display="block";
+errorText.textContent=text;
 }
 
-function showMessage(text,type) {
-  message.textContent = text;
-  message.className = type;
+function showMessage(text,type){
+message.textContent=text;
+message.className=type;
 }
 
-function formatDate(value) {
-
-  if (value === null || value === undefined || value === "") {
-    return "Date not available";
-  }
-
-  let date;
-
-  if (typeof value.toDate === "function") {
-    date = value.toDate();
-  }
-
-  else if (value instanceof Date) {
-    date = value;
-  }
-
-  else if (typeof value === "number") {
-    date = new Date(
-      value < 100000000000 ? value * 1000 : value
-    );
-  }
-
-  else if (typeof value === "string") {
-    date = new Date(value);
-  }
-
-  else if (
-    typeof value === "object" &&
-    typeof value.seconds === "number"
-  ) {
-    date = new Date(value.seconds * 1000);
-  }
-
-  else {
-    return "Date not available";
-  }
-
-  if (isNaN(date.getTime())) {
-    return "Date not available";
-  }
-
-  return date.toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Kolkata"
-  });
+function formatDate(value){
+if(value===null||value===undefined||value==="")return "Date not available";
+let date;
+if(typeof value.toDate==="function")date=value.toDate();
+else if(value instanceof Date)date=value;
+else if(typeof value==="number")date=new Date(value<100000000000?value*1000:value);
+else if(typeof value==="string")date=new Date(value);
+else if(typeof value==="object"&&typeof value.seconds==="number")date=new Date(value.seconds*1000);
+else return "Date not available";
+if(isNaN(date.getTime()))return "Date not available";
+return date.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
 }
 
-
-// Student authentication and profile
-onAuthStateChanged(auth, async function(user) {
-
-  if (!user) {
-    window.location.replace("student-login.html");
-    return;
-  }
-
-  currentUser = user;
-
-  if (!user.emailVerified) {
-    await signOut(auth);
-    window.location.replace("student-login.html");
-    return;
-  }
-
-  try {
-
-    const profileRef = doc(db,"students",user.uid);
-    const profileSnapshot = await getDoc(profileRef);
-
-    if (!profileSnapshot.exists()) {
-
-      await signOut(auth);
-
-      showError(
-        "Your student profile could not be found. Please contact the administrator."
-      );
-
-      return;
-    }
-
-    const student = profileSnapshot.data();
-
-    const name = student.name || "Student";
-    const email = user.email || student.email || "Not available";
-
-    document.getElementById("studentName").textContent = name;
-    document.getElementById("profileName").textContent = name;
-    document.getElementById("profileEmail").textContent = email;
-    document.getElementById("headerEmail").textContent = email;
-
-    document.getElementById("emailStatus").textContent =
-      user.emailVerified ? "Email Verified" : "Not Verified";
-
-    document.getElementById("accountStatus").textContent =
-      user.emailVerified ? "Verified Account" : "Not Verified";
-
-    document.getElementById("registrationDate").textContent =
-      formatDate(student.createdAt);
-
-    loading.style.display = "none";
-    loading.hidden = true;
-
-    dashboard.hidden = false;
-
-  } catch(error) {
-
-    console.error("Dashboard error:",error);
-
-    showError(
-      "Unable to load your student profile. Please check your internet connection and try again."
-    );
-
-  }
-
+onAuthStateChanged(auth,async function(user){
+if(!user){
+window.location.replace("student-login.html");
+return;
+}
+currentUser=user;
+if(!user.emailVerified){
+await signOut(auth);
+window.location.replace("student-login.html");
+return;
+}
+try{
+const profileRef=doc(db,"students",user.uid);
+const profileSnapshot=await getDoc(profileRef);
+if(!profileSnapshot.exists()){
+await signOut(auth);
+showError("Your student profile could not be found. Please contact the administrator.");
+return;
+}
+const student=profileSnapshot.data();
+const name=student.name||"Student";
+const email=user.email||student.email||"Not available";
+document.getElementById("studentName").textContent=name;
+document.getElementById("profileName").textContent=name;
+document.getElementById("profileEmail").textContent=email;
+document.getElementById("headerEmail").textContent=email;
+document.getElementById("emailStatus").textContent=user.emailVerified?"Email Verified":"Not Verified";
+document.getElementById("accountStatus").textContent=user.emailVerified?"Verified Account":"Not Verified";
+document.getElementById("registrationDate").textContent=formatDate(student.createdAt);
+loading.style.display="none";
+loading.hidden=true;
+dashboard.hidden=false;
+}catch(error){
+console.error("Dashboard error:",error);
+showError("Unable to load your student profile. Please check your internet connection and try again.");
+}
 });
 
-
-// Password reset
-document.getElementById("resetPasswordButton")
-.addEventListener("click", async function() {
-
-  if (!currentUser || !currentUser.email) {
-    showMessage(
-      "Unable to identify your registered email.",
-      "error"
-    );
-    return;
-  }
-
-  const button = this;
-
-  try {
-
-    button.disabled = true;
-    button.textContent = "Sending reset email...";
-
-    await sendPasswordResetEmail(auth,currentUser.email);
-
-    showMessage(
-      "Password reset link sent to " + currentUser.email +
-      ". Please check your inbox.",
-      "success"
-    );
-
-  } catch(error) {
-
-    console.error("Password reset error:",error);
-
-    showMessage(
-      "Unable to send password reset email. Please try again.",
-      "error"
-    );
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Reset My Password";
-
-  }
-
+document.getElementById("resetPasswordButton").addEventListener("click",async function(){
+if(!currentUser||!currentUser.email){
+showMessage("Unable to identify your registered email.","error");
+return;
+}
+const button=this;
+try{
+button.disabled=true;
+button.textContent="Sending reset email...";
+await sendPasswordResetEmail(auth,currentUser.email);
+showMessage("Password reset link sent to "+currentUser.email+". Please check your inbox.","success");
+}catch(error){
+console.error("Password reset error:",error);
+showMessage("Unable to send password reset email. Please try again.","error");
+}finally{
+button.disabled=false;
+button.textContent="Reset My Password";
+}
 });
 
-
-// Secure logout
-document.getElementById("logoutButton")
-.addEventListener("click", async function() {
-
-  const button = this;
-
-  try {
-
-    button.disabled = true;
-    button.textContent = "Logging out...";
-
-    await signOut(auth);
-
-    window.location.replace("student-login.html");
-
-  } catch(error) {
-
-    console.error("Logout error:",error);
-
-    alert("Unable to log out. Please try again.");
-
-    button.disabled = false;
-    button.textContent = "Logout";
-
-  }
-
+document.getElementById("logoutButton").addEventListener("click",async function(){
+const button=this;
+try{
+button.disabled=true;
+button.textContent="Logging out...";
+await signOut(auth);
+window.location.replace("student-login.html");
+}catch(error){
+console.error("Logout error:",error);
+alert("Unable to log out. Please try again.");
+button.disabled=false;
+button.textContent="Logout";
+}
 });
-
 </script>
 
-
-  
-<!-- =====================================================
- GLOBAL LEARNING HUB
- RANDOM MULTICOLOUR 3D MASTER THEME
- Paste before </body> in remaining HTML pages only.
-===================================================== -->
-
+<!-- EXISTING RANDOM 3D THEME -->
 <style id="GLH_RANDOM_3D_THEME">
-
-:root {
-  --glh-text: #202044;
-}
-
-/* PAGE BACKGROUND */
-body {
-  background: linear-gradient(
-    135deg,
-    #fffdf2,
-    #edf1ff,
-    #fff0e8,
-    #f5edff
-  ) !important;
-  color: var(--glh-text);
-}
-
-/* INDIVIDUAL 3D PANELS */
-.glh-random-panel {
-  color: #202044 !important;
-  border: 1px solid rgba(70,60,110,.25) !important;
-  border-radius: 17px !important;
-
-  box-shadow:
-    0 6px 0 rgba(50,50,100,.14),
-    0 11px 22px rgba(30,40,90,.15),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease !important;
-}
-
-.glh-random-panel:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 10px 0 rgba(50,50,100,.10),
-    0 16px 26px rgba(30,40,90,.20),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-}
-
-/* 3D BUTTONS */
-body button,
-body input[type="button"],
-body input[type="submit"],
-body input[type="reset"],
-body .btn,
-body a.btn,
-body .button {
-  background: linear-gradient(
-    135deg,
-    #70234d,
-    #352080,
-    #173b91
-  ) !important;
-
-  color: #ffffff !important;
-  border: 1px solid #e5d5ff !important;
-  border-radius: 11px !important;
-
-  box-shadow:
-    0 5px 0 #25164f,
-    0 8px 15px rgba(30,30,90,.22) !important;
-
-  transition: all .2s ease !important;
-  cursor: pointer;
-}
-
-body button:hover,
-body input[type="button"]:hover,
-body input[type="submit"]:hover,
-body .btn:hover,
-body a.btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.15);
-}
-
-body button:active,
-body input[type="submit"]:active,
-body .btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #25164f !important;
-}
-
-/* FORM FIELDS */
-body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-body select,
-body textarea {
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #f2edff
-  ) !important;
-
-  color: #202044 !important;
-  border: 1px solid #c9b8e9 !important;
-  border-radius: 9px !important;
-  max-width: 100%;
-}
-
-/* TABLES */
-body table {
-  max-width: 100%;
-  border-collapse: collapse;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-body th {
-  background: linear-gradient(
-    135deg,
-    #512080,
-    #243b91
-  ) !important;
-
-  color: #ffffff !important;
-  padding: 12px !important;
-}
-
-body td {
-  color: #202044 !important;
-  padding: 10px !important;
-  border-bottom: 1px solid #ddd6ef !important;
-}
-
-body tr:nth-child(even) {
-  background: #f0edff !important;
-}
-
-/* RESPONSIVE IMAGES */
-body img,
-body video {
-  max-width: 100%;
-}
-
-/* MOBILE TABLE SUPPORT */
-@media(max-width:600px) {
-  body table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
+:root{--glh-text:#202044}
+body{background:linear-gradient(135deg,#fffdf2,#edf1ff,#fff0e8,#f5edff)!important;color:var(--glh-text)}
+.glh-random-panel{color:#202044!important;border:1px solid rgba(70,60,110,.25)!important;border-radius:17px!important;box-shadow:0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)!important;transition:transform .25s ease,box-shadow .25s ease!important}
+.glh-random-panel:hover{transform:translateY(-4px)}
+body button,body input[type="button"],body input[type="submit"],body input[type="reset"],body .btn,body a.btn,body .button{background:linear-gradient(135deg,#70234d,#352080,#173b91)!important;color:#fff!important;border:1px solid #e5d5ff!important;border-radius:11px!important;box-shadow:0 5px 0 #25164f,0 8px 15px rgba(30,30,90,.22)!important;transition:all .2s ease!important;cursor:pointer}
+body button:hover,body input[type="button"]:hover,body input[type="submit"]:hover,body .btn:hover,body a.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+body button:active,body input[type="submit"]:active,body .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #25164f!important}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),body select,body textarea{background:linear-gradient(135deg,#fff,#f2edff)!important;color:#202044!important;border:1px solid #c9b8e9!important;border-radius:9px!important;max-width:100%}
+body table{max-width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden}
+body th{background:linear-gradient(135deg,#512080,#243b91)!important;color:#fff!important;padding:12px!important}
+body td{color:#202044!important;padding:10px!important;border-bottom:1px solid #ddd6ef!important}
+body tr:nth-child(even){background:#f0edff!important}
+body img,body video{max-width:100%}
+@media(max-width:600px){body table{display:block;overflow-x:auto}}
 </style>
 
 <script id="GLH_RANDOM_PANEL_ENGINE">
-(function () {
-  "use strict";
-
-  /* DIFFERENT GRADIENT COLOURS */
-  const gradients = [
-    "linear-gradient(135deg,#d9edff,#80bfff)",
-    "linear-gradient(135deg,#ddffe5,#83dda0)",
-    "linear-gradient(135deg,#f1e0ff,#c39af2)",
-    "linear-gradient(135deg,#fff0ce,#ffbd62)",
-    "linear-gradient(135deg,#d8fbff,#70dce9)",
-    "linear-gradient(135deg,#ffe0f0,#f39ac6)",
-    "linear-gradient(135deg,#fff5c9,#f2d65e)",
-    "linear-gradient(135deg,#e0e4ff,#9daeff)",
-    "linear-gradient(135deg,#ffe4d9,#ffad91)",
-    "linear-gradient(135deg,#dcf5ed,#8bd6c0)",
-    "linear-gradient(135deg,#fce1ff,#e1a3ed)",
-    "linear-gradient(135deg,#e5f0d2,#b7d47b)",
-    "linear-gradient(135deg,#d8e8ff,#8b9eff)",
-    "linear-gradient(135deg,#ffe8bd,#f6b45b)",
-    "linear-gradient(135deg,#e0fff5,#77d8b8)",
-    "linear-gradient(135deg,#f8dfff,#d28de8)",
-    "linear-gradient(135deg,#ffe1e1,#f28d9d)",
-    "linear-gradient(135deg,#e1f6ff,#80cde5)",
-    "linear-gradient(135deg,#f4f0c9,#d5d878)",
-    "linear-gradient(135deg,#e9e0ff,#a99af5)",
-    "linear-gradient(135deg,#ffe9d5,#f5a77c)",
-    "linear-gradient(135deg,#e2ffe0,#a4df7a)",
-    "linear-gradient(135deg,#ffe2f4,#e99acb)",
-    "linear-gradient(135deg,#d9f3f0,#78c9c1)",
-    "linear-gradient(135deg,#fce7ce,#edc078)",
-    "linear-gradient(135deg,#e4e8ff,#9ba7e8)",
-    "linear-gradient(135deg,#f8e2ff,#c69ce8)",
-    "linear-gradient(135deg,#e4ffed,#91d9b0)",
-    "linear-gradient(135deg,#fff0df,#edbd92)",
-    "linear-gradient(135deg,#dceaff,#a1c7f0)"
-  ];
-
-  /* SHUFFLE COLOURS RANDOMLY */
-  function shuffle(array) {
-    const copy = array.slice();
-
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-
-    return copy;
-  }
-
-  let colourPool = shuffle(gradients);
-  let colourIndex = 0;
-
-  const assigned = new WeakSet();
-
-  /* COMMON PANEL SELECTORS */
-  const panelSelector = [
-    ".card",
-    ".panel",
-    ".box",
-    ".course-card",
-    ".dashboard-card",
-    ".stat-card",
-    ".content-card",
-    ".info-card",
-    ".section-card",
-    ".main-panel",
-    ".inner-panel",
-    ".dashboard-section",
-    ".announcement-card",
-    ".exam-card",
-    ".tutor-card",
-    ".profile-card",
-    ".feature-card",
-    ".widget",
-    ".modal-content",
-    ".form-container",
-    "[class*='card']",
-    "[class*='panel']",
-    "[class*='widget']",
-    "[class*='tile']"
-  ].join(",");
-
-  function nextColour() {
-    if (colourIndex >= colourPool.length) {
-      colourPool = shuffle(gradients);
-      colourIndex = 0;
-    }
-
-    return colourPool[colourIndex++];
-  }
-
-  function applyColours(root) {
-    if (!root || !root.querySelectorAll) return;
-
-    const elements = [];
-
-    if (root.matches && root.matches(panelSelector)) {
-      elements.push(root);
-    }
-
-    root.querySelectorAll(panelSelector).forEach(element => {
-      elements.push(element);
-    });
-
-    elements.forEach(panel => {
-
-      if (assigned.has(panel)) return;
-
-      /* PROTECT IMPORTANT WEBSITE ELEMENTS */
-      if (
-        panel.closest("nav, header, footer") ||
-        panel.matches(
-          "button,a,input,select,textarea,form,table,tr,td,th"
-        ) ||
-        panel.classList.contains("no-glh-theme") ||
-        panel.closest(".no-glh-theme")
-      ) return;
-
-      assigned.add(panel);
-
-      const colour = nextColour();
-
-      panel.classList.add("glh-random-panel");
-
-      panel.style.setProperty(
-        "background",
-        colour,
-        "important"
-      );
-
-      panel.style.setProperty(
-        "color",
-        "#202044",
-        "important"
-      );
-
-      panel.style.setProperty(
-        "border-radius",
-        "17px",
-        "important"
-      );
-
-      panel.style.setProperty(
-        "box-shadow",
-        "0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)",
-        "important"
-      );
-
-    });
-  }
-
-  function startTheme() {
-    applyColours(document.body);
-
-    /* SUPPORT PANELS ADDED LATER BY FIREBASE */
-    const observer = new MutationObserver(records => {
-      records.forEach(record => {
-        record.addedNodes.forEach(node => {
-          if (node.nodeType === 1) {
-            applyColours(node);
-          }
-        });
-      });
-    });
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      startTheme,
-      { once: true }
-    );
-  } else {
-    startTheme();
-  }
-
+(function(){
+"use strict";
+const gradients=[
+"linear-gradient(135deg,#d9edff,#80bfff)","linear-gradient(135deg,#ddffe5,#83dda0)","linear-gradient(135deg,#f1e0ff,#c39af2)","linear-gradient(135deg,#fff0ce,#ffbd62)","linear-gradient(135deg,#d8fbff,#70dce9)","linear-gradient(135deg,#ffe0f0,#f39ac6)","linear-gradient(135deg,#fff5c9,#f2d65e)","linear-gradient(135deg,#e0e4ff,#9daeff)","linear-gradient(135deg,#ffe4d9,#ffad91)","linear-gradient(135deg,#dcf5ed,#8bd6c0)","linear-gradient(135deg,#fce1ff,#e1a3ed)","linear-gradient(135deg,#e5f0d2,#b7d47b)","linear-gradient(135deg,#d8e8ff,#8b9eff)","linear-gradient(135deg,#ffe8bd,#f6b45b)","linear-gradient(135deg,#e0fff5,#77d8b8)","linear-gradient(135deg,#f8dfff,#d28de8)","linear-gradient(135deg,#ffe1e1,#f28d9d)","linear-gradient(135deg,#e1f6ff,#80cde5)","linear-gradient(135deg,#f4f0c9,#d5d878)","linear-gradient(135deg,#e9e0ff,#a99af5)","linear-gradient(135deg,#ffe9d5,#f5a77c)","linear-gradient(135deg,#e2ffe0,#a4df7a)","linear-gradient(135deg,#ffe2f4,#e99acb)","linear-gradient(135deg,#d9f3f0,#78c9c1)","linear-gradient(135deg,#fce7ce,#edc078)","linear-gradient(135deg,#e4e8ff,#9ba7e8)","linear-gradient(135deg,#f8e2ff,#c69ce8)","linear-gradient(135deg,#e4ffed,#91d9b0)","linear-gradient(135deg,#fff0df,#edbd92)","linear-gradient(135deg,#dceaff,#a1c7f0)"
+];
+function shuffle(array){const copy=array.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+let colourPool=shuffle(gradients),colourIndex=0;
+const assigned=new WeakSet();
+const panelSelector=[".card",".panel",".box",".course-card",".dashboard-card",".stat-card",".content-card",".info-card",".section-card",".main-panel",".inner-panel",".dashboard-section",".announcement-card",".exam-card",".tutor-card",".profile-card",".feature-card",".widget",".modal-content",".form-container","[class*='card']","[class*='panel']","[class*='widget']","[class*='tile']"].join(",");
+function nextColour(){if(colourIndex>=colourPool.length){colourPool=shuffle(gradients);colourIndex=0}return colourPool[colourIndex++]}
+function applyColours(root){
+if(!root||!root.querySelectorAll)return;
+const elements=[];
+if(root.matches&&root.matches(panelSelector))elements.push(root);
+root.querySelectorAll(panelSelector).forEach(element=>elements.push(element));
+elements.forEach(panel=>{
+if(assigned.has(panel))return;
+if(panel.closest("nav,header,footer")||panel.matches("button,a,input,select,textarea,form,table,tr,td,th")||panel.classList.contains("no-glh-theme")||panel.closest(".no-glh-theme"))return;
+assigned.add(panel);
+const colour=nextColour();
+panel.classList.add("glh-random-panel");
+panel.style.setProperty("background",colour,"important");
+panel.style.setProperty("color","#202044","important");
+panel.style.setProperty("border-radius","17px","important");
+panel.style.setProperty("box-shadow","0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)","important");
+});
+}
+function startTheme(){
+applyColours(document.body);
+const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)applyColours(node)})));
+observer.observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startTheme,{once:true});else startTheme();
 })();
 </script>
 
-<!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
+<!-- Dynamic transparent 3D images -->
+<script src="./glh-dynamic-images.js" defer></script>
 
 </body>
 </html>
