@@ -2,7 +2,8 @@
 /*
  GLOBAL LEARNING HUB
  TRANSPARENT 3D PANEL IMAGE MANAGER
- Manual + Automatic Modes
+ Version 3.0
+ GitHub ZIP publishing + browser-side saved workspace
 */
 
 (() => {
@@ -12,7 +13,9 @@
 
   const state = {
     images: [],
-    slots: []
+    slots: [],
+    db: null,
+    started: false
   };
 
   const roles = [
@@ -37,16 +40,20 @@
     "other"
   ];
 
+  const DB_NAME = "GLH_Panel_Image_Manager";
+  const DB_VERSION = 1;
+  const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
   function uid() {
     return "img-" + Date.now().toString(36) +
-      "-" + Math.random().toString(36).slice(2, 7);
+      "-" + Math.random().toString(36).slice(2, 9);
   }
 
   function safeName(name) {
     return name.normalize("NFKD")
       .replace(/[^a-zA-Z0-9._-]+/g, "-")
       .replace(/^-+|-+$/g, "")
-      .toLowerCase() || "image.png";
+      .toLowerCase() || "image";
   }
 
   function escapeHtml(value) {
@@ -59,6 +66,123 @@
     })[char]);
   }
 
+  function status(id, message) {
+    const element = $(id);
+    if (element) element.textContent = message;
+  }
+
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("Browser storage is unavailable."));
+        return;
+      }
+
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = () => {
+        const db = request.result;
+
+        if (!db.objectStoreNames.contains("images")) {
+          db.createObjectStore("images", { keyPath: "id" });
+        }
+
+        if (!db.objectStoreNames.contains("settings")) {
+          db.createObjectStore("settings", { keyPath: "key" });
+        }
+      };
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function dbRequest(storeName, mode, action) {
+    return new Promise((resolve, reject) => {
+      const transaction = state.db.transaction(storeName, mode);
+      const store = transaction.objectStore(storeName);
+      const request = action(store);
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function saveImageRecord(image) {
+    await dbRequest("images", "readwrite", store =>
+      store.put({
+        id: image.id,
+        name: image.name,
+        path: image.path,
+        blob: image.blob
+      })
+    );
+  }
+
+  async function saveSlots() {
+    if (!state.db) return;
+
+    const slots = state.slots.map(slot => ({
+      ...slot,
+      imageIds: [...slot.imageIds]
+    }));
+
+    await dbRequest("settings", "readwrite", store =>
+      store.put({ key: "slots", value: slots })
+    );
+  }
+
+  async function restoreWorkspace() {
+    const records = await dbRequest(
+      "images",
+      "readonly",
+      store => store.getAll()
+    );
+
+    state.images = (records || []).map(record => ({
+      id: record.id,
+      name: record.name,
+      path: record.path,
+      blob: record.blob,
+      url: URL.createObjectURL(record.blob)
+    }));
+
+    const saved = await dbRequest(
+      "settings",
+      "readonly",
+      store => store.get("slots")
+    );
+
+    state.slots = Array.isArray(saved?.value)
+      ? saved.value.map(slot => ({
+          ...slot,
+          imageIds: Array.isArray(slot.imageIds)
+            ? slot.imageIds
+            : [],
+          selectedIndex: Number(slot.selectedIndex) || 0,
+          rotationIntervalMs:
+            Math.max(2000, Number(slot.rotationIntervalMs) || 7000),
+          controls: slot.controls !== false
+        }))
+      : [];
+
+    if (!state.slots.length) {
+      state.slots.push({
+        id: uid(),
+        role: "student",
+        page: "dashboard",
+        panel: "hero",
+        imageIds: [],
+        mode: "automatic",
+        selectedIndex: 0,
+        rotationIntervalMs: 7000,
+        controls: true
+      });
+
+      await saveSlots();
+    }
+  }
+
   function addSlot(data = {}) {
     state.slots.push({
       id: uid(),
@@ -69,11 +193,12 @@
       mode: data.mode || "automatic",
       selectedIndex: Number(data.selectedIndex) || 0,
       rotationIntervalMs:
-        Number(data.rotationIntervalMs) || 7000,
+        Math.max(2000, Number(data.rotationIntervalMs) || 7000),
       controls: data.controls !== false
     });
 
     renderSlots();
+    saveSlots().catch(console.error);
   }
 
   function renderSlots() {
@@ -84,7 +209,7 @@
 
     if (!state.slots.length) {
       container.innerHTML =
-        '<p>No panels added yet. Click Add Panel.</p>';
+        "<p>No panels added yet. Click Add Panel.</p>";
     }
 
     state.slots.forEach(slot => {
@@ -106,21 +231,24 @@
       ).join("");
 
       const imageOptions = state.images.map(img =>
-        `<option value="${img.id}"
+        `<option value="${escapeHtml(img.id)}"
           ${slot.imageIds.includes(img.id) ? "selected" : ""}>
           ${escapeHtml(img.name)}
         </option>`
       ).join("");
 
-      const selectedImageOptions = slot.imageIds.map((id, index) => {
-        const img = state.images.find(item => item.id === id);
-        if (!img) return "";
+      const assigned = slot.imageIds
+        .map(id => state.images.find(img => img.id === id))
+        .filter(Boolean);
 
-        return `<option value="${index}"
-          ${index === slot.selectedIndex ? "selected" : ""}>
-          ${escapeHtml(img.name)}
-        </option>`;
-      }).join("");
+      const selectedImageOptions = assigned.length
+        ? assigned.map((img, index) =>
+            `<option value="${index}"
+              ${index === slot.selectedIndex ? "selected" : ""}>
+              ${escapeHtml(img.name)}
+            </option>`
+          ).join("")
+        : '<option value="0">Upload and assign images first</option>';
 
       el.innerHTML = `
         <div class="field">
@@ -138,16 +266,21 @@
               data-k="panel"
               value="${escapeHtml(slot.panel)}"
               placeholder="e.g. welcome-card"
+              maxlength="60"
             >
           </div>
 
           <label style="margin-top:10px">
-            Select Images (multiple allowed)
+            Assign Images (select multiple)
           </label>
 
           <select data-k="images" multiple size="5">
             ${imageOptions}
           </select>
+
+          <small>
+            Hold Ctrl (Windows) or Command (Mac) to select multiple images.
+          </small>
         </div>
 
         <div class="field">
@@ -168,18 +301,18 @@
 
         <div class="field">
           <label>Initial / Manual Image</label>
-
           <select data-k="selectedIndex">
             ${selectedImageOptions}
           </select>
         </div>
 
         <div class="field">
-          <label>Automatic Rotation Interval (milliseconds)</label>
+          <label>Rotation Interval (milliseconds)</label>
 
           <input
             type="number"
             min="2000"
+            max="120000"
             step="1000"
             data-k="rotationIntervalMs"
             value="${slot.rotationIntervalMs}"
@@ -213,15 +346,16 @@
 
             slot.selectedIndex = 0;
             renderSlots();
+            saveSlots().catch(console.error);
             return;
           }
 
           if (key === "selectedIndex") {
             slot.selectedIndex = Number(control.value) || 0;
           } else if (key === "rotationIntervalMs") {
-            slot.rotationIntervalMs = Math.max(
-              2000,
-              Number(control.value) || 7000
+            slot.rotationIntervalMs = Math.min(
+              120000,
+              Math.max(2000, Number(control.value) || 7000)
             );
           } else if (key === "controls") {
             slot.controls = control.checked;
@@ -230,15 +364,17 @@
           }
 
           renderPreview();
+          saveSlots().catch(console.error);
         });
       });
 
       el.querySelector(".remove").addEventListener("click", () => {
-        state.slots = state.slots.filter(
-          item => item.id !== slot.id
-        );
+        if (!confirm("Remove this panel assignment?")) return;
+
+        state.slots = state.slots.filter(item => item.id !== slot.id);
 
         renderSlots();
+        saveSlots().catch(console.error);
       });
 
       container.appendChild(el);
@@ -272,6 +408,7 @@
       const image = document.createElement("img");
       image.src = selected.url;
       image.alt = selected.name;
+      image.loading = "lazy";
 
       const info = document.createElement("div");
       info.textContent =
@@ -280,7 +417,7 @@
       const mode = document.createElement("small");
       mode.textContent =
         slot.mode === "automatic"
-          ? "Automatic rotation"
+          ? `Automatic rotation · ${slot.rotationIntervalMs / 1000}s`
           : "Manual selection";
 
       card.append(image, info, mode);
@@ -291,7 +428,7 @@
 
     if (!count) {
       preview.innerHTML =
-        "<p>Assign images to a panel to see previews.</p>";
+        "<p>Upload images and assign them to a panel to see previews.</p>";
     }
   }
 
@@ -315,10 +452,13 @@
           page: slot.page,
           panel: slot.panel,
           mode: slot.mode,
-          selectedIndex: slot.selectedIndex,
-          rotationIntervalMs: Math.max(
-            2000,
-            Number(slot.rotationIntervalMs) || 7000
+          selectedIndex: Math.min(
+            slot.selectedIndex,
+            Math.max(0, images.length - 1)
+          ),
+          rotationIntervalMs: Math.min(
+            120000,
+            Math.max(2000, Number(slot.rotationIntervalMs) || 7000)
           ),
           controls: slot.controls,
           images
@@ -333,55 +473,71 @@
 
     link.href = url;
     link.download = filename;
+
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  $("imageFiles").addEventListener("change", async event => {
+  async function handleImageUpload(event) {
     const selectedFiles = [...event.target.files];
+
     let added = 0;
+    let rejected = 0;
 
     for (const file of selectedFiles) {
-      if (!/^image\/(png|webp|jpeg)$/.test(file.type)) {
+      if (!["image/png", "image/webp", "image/jpeg"].includes(file.type)) {
+        rejected++;
         continue;
       }
 
-      const data = await file.arrayBuffer();
+      if (file.size > MAX_FILE_SIZE) {
+        rejected++;
+        continue;
+      }
 
-      const extension =
-        file.type === "image/jpeg"
-          ? "jpg"
-          : file.type.split("/")[1];
+      const extension = file.type === "image/jpeg"
+        ? "jpg"
+        : file.type === "image/png"
+          ? "png"
+          : "webp";
 
       const filename =
         safeName(file.name.replace(/\.[^.]+$/, "")) +
         "-" + uid() + "." + extension;
 
-      state.images.push({
+      const image = {
         id: uid(),
         name: file.name,
         path: "images/3d-education/uploads/" + filename,
-        data,
+        blob: file,
         url: URL.createObjectURL(file)
-      });
+      };
 
-      added++;
+      try {
+        await saveImageRecord(image);
+        state.images.push(image);
+        added++;
+      } catch (error) {
+        console.error("Could not save image:", error);
+        URL.revokeObjectURL(image.url);
+        rejected++;
+      }
     }
 
-    $("uploadStatus").textContent =
-      `Added ${added} image(s). Assign them to panels below.`;
+    status(
+      "uploadStatus",
+      `Added ${added} image(s). ${rejected} file(s) rejected. ` +
+      "Your browser workspace has been saved."
+    );
 
     renderSlots();
-  });
+    event.target.value = "";
+  }
 
-  $("addSlot").addEventListener("click", () => {
-    addSlot();
-  });
-
-  $("exportJson").addEventListener("click", () => {
+  async function exportJson() {
     const manifest = createManifest();
 
     const blob = new Blob(
@@ -391,63 +547,94 @@
 
     downloadBlob(blob, "education-images.json");
 
-    $("exportStatus").textContent =
-      "Image configuration downloaded.";
-  });
+    status("exportStatus", "Image configuration downloaded.");
+  }
 
-  $("exportPackage").addEventListener("click", async () => {
+  async function exportPackage() {
     if (!state.images.length) {
-      $("exportStatus").textContent =
-        "Please upload at least one image first.";
+      status("exportStatus", "Please upload at least one image first.");
+      return;
+    }
+
+    if (!createManifest().groups.length) {
+      status("exportStatus", "Assign at least one image to a panel first.");
       return;
     }
 
     if (!window.JSZip) {
-      $("exportStatus").textContent =
-        "ZIP library did not load. Check your internet connection.";
+      status(
+        "exportStatus",
+        "ZIP library did not load. Check your internet connection."
+      );
       return;
     }
 
-    const zip = new JSZip();
-
-    zip.file(
-      "data/education-images.json",
-      JSON.stringify(createManifest(), null, 2)
-    );
-
-    state.images.forEach(img => {
-      zip.file(img.path, img.data);
-    });
-
-    zip.file(
-      "README-PUBLISH.txt",
-      `GLOBAL LEARNING HUB IMAGE PACKAGE
-
-1. Extract this ZIP file.
-2. Copy the images and data folders into your GitHub repository root.
-3. Merge with existing folders. Do not delete existing files.
-4. Commit the changes to the main branch.
-5. Wait for GitHub Pages to deploy.
-
-Manual mode:
-The selected image is displayed until the visitor changes it.
-
-Automatic mode:
-Images rotate using the interval saved for that panel.
-
-Previous / Next controls:
-These are displayed when enabled in the panel settings.
-
-The public website cannot securely write files directly into GitHub.
-`
-    );
-
-    $("exportStatus").textContent =
-      "Preparing your ZIP package...";
+    status("exportStatus", "Preparing your GitHub ZIP package...");
 
     try {
+      await saveSlots();
+
+      const zip = new JSZip();
+      const manifest = createManifest();
+
+      zip.file(
+        "data/education-images.json",
+        JSON.stringify(manifest, null, 2)
+      );
+
+      state.images.forEach(img => {
+        zip.file(img.path, img.blob);
+      });
+
+      zip.file(
+        "README-PUBLISH.txt",
+        `GLOBAL LEARNING HUB - TRANSPARENT 3D PANEL IMAGE PACKAGE
+
+CONTENTS
+- data/education-images.json
+- images/3d-education/uploads/
+- This publishing guide
+
+PUBLISHING STEPS
+1. Download and extract this ZIP file.
+2. Open your Global Learning Hub GitHub repository.
+3. Upload the extracted images folder and data folder.
+4. Merge with the existing repository folders.
+5. Do not delete your existing website files.
+6. Allow the new education-images.json to replace the old version.
+7. Commit the changes to the main branch.
+8. Wait for GitHub Pages to deploy.
+
+IMPORTANT
+- Keep the original folder structure.
+- Do not rename the uploaded image files.
+- Do not upload the ZIP file itself as a replacement for your website.
+- The public website cannot securely write directly into GitHub.
+
+IMAGE DISPLAY
+- Automatic mode rotates assigned images.
+- Manual mode keeps the selected image.
+- Previous / Next controls appear when enabled.
+- Rotation interval is set separately for each panel.
+
+PANEL IDENTIFICATION
+Each image group is identified by:
+role + page + panel
+
+The matching website panel must contain the corresponding
+data-glh-image attribute for the image to appear.
+
+SUPPORTED IMAGE FORMATS
+PNG, WebP and JPEG.
+
+Generated: ${new Date().toISOString()}
+`
+      );
+
       const blob = await zip.generateAsync({
-        type: "blob"
+        type: "blob",
+        compression: "DEFLATE",
+        compressionOptions: { level: 5 }
       });
 
       downloadBlob(
@@ -455,41 +642,124 @@ The public website cannot securely write files directly into GitHub.
         "glh-education-images-github-package.zip"
       );
 
-      $("exportStatus").textContent =
-        "ZIP downloaded. Follow README-PUBLISH.txt inside it.";
+      status(
+        "exportStatus",
+        "ZIP downloaded successfully. Extract it and follow README-PUBLISH.txt."
+      );
     } catch (error) {
       console.error(error);
-
-      $("exportStatus").textContent =
-        "Could not create ZIP. Please try again.";
+      status(
+        "exportStatus",
+        "Could not create ZIP. Please try again."
+      );
     }
-  });
+  }
 
-  $("reset").addEventListener("click", () => {
-    if (!confirm("Clear all current images and assignments?")) {
-      return;
-    }
+  async function resetWorkspace() {
+    if (!confirm(
+      "Clear all uploaded images and panel assignments from this browser?"
+    )) return;
 
-    state.images.forEach(img => {
-      URL.revokeObjectURL(img.url);
-    });
+    state.images.forEach(img => URL.revokeObjectURL(img.url));
 
     state.images = [];
     state.slots = [];
 
+    await dbRequest("images", "readwrite", store => store.clear());
+    await dbRequest("settings", "readwrite", store => store.clear());
+
     $("imageFiles").value = "";
-    $("uploadStatus").textContent = "No images selected.";
+
+    status("uploadStatus", "Workspace cleared.");
+    status("exportStatus", "");
+
+    addSlot({
+      role: "student",
+      page: "dashboard",
+      panel: "hero",
+      mode: "automatic",
+      rotationIntervalMs: 7000,
+      controls: true
+    });
+  }
+
+  async function start() {
+    if (state.started) return;
+    state.started = true;
+
+    const requiredIds = [
+      "imageFiles",
+      "slots",
+      "preview",
+      "addSlot",
+      "exportPackage",
+      "exportJson",
+      "reset",
+      "uploadStatus",
+      "exportStatus"
+    ];
+
+    const missing = requiredIds.filter(id => !$(id));
+
+    if (missing.length) {
+      console.error("GLH Image Manager: Missing HTML elements:", missing);
+      return;
+    }
+
+    try {
+      state.db = await openDatabase();
+      await restoreWorkspace();
+
+      status(
+        "uploadStatus",
+        `${state.images.length} saved image(s) restored. ` +
+        "You can continue editing your panels."
+      );
+    } catch (error) {
+      console.error(error);
+
+      status(
+        "uploadStatus",
+        "Browser storage is unavailable. Keep this page open and export your ZIP before leaving."
+      );
+
+      state.slots = [{
+        id: uid(),
+        role: "student",
+        page: "dashboard",
+        panel: "hero",
+        imageIds: [],
+        mode: "automatic",
+        selectedIndex: 0,
+        rotationIntervalMs: 7000,
+        controls: true
+      }];
+    }
+
+    $("imageFiles").addEventListener("change", handleImageUpload);
+
+    $("addSlot").addEventListener("click", () => {
+      addSlot();
+    });
+
+    $("exportJson").addEventListener("click", exportJson);
+
+    $("exportPackage").addEventListener("click", exportPackage);
+
+    $("reset").addEventListener("click", () => {
+      resetWorkspace().catch(error => {
+        console.error(error);
+        status("exportStatus", "Could not clear the workspace.");
+      });
+    });
 
     renderSlots();
-  });
+  }
 
-  addSlot({
-    role: "student",
-    page: "dashboard",
-    panel: "hero",
-    mode: "automatic",
-    rotationIntervalMs: 7000,
-    controls: true
-  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
 
 })();
