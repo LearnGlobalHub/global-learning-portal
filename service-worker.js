@@ -6,7 +6,7 @@ const APP_FILES = [
   "./index.html",
   "./offline.html",
   "./manifest.json",
-  "./glh-icon.png"
+"./logo.png"
 ];
 
 // Install service worker and cache essential files
