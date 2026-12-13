@@ -1,15 +1,15 @@
-
-const CACHE_NAME = "global-learning-hub-v2";
+ 
+const CACHE_NAME = "global-learning-hub-v3";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.json",
-"./logo.png"
+  "./logo.png"
 ];
 
-// Install service worker and cache essential files
+// INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -18,7 +18,7 @@ self.addEventListener("install", event => {
   );
 });
 
-// Activate new service worker and remove old cache
+// ACTIVATE
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -31,14 +31,13 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Network-first strategy with offline fallback
+// FETCH
 self.addEventListener("fetch", event => {
 
   if (event.request.method !== "GET") return;
 
   const requestURL = new URL(event.request.url);
 
-  // Handle only files from this website
   if (requestURL.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -55,18 +54,14 @@ self.addEventListener("fetch", event => {
 
         return response;
       })
-
       .catch(async () => {
 
         const cached = await caches.match(event.request);
 
-        if (cached) {
-          return cached;
-        }
+        if (cached) return cached;
 
-        // Show offline page for unavailable navigation requests
         if (event.request.mode === "navigate") {
-          return caches.match("./offline.html");
+          return await caches.match("./offline.html");
         }
 
         return new Response("", {
