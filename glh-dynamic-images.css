@@ -1,0 +1,57 @@
+/* GLOBAL LEARNING HUB - DYNAMIC TRANSPARENT IMAGES */
+
+[data-glh-image] {
+  display: block;
+  max-width: 100%;
+}
+
+img[data-glh-image] {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 18px rgba(30, 41, 59, 0.15));
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.glh-image-panel {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.glh-transparent-image {
+  width: 100%;
+  max-width: 420px;
+  max-height: 360px;
+  object-fit: contain;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  img[data-glh-image] {
+    max-height: 250px;
+  }
+
+  .glh-image-panel {
+    min-height: 160px;
+  }
+
+  .glh-transparent-image {
+    max-height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[data-glh-image] {
+    transition: none;
+  }
+}
