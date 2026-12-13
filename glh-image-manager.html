@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>GLH Image Manager</title>
+  <link rel="stylesheet" href="./glh-image-manager.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="brand">GLOBAL LEARNING HUB</div>
+    <h1>Image Manager</h1>
+    <p>Manage educational illustrations for all portals</p>
+  </div>
+  <a href="./index.html" class="home-link">Back to Website</a>
+</header>
+
+<main class="container">
+
+  <section class="notice">
+    <strong>Admin Image Management</strong>
+    <p>
+      Upload transparent PNG or WebP illustrations.
+      Assign different images to Student, Faculty, Admin,
+      Parent and individual website panels.
+    </p>
+    <p>
+      After making changes, export the GitHub package and
+      publish its images and configuration in your repository.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>1. Upload Images</h2>
+    <p>Select one or multiple images from your computer.</p>
+
+    <label class="upload-button">
+      Choose Images
+      <input
+        type="file"
+        id="imageFiles"
+        accept="image/png,image/webp,image/jpeg"
+        multiple
+      >
+    </label>
+
+    <p id="uploadStatus">No images selected.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <h2>2. Assign Images to Website Panels</h2>
+        <p>Select the portal, page and panel.</p>
+      </div>
+      <button id="addSlot" class="secondary">+ Add Panel</button>
+    </div>
+
+    <div id="slots"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Image Preview</h2>
+    <div id="preview" class="preview-grid">
+      <p>Your selected images will appear here.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Publish Images</h2>
+    <p>
+      Export your images and assignments for uploading
+      into your GitHub repository.
+    </p>
+
+    <div class="actions">
+      <button id="exportPackage" class="primary">
+        Export GitHub Package
+      </button>
+
+      <button id="exportJson" class="secondary">
+        Download JSON
+      </button>
+
+      <button id="reset" class="danger">
+        Clear Selections
+      </button>
+    </div>
+
+    <p id="exportStatus"></p>
+  </section>
+
+</main>
+
+<footer>
+  Global Learning Hub | Image Management System
+</footer>
+
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
+</script>
+
+<script src="./glh-image-manager.js"></script>
+
+</body>
+</html>
