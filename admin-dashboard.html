@@ -4,260 +4,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102347">
+<meta name="theme-color" content="#172554">
 <title>Admin Dashboard | Global Learning Hub</title>
 
 <style>
-:root{
-  --navy:#102347;
-  --blue:#2563eb;
-  --purple:#6254d9;
-  --text:#172b4d;
-  --muted:#64748b;
-  --bg:#f4f7fc;
-  --border:#e2e8f0;
-  --white:#fff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-button,a{font:inherit}
-.topbar{
-  background:linear-gradient(110deg,#102347,#173b70);
-  color:white;padding:19px 5%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  box-shadow:0 5px 20px #10234722;
-}
-.brand h1{font-size:23px;letter-spacing:.2px}
-.brand p{font-size:12px;color:#cbd5e1;margin-top:5px}
-.top-actions{display:flex;gap:10px;align-items:center}
-.top-btn{
-  border:1px solid #ffffff40;
-  background:#ffffff12;color:white;
-  border-radius:9px;padding:10px 15px;
-  cursor:pointer;text-decoration:none;
-  font-size:13px;font-weight:bold;
-}
-.logout{
-  background:#fff;color:#991b1b;
-  border:0;border-radius:9px;padding:10px 17px;
-  font-weight:bold;cursor:pointer;
-}
-.container{max-width:1200px;margin:28px auto;padding:0 18px}
-.welcome{
-  background:white;border:1px solid var(--border);
-  border-radius:16px;padding:23px;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  box-shadow:0 4px 16px #10234708;
-}
-.welcome h2{font-size:21px;margin-bottom:7px}
-.welcome p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.account-label{
-  background:#eff6ff;color:#1d4ed8;
-  padding:9px 13px;border-radius:9px;
-  font-size:12px;font-weight:bold;
-}
-.section-heading{
-  font-size:18px;margin:27px 0 14px;
-  color:#18345e;
-}
-.management{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:16px;
-}
-.manage-card{
-  display:flex;gap:15px;align-items:flex-start;
-  background:white;color:var(--text);
-  text-decoration:none;padding:21px;
-  border:1px solid var(--border);
-  border-radius:14px;min-height:125px;
-  box-shadow:0 4px 15px #10234708;
-  transition:transform .2s,box-shadow .2s,border-color .2s;
-}
-.manage-card:hover{
-  transform:translateY(-3px);
-  border-color:#93b4f8;
-  box-shadow:0 9px 22px #10234712;
-}
-.card-icon{
-  width:45px;height:45px;flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:12px;background:#eff6ff;
-  font-size:22px;
-}
-.manage-card:nth-child(2) .card-icon{background:#ecfdf5}
-.manage-card h3{font-size:16px;margin:2px 0 8px}
-.manage-card p{font-size:12px;line-height:1.6;color:var(--muted)}
-.stats{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-.stat{
-  background:white;border:1px solid var(--border);
-  border-radius:13px;padding:19px;
-  box-shadow:0 4px 15px #10234708;
-}
-.stat p{font-size:12px;color:var(--muted);margin-bottom:10px}
-.stat strong{font-size:29px;color:#183b70}
-.stat.pending strong{color:#b7791f}
-.stat.approved strong{color:#15803d}
-.stat.rejected strong{color:#dc2626}
-.toolbar{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-  margin-bottom:15px;
-}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.filters button,.refresh{
-  border:1px solid var(--border);
-  background:white;color:#334155;
-  padding:9px 14px;border-radius:8px;
-  font-size:12px;font-weight:bold;cursor:pointer;
-}
-.filters button.active{background:var(--navy);color:white;border-color:var(--navy)}
-.refresh{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
-#statusMessage{
-  display:none;padding:12px 14px;border-radius:9px;
-  margin:12px 0;font-size:13px;overflow-wrap:anywhere;
-  background:#eff6ff;color:#1d4ed8;
-}
-#enrollmentList{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-  gap:14px;
-}
-.enrollment{
-  background:white;border:1px solid var(--border);
-  border-radius:13px;padding:18px;
-  box-shadow:0 4px 15px #10234708;
-  overflow-wrap:anywhere;
-}
-.enrollment h3{font-size:16px;margin-bottom:13px;color:#18345e}
-.detail{font-size:12px;line-height:1.6;color:#475569;margin:7px 0}
-.status{
-  display:inline-block;padding:6px 10px;
-  border-radius:20px;font-size:11px;
-  font-weight:bold;text-transform:capitalize;margin-top:8px;
-}
-.status.pending{background:#fff7e6;color:#a16207}
-.status.approved{background:#dcfce7;color:#166534}
-.status.rejected{background:#fee2e2;color:#991b1b}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.actions button{
-  border:0;border-radius:8px;padding:9px 13px;
-  color:white;font-size:12px;font-weight:bold;cursor:pointer;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#f5f3ff,#e0f2fe);color:#172554;min-height:100vh}
+header{background:linear-gradient(120deg,#172554,#4338ca,#7c3aed);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 8px 25px #312e8155}
+header h1{font-size:25px;margin-bottom:5px}
+header p{font-size:13px;opacity:.9}
+button,a{font-family:inherit}
+.logout{border:0;border-radius:12px;padding:11px 20px;background:linear-gradient(135deg,#fef2f2,#fecaca);color:#991b1b;font-weight:bold;cursor:pointer}
+main{max-width:1200px;margin:28px auto;padding:0 18px}
+.welcome{background:linear-gradient(120deg,#fff,#eef2ff);padding:24px;border-radius:20px;margin-bottom:22px;box-shadow:0 10px 25px #312e8118;border:1px solid #c7d2fe}
+.welcome h2{font-size:23px;margin-bottom:8px}
+.welcome p{color:#475569;overflow-wrap:anywhere}
+.section-title{font-size:19px;margin:24px 0 14px}
+.management{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:25px}
+.manage-card{display:block;text-decoration:none;color:#fff;padding:23px;border-radius:18px;min-height:135px;background:linear-gradient(135deg,#2563eb,#4f46e5,#7c3aed);box-shadow:0 10px 22px #3730a344;transition:.2s}
+.manage-card:nth-child(2){background:linear-gradient(135deg,#0f766e,#0891b2,#2563eb)}
+.manage-card:nth-child(3){background:linear-gradient(135deg,#9333ea,#6d28d9,#4338ca)}
+.manage-card:hover{transform:translateY(-4px)}
+.manage-card h3{font-size:18px;margin-bottom:10px}
+.manage-card p{font-size:13px;line-height:1.5;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:25px}
+.stat{padding:20px;border-radius:17px;background:white;box-shadow:0 7px 20px #312e8118;border:1px solid #e0e7ff}
+.stat p{font-size:13px;color:#64748b;margin-bottom:9px}
+.stat strong{font-size:29px;color:#3730a3}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button,.refresh{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:bold;background:#e0e7ff;color:#3730a3}
+.filters button.active{background:#3730a3;color:white}
+.refresh{background:#0f766e;color:white}
+#statusMessage{margin:12px 0;padding:12px 15px;border-radius:10px;background:#e0e7ff;color:#3730a3;display:none;overflow-wrap:anywhere}
+#enrollmentList{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.enrollment{background:white;border-radius:16px;padding:19px;box-shadow:0 7px 20px #312e8118;border:1px solid #e0e7ff;overflow-wrap:anywhere}
+.enrollment h3{font-size:17px;color:#312e81;margin-bottom:12px}
+.detail{font-size:13px;color:#475569;margin:8px 0;line-height:1.45}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold;margin:8px 0;text-transform:capitalize}
+.pending{background:#fef3c7;color:#92400e}
+.approved{background:#dcfce7;color:#166534}
+.rejected{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.actions button{border:0;border-radius:9px;padding:9px 13px;color:white;font-weight:bold;cursor:pointer}
 .approve{background:#15803d}
 .reject{background:#dc2626}
 .actions button:disabled{opacity:.5;cursor:not-allowed}
-.empty{
-  background:white;border:1px solid var(--border);
-  border-radius:12px;padding:25px;text-align:center;
-  color:var(--muted);font-size:13px;grid-column:1/-1;
-}
-footer{text-align:center;color:#94a3b8;font-size:12px;padding:28px 10px}
-button:focus-visible,a:focus-visible{
-  outline:3px solid #93c5fd;outline-offset:3px;
-}
-@media(max-width:700px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:480px){
-  .topbar{padding:17px}
-  .brand h1{font-size:20px}
-  .container{margin:18px auto;padding:0 13px}
-  .welcome{padding:18px}
-  .stats{gap:9px}
-  .stat{padding:14px}
-  .stat strong{font-size:25px}
-  .toolbar{align-items:flex-start}
-  .filters{width:100%}
-  .filters button{flex:1;padding:9px 7px}
-  .refresh{width:100%}
-}
+.empty{background:white;padding:25px;border-radius:15px;text-align:center;color:#64748b;grid-column:1/-1}
+footer{text-align:center;color:#64748b;font-size:12px;padding:30px 10px}
+@media(max-width:600px){header{padding:18px}header h1{font-size:21px}main{margin:18px auto}.welcome{padding:19px}}
 </style>
 </head>
 
 <body>
-
-<header class="topbar">
-  <div class="brand">
+<header>
+  <div>
     <h1>Global Learning Hub</h1>
-    <p>Administrator Control Centre</p>
+    <p>Administrator Control Panel</p>
   </div>
-  <div class="top-actions">
-    <a class="top-btn" href="admin-announcements.html">Announcements</a>
-    <button class="logout" id="logoutBtn">Logout</button>
-  </div>
+  <button class="logout" id="logoutBtn">Logout</button>
 </header>
 
-<main class="container">
-
+<main>
   <section class="welcome">
-    <div>
-      <h2>Welcome, Administrator</h2>
-      <p id="adminEmail">Verifying administrator account...</p>
-    </div>
-    <span class="account-label">Administrator Access</span>
+    <h2>Welcome, Administrator</h2>
+    <p id="adminEmail">Checking administrator account...</p>
   </section>
 
-  <h2 class="section-heading">Management Centre</h2>
-
+  <h2 class="section-title">Management Centre</h2>
   <section class="management">
     <a class="manage-card" href="admin-study-materials.html">
-      <div class="card-icon">📚</div>
-      <div>
-        <h3>Study Materials</h3>
-        <p>Upload, organise and manage learning materials for students.</p>
-      </div>
+      <h3>Study Materials Management</h3>
+      <p>Upload and manage study materials for students.</p>
     </a>
-
     <a class="manage-card" href="#enrollments">
-      <div class="card-icon">🎓</div>
-      <div>
-        <h3>Student Enrolments</h3>
-        <p>Review course enrolment requests and manage student approvals.</p>
-      </div>
+      <h3>Student Enrolment Management</h3>
+      <p>View, approve and reject student course enrolment requests.</p>
     </a>
-
     <a class="manage-card" href="admin-announcements.html">
-      <div class="card-icon">📢</div>
-      <div>
-        <h3>Announcements</h3>
-        <p>Create, publish, edit and manage website announcements.</p>
-      </div>
+      <h3>Announcement Management</h3>
+      <p>Create, edit, publish and manage website announcements.</p>
     </a>
   </section>
 
-  <h2 class="section-heading">Enrolment Statistics</h2>
-
+  <h2 class="section-title">Enrolment Statistics</h2>
   <section class="stats">
-    <div class="stat">
-      <p>Total Enrolments</p>
-      <strong id="totalCount">0</strong>
-    </div>
-    <div class="stat pending">
-      <p>Pending</p>
-      <strong id="pendingCount">0</strong>
-    </div>
-    <div class="stat approved">
-      <p>Approved</p>
-      <strong id="approvedCount">0</strong>
-    </div>
-    <div class="stat rejected">
-      <p>Rejected</p>
-      <strong id="rejectedCount">0</strong>
-    </div>
+    <div class="stat"><p>Total Enrolments</p><strong id="totalCount">0</strong></div>
+    <div class="stat"><p>Pending</p><strong id="pendingCount">0</strong></div>
+    <div class="stat"><p>Approved</p><strong id="approvedCount">0</strong></div>
+    <div class="stat"><p>Rejected</p><strong id="rejectedCount">0</strong></div>
   </section>
 
   <section id="enrollments">
-    <h2 class="section-heading">Student Enrolment Requests</h2>
-
+    <h2 class="section-title">Student Enrolment Requests</h2>
     <div class="toolbar">
       <div class="filters">
         <button class="active" data-filter="all">All</button>
@@ -265,31 +104,21 @@ button:focus-visible,a:focus-visible{
         <button data-filter="approved">Approved</button>
         <button data-filter="rejected">Rejected</button>
       </div>
-      <button class="refresh" id="refreshBtn">↻ Refresh</button>
+      <button class="refresh" id="refreshBtn">Refresh</button>
     </div>
-
-    <div id="statusMessage" role="status" aria-live="polite"></div>
-
+    <div id="statusMessage"></div>
     <div id="enrollmentList">
       <div class="empty">Loading enrolment requests...</div>
     </div>
   </section>
-
 </main>
 
-<footer>© 2026 Global Learning Hub | Administrator Dashboard</footer>
+<footer>Global Learning Hub | Administrator Dashboard</footer>
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
-
-import {
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-  collection,getDocs,doc,updateDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,getDocs,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const ADMIN_UID="eCDFaDWCPvTDkh6Vz0JYGlQd30c2";
 const ADMIN_EMAIL="jeeclassroom@gmail.com";
@@ -306,10 +135,7 @@ function showMessage(message){
   statusMessage.textContent=message;
   statusMessage.style.display="block";
 }
-
-function hideMessage(){
-  statusMessage.style.display="none";
-}
+function hideMessage(){statusMessage.style.display="none"}
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,char=>({
@@ -321,11 +147,7 @@ function formatDate(value){
   if(!value)return "Not available";
   const date=value.toDate?value.toDate():new Date(value);
   if(Number.isNaN(date.getTime()))return "Not available";
-  return date.toLocaleString("en-IN",{
-    timeZone:"Asia/Kolkata",
-    dateStyle:"medium",
-    timeStyle:"short"
-  });
+  return date.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
 }
 
 onAuthStateChanged(auth,async user=>{
@@ -334,14 +156,13 @@ onAuthStateChanged(auth,async user=>{
     return;
   }
 
-  const verified=
-    user.uid===ADMIN_UID &&
+  const verified=user.uid===ADMIN_UID &&
     user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase() &&
     sessionStorage.getItem("glh_admin_verified")==="true";
 
   if(!verified){
-    sessionStorage.removeItem("glh_admin_verified");
     await signOut(auth);
+    sessionStorage.removeItem("glh_admin_verified");
     window.location.replace("admin-login.html");
     return;
   }
@@ -352,44 +173,29 @@ onAuthStateChanged(auth,async user=>{
 });
 
 async function loadEnrollments(){
-  if(!currentAdmin)return;
-
   hideMessage();
   enrollmentList.innerHTML='<div class="empty">Loading enrolment requests...</div>';
 
   try{
     const snapshot=await getDocs(collection(db,"enrollments"));
+    allEnrollments=snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
-    allEnrollments=snapshot.docs.map(item=>({
-      id:item.id,
-      ...item.data()
-    }));
-
-    allEnrollments.sort((a,b)=>
-      (b.enrolledAt?.toMillis?.()||0)-(a.enrolledAt?.toMillis?.()||0)
-    );
+    allEnrollments.sort((a,b)=>(b.enrolledAt?.toMillis?.()||0)-(a.enrolledAt?.toMillis?.()||0));
 
     updateStatistics();
     renderEnrollments();
-
   }catch(error){
     console.error(error);
-    enrollmentList.innerHTML=
-      '<div class="empty">Unable to load enrolments. Check Firestore permissions and try again.</div>';
+    enrollmentList.innerHTML='<div class="empty">Unable to load enrolments. Please check Firestore permissions and try again.</div>';
     showMessage("Error loading enrolments: "+error.message);
   }
 }
 
 function updateStatistics(){
-  const status=item=>(item.status||"pending").toLowerCase();
-
   document.getElementById("totalCount").textContent=allEnrollments.length;
-  document.getElementById("pendingCount").textContent=
-    allEnrollments.filter(x=>status(x)==="pending").length;
-  document.getElementById("approvedCount").textContent=
-    allEnrollments.filter(x=>status(x)==="approved").length;
-  document.getElementById("rejectedCount").textContent=
-    allEnrollments.filter(x=>status(x)==="rejected").length;
+  document.getElementById("pendingCount").textContent=allEnrollments.filter(x=>(x.status||"pending").toLowerCase()==="pending").length;
+  document.getElementById("approvedCount").textContent=allEnrollments.filter(x=>(x.status||"").toLowerCase()==="approved").length;
+  document.getElementById("rejectedCount").textContent=allEnrollments.filter(x=>(x.status||"").toLowerCase()==="rejected").length;
 }
 
 function renderEnrollments(){
@@ -399,15 +205,13 @@ function renderEnrollments(){
   });
 
   if(!filtered.length){
-    enrollmentList.innerHTML=
-      '<div class="empty">No enrolment requests found in this category.</div>';
+    enrollmentList.innerHTML='<div class="empty">No enrolment requests found in this category.</div>';
     return;
   }
 
   enrollmentList.innerHTML=filtered.map(item=>{
     const status=(item.status||"pending").toLowerCase();
-    const safeStatus=["pending","approved","rejected"].includes(status)
-      ?status:"pending";
+    const safeStatus=["pending","approved","rejected"].includes(status)?status:"pending";
 
     return `
       <article class="enrollment">
@@ -416,30 +220,27 @@ function renderEnrollments(){
         <p class="detail"><b>Student ID:</b> ${escapeHTML(item.studentId||"Not available")}</p>
         <p class="detail"><b>Course ID:</b> ${escapeHTML(item.courseId||"Not available")}</p>
         <p class="detail"><b>Requested:</b> ${escapeHTML(formatDate(item.enrolledAt))}</p>
-        <span class="status ${safeStatus}">${safeStatus}</span>
-        ${safeStatus==="pending"?`
-          <div class="actions">
+        <span class="status ${safeStatus}">${escapeHTML(safeStatus)}</span>
+        <div class="actions">
+          ${safeStatus==="pending"?`
             <button class="approve" data-id="${escapeHTML(item.id)}" data-status="approved">Approve</button>
             <button class="reject" data-id="${escapeHTML(item.id)}" data-status="rejected">Reject</button>
-          </div>`:""}
-      </article>
-    `;
+          `:""}
+        </div>
+      </article>`;
   }).join("");
 }
 
 async function changeStatus(id,newStatus){
   if(!currentAdmin)return;
 
-  const confirmation=newStatus==="approved"
-    ?"Approve this student enrolment?"
-    :"Reject this student enrolment?";
-
+  const confirmation=newStatus==="approved"?"Approve this student enrolment?":"Reject this student enrolment?";
   if(!confirm(confirmation))return;
 
-  const buttons=enrollmentList.querySelectorAll("button[data-id]");
-  buttons.forEach(button=>button.disabled=true);
-
   try{
+    const buttons=enrollmentList.querySelectorAll(`button[data-id="${CSS.escape(id)}"]`);
+    buttons.forEach(button=>button.disabled=true);
+
     await updateDoc(doc(db,"enrollments",id),{
       status:newStatus,
       reviewedAt:serverTimestamp(),
@@ -448,7 +249,6 @@ async function changeStatus(id,newStatus){
 
     showMessage("Enrolment "+newStatus+" successfully.");
     await loadEnrollments();
-
   }catch(error){
     console.error(error);
     showMessage("Unable to update enrolment: "+error.message);
@@ -458,15 +258,12 @@ async function changeStatus(id,newStatus){
 
 enrollmentList.addEventListener("click",event=>{
   const button=event.target.closest("button[data-id]");
-  if(!button)return;
-  changeStatus(button.dataset.id,button.dataset.status);
+  if(button)changeStatus(button.dataset.id,button.dataset.status);
 });
 
 document.querySelectorAll(".filters button").forEach(button=>{
   button.addEventListener("click",()=>{
-    document.querySelectorAll(".filters button").forEach(item=>
-      item.classList.remove("active")
-    );
+    document.querySelectorAll(".filters button").forEach(item=>item.classList.remove("active"));
     button.classList.add("active");
     currentFilter=button.dataset.filter;
     renderEnrollments();
@@ -486,5 +283,53 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
 });
 </script>
 
+<!-- GLH MULTICOLOUR 3D PANEL THEME -->
+<style id="GLH_RANDOM_3D_THEME">
+:root{--glh-text:#202044}
+body{background:linear-gradient(135deg,#fffdf2,#edf1ff,#fff0e8,#f5edff)!important;color:var(--glh-text)}
+.glh-random-panel{color:#202044!important;border:1px solid rgba(70,60,110,.25)!important;border-radius:17px!important;box-shadow:0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)!important;transition:transform .25s ease,box-shadow .25s ease!important}
+.glh-random-panel:hover{transform:translateY(-4px)}
+body button,body input[type="button"],body input[type="submit"],body input[type="reset"],body .btn,body a.btn,body .button{background:linear-gradient(135deg,#70234d,#352080,#173b91)!important;color:white!important;border:1px solid #e5d5ff!important;border-radius:11px!important;box-shadow:0 5px 0 #25164f,0 8px 15px rgba(30,30,90,.22)!important;cursor:pointer}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),body select,body textarea{background:linear-gradient(135deg,#fff,#f2edff)!important;color:#202044!important;border:1px solid #c9b8e9!important;border-radius:9px!important;max-width:100%}
+body img,body video{max-width:100%}
+@media(max-width:600px){body table{display:block;overflow-x:auto}}
+</style>
+<script id="GLH_RANDOM_PANEL_ENGINE">
+(()=>{
+"use strict";
+const gradients=[
+"linear-gradient(135deg,#d9edff,#80bfff)","linear-gradient(135deg,#ddffe5,#83dda0)",
+"linear-gradient(135deg,#f1e0ff,#c39af2)","linear-gradient(135deg,#fff0ce,#ffbd62)",
+"linear-gradient(135deg,#d8fbff,#70dce9)","linear-gradient(135deg,#ffe0f0,#f39ac6)",
+"linear-gradient(135deg,#fff5c9,#f2d65e)","linear-gradient(135deg,#e0e4ff,#9daeff)",
+"linear-gradient(135deg,#ffe4d9,#ffad91)","linear-gradient(135deg,#dcf5ed,#8bd6c0)",
+"linear-gradient(135deg,#fce1ff,#e1a3ed)","linear-gradient(135deg,#e5f0d2,#b7d47b)"
+];
+const shuffle=a=>{const c=a.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+let pool=shuffle(gradients),index=0;
+const assigned=new WeakSet();
+const selector=".card,.panel,.box,.course-card,.dashboard-card,.stat-card,.content-card,.info-card,.section-card,.main-panel,.inner-panel,.dashboard-section,.announcement-card,.exam-card,.tutor-card,.profile-card,.feature-card,.widget,.modal-content,.form-container";
+function apply(root){
+ if(!root||!root.querySelectorAll)return;
+ const items=[];
+ if(root.matches?.(selector))items.push(root);
+ root.querySelectorAll(selector).forEach(x=>items.push(x));
+ items.forEach(panel=>{
+  if(assigned.has(panel)||panel.closest("nav,header,footer")||panel.matches("button,a,input,select,textarea,form,table,tr,td,th")||panel.closest(".no-glh-theme"))return;
+  assigned.add(panel);
+  if(index>=pool.length){pool=shuffle(gradients);index=0}
+  panel.classList.add("glh-random-panel");
+  panel.style.setProperty("background",pool[index++],"important");
+  panel.style.setProperty("color","#202044","important");
+  panel.style.setProperty("border-radius","17px","important");
+ });
+}
+function start(){
+ apply(document.body);
+ new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)apply(n)}))).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
