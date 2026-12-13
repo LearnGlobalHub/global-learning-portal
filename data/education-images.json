@@ -1,0 +1,38 @@
+
+{
+  "version": 1,
+  "updatedAt": null,
+  "rotationIntervalMs": 7000,
+  "groups": [
+    {
+      "role": "student",
+      "page": "dashboard",
+      "panel": "hero",
+      "images": []
+    },
+    {
+      "role": "faculty",
+      "page": "dashboard",
+      "panel": "hero",
+      "images": []
+    },
+    {
+      "role": "admin",
+      "page": "dashboard",
+      "panel": "hero",
+      "images": []
+    },
+    {
+      "role": "parent",
+      "page": "dashboard",
+      "panel": "hero",
+      "images": []
+    },
+    {
+      "role": "public",
+      "page": "home",
+      "panel": "hero",
+      "images": []
+    }
+  ]
+}
