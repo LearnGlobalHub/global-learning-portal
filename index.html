@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#172554">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#172554">
 <title>Global Learning Hub | Learn Without Limits</title>
 
+<link rel="stylesheet" href="./glh-dynamic-images.css">
 <script src="./global.js" defer></script>
 
 <style>
@@ -139,7 +140,7 @@ header{
   transform:translateY(-3px) scale(.95);
 }
 
-/* HEADER LOGIN AND SIGNUP */
+/* LOGIN AND SIGNUP */
 .login-buttons{
   display:flex;
   align-items:center;
@@ -148,13 +149,9 @@ header{
   flex-shrink:0;
 }
 
-.login-dropdown,
-.signup-dropdown{
-  position:relative;
-}
+.login-dropdown,.signup-dropdown{position:relative}
 
-.login-main-btn,
-.signup-btn{
+.login-main-btn,.signup-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -179,17 +176,15 @@ header{
   box-shadow:0 12px 22px #4338ca55;
 }
 
-.login-arrow{
-  font-size:11px;
-  transition:transform .3s;
-}
+.login-arrow{font-size:11px;transition:transform .3s}
 
-.login-main-btn[aria-expanded="true"] .login-arrow{
+.login-main-btn[aria-expanded="true"] .login-arrow,
+.signup-main-btn[aria-expanded="true"] .login-arrow{
   transform:rotate(180deg);
 }
 
-/* LOGIN POPUP */
-.login-popup{
+/* POPUPS */
+.login-popup,.signup-popup{
   display:none;
   position:absolute;
   top:calc(100% + 14px);
@@ -204,49 +199,22 @@ header{
   animation:popupOpen .25s ease both;
 }
 
-.login-popup.show{display:block}
+.signup-popup{width:300px;padding:15px}
+.login-popup.show,.signup-popup.show{display:block}
 
-/* SIGNUP DROPDOWN */
-.signup-popup{
-  display:none;
-  position:absolute;
-  top:calc(100% + 14px);
-  right:0;
-  width:300px;
-  padding:15px;
-  border-radius:19px;
-  background:linear-gradient(145deg,#ffffff,#eff6ff,#f5f3ff);
-  border:1px solid #ffffff;
-  box-shadow:0 18px 45px #17255435;
-  z-index:2000;
-  animation:popupOpen .25s ease both;
-}
-
-.signup-popup.show{display:block}
-
-.signup-popup-title{
-  text-align:center;
-  font-size:14px;
-  font-weight:900;
-  color:#172554;
-  margin-bottom:10px;
-}
-
-.signup-main-btn[aria-expanded="true"] .login-arrow{
-  transform:rotate(180deg);
-}
-
-@keyframes popupOpen{
-  from{opacity:0;transform:translateY(-10px) scale(.96)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-.login-popup-title{
+.signup-popup-title,.login-popup-title{
   text-align:center;
   font-size:15px;
   font-weight:900;
   color:#172554;
   margin-bottom:13px;
+}
+
+.signup-popup-title{font-size:14px;margin-bottom:10px}
+
+@keyframes popupOpen{
+  from{opacity:0;transform:translateY(-10px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
 .login-panel{
@@ -266,13 +234,8 @@ header{
   box-shadow:0 10px 20px #17255425;
 }
 
-.student-panel{
-  background:linear-gradient(120deg,#dbeafe,#bfdbfe,#c7d2fe);
-}
-
-.admin-panel{
-  background:linear-gradient(120deg,#f3e8ff,#e9d5ff,#fbcfe8);
-}
+.student-panel{background:linear-gradient(120deg,#dbeafe,#bfdbfe,#c7d2fe)}
+.admin-panel{background:linear-gradient(120deg,#f3e8ff,#e9d5ff,#fbcfe8)}
 
 .login-panel-icon{
   width:43px;
@@ -306,16 +269,14 @@ header{
   font-weight:900;
 }
 
-/* BLINKING SIGNUP BUTTON */
+/* SIGNUP */
 .signup-btn{
   color:#ffffff;
   background:linear-gradient(120deg,#7c3aed,#db2777,#2563eb);
   background-size:200% 200%;
-  animation:signupPulse 1.5s ease-in-out infinite,
-            signupGradient 4s ease infinite;
+  animation:signupPulse 1.5s ease-in-out infinite,signupGradient 4s ease infinite;
 }
 
-/* e-REGISTER BUTTON */
 .eregister-btn{
   display:inline-flex;
   align-items:center;
@@ -339,16 +300,9 @@ header{
 }
 
 @keyframes signupPulse{
-  0%,100%{
-    transform:scale(1);
-    box-shadow:0 6px 15px #7c3aed45;
-  }
-  50%{
-    transform:scale(1.06);
-    box-shadow:0 0 22px #db2777a0,0 0 35px #7c3aed55;
-  }
+  0%,100%{transform:scale(1);box-shadow:0 6px 15px #7c3aed45}
+  50%{transform:scale(1.06);box-shadow:0 0 22px #db2777a0,0 0 35px #7c3aed55}
 }
-
 @keyframes signupGradient{
   0%{background-position:0% 50%}
   50%{background-position:100% 50%}
@@ -376,13 +330,8 @@ header{
   transform-style:preserve-3d;
 }
 
-.inspiration-panel{
-  background:linear-gradient(100deg,#fef3c7,#fde68a,#fbcfe8,#ddd6fe);
-}
-
-.announcement-panel{
-  background:linear-gradient(100deg,#bfdbfe,#a5f3fc,#c7d2fe,#ddd6fe);
-}
+.inspiration-panel{background:linear-gradient(100deg,#fef3c7,#fde68a,#fbcfe8,#ddd6fe)}
+.announcement-panel{background:linear-gradient(100deg,#bfdbfe,#a5f3fc,#c7d2fe,#ddd6fe)}
 
 .scroll-label{
   min-width:185px;
@@ -395,21 +344,9 @@ header{
   background:#ffffff65;
 }
 
-.scroll-window{
-  flex:1;
-  overflow:hidden;
-  white-space:nowrap;
-}
-
-.scroll-track{
-  display:flex;
-  width:max-content;
-  animation:scrollLeft 32s linear infinite;
-}
-
-.scroll-window:hover .scroll-track{
-  animation-play-state:paused;
-}
+.scroll-window{flex:1;overflow:hidden;white-space:nowrap}
+.scroll-track{display:flex;width:max-content;animation:scrollLeft 32s linear infinite}
+.scroll-window:hover .scroll-track{animation-play-state:paused}
 
 .scroll-text{
   display:inline-block;
@@ -444,28 +381,13 @@ header{
   backface-visibility:hidden;
 }
 
-.tilt-panel:hover{
-  box-shadow:0 25px 45px #17255430;
-  z-index:5;
-}
-
+.tilt-panel:hover{box-shadow:0 25px 45px #17255430;z-index:5}
 .depth-content{transform:translateZ(18px)}
-
-.small-3d{
-  transition:transform .5s,filter .5s;
-  transform-style:preserve-3d;
-}
-
-.small-3d:hover{
-  transform:perspective(700px) rotateX(8deg) rotateY(-9deg) scale(.94);
-  filter:saturate(1.2);
-}
+.small-3d{transition:transform .5s,filter .5s;transform-style:preserve-3d}
+.small-3d:hover{transform:perspective(700px) rotateX(8deg) rotateY(-9deg) scale(.94);filter:saturate(1.2)}
 
 /* HERO */
-.hero{
-  padding:75px 0;
-  background:linear-gradient(135deg,#eff6ff,#f5f3ff,#fdf2f8);
-}
+.hero{padding:75px 0;background:linear-gradient(135deg,#eff6ff,#f5f3ff,#fdf2f8)}
 
 .hero-grid{
   display:grid;
@@ -496,11 +418,7 @@ header{
   margin-bottom:27px;
 }
 
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
-}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px}
 
 .btn{
   display:inline-block;
@@ -515,17 +433,9 @@ header{
   text-align:center;
 }
 
-.btn-primary{
-  background:linear-gradient(135deg,#bfdbfe,#a5b4fc,#c4b5fd);
-}
-
-.btn-secondary{
-  background:linear-gradient(135deg,#fbcfe8,#fecdd3,#fed7aa);
-}
-
-.btn:hover{
-  transform:perspective(700px) rotateX(12deg) rotateY(-12deg) scale(.91);
-}
+.btn-primary{background:linear-gradient(135deg,#bfdbfe,#a5b4fc,#c4b5fd)}
+.btn-secondary{background:linear-gradient(135deg,#fbcfe8,#fecdd3,#fed7aa)}
+.btn:hover{transform:perspective(700px) rotateX(12deg) rotateY(-12deg) scale(.91)}
 
 .hero-card{
   border-radius:30px;
@@ -536,11 +446,7 @@ header{
   border:1px solid white;
 }
 
-.hero-card h3{
-  font-size:25px;
-  margin-bottom:22px;
-  color:#172554;
-}
+.hero-card h3{font-size:25px;margin-bottom:22px;color:#172554}
 
 .hero-feature{
   display:flex;
@@ -559,11 +465,7 @@ header{
 .hero-feature small{color:#475569;line-height:1.5}
 
 /* STATS */
-.stats-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 
 .stat-card{
   padding:27px 15px;
@@ -578,21 +480,11 @@ header{
 .stat-card:nth-child(2){background:linear-gradient(135deg,#ddd6fe,#fbcfe8)}
 .stat-card:nth-child(3){background:linear-gradient(135deg,#bbf7d0,#a7f3d0)}
 .stat-card:nth-child(4){background:linear-gradient(135deg,#fed7aa,#fecdd3)}
-
-.stat-card .number{
-  font-size:32px;
-  font-weight:1000;
-  margin-bottom:8px;
-}
-
+.stat-card .number{font-size:32px;font-weight:1000;margin-bottom:8px}
 .stat-card p{font-size:13px;font-weight:800;color:#172554}
 
-/* OPPORTUNITY CARDS */
-.opportunity-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
+/* OPPORTUNITIES */
+.opportunity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 
 .opportunity-card{
   min-height:225px;
@@ -615,11 +507,7 @@ header{
 .card-link{color:#3730a3;font-size:13px;font-weight:900}
 
 /* LEARNING APPROACH */
-.learning-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
-}
+.learning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
 
 .learning-panel{
   padding:30px;
@@ -648,11 +536,7 @@ header{
 }
 
 /* WHY CHOOSE US */
-.why-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 
 .why-card{
   padding:24px;
@@ -683,14 +567,7 @@ header{
 }
 
 .quote-mark{font-size:45px;color:#6d28d9}
-
-.quote-box h2{
-  font-size:clamp(22px,3.5vw,34px);
-  line-height:1.5;
-  margin:12px 0;
-  color:#172554;
-}
-
+.quote-box h2{font-size:clamp(22px,3.5vw,34px);line-height:1.5;margin:12px 0;color:#172554}
 .quote-box p{color:#334155;font-weight:800}
 
 /* CTA */
@@ -703,12 +580,7 @@ header{
   box-shadow:0 20px 40px #17255425;
 }
 
-.cta-box h2{
-  font-size:clamp(25px,4vw,38px);
-  margin-bottom:14px;
-  color:#172554;
-}
-
+.cta-box h2{font-size:clamp(25px,4vw,38px);margin-bottom:14px;color:#172554}
 .cta-box p{color:#334155;line-height:1.7;margin-bottom:23px}
 
 /* FOOTER */
@@ -727,17 +599,8 @@ footer{
   margin-bottom:35px;
 }
 
-.footer-column h3{
-  margin-bottom:17px;
-  font-size:18px;
-  color:#312e81;
-}
-
-.footer-column p{
-  color:#334155;
-  font-size:13px;
-  line-height:1.8;
-}
+.footer-column h3{margin-bottom:17px;font-size:18px;color:#312e81}
+.footer-column p{color:#334155;font-size:13px;line-height:1.8}
 
 .footer-column a{
   display:block;
@@ -747,10 +610,7 @@ footer{
   transition:.3s;
 }
 
-.footer-column a:hover{
-  color:#7c3aed;
-  transform:translateX(5px);
-}
+.footer-column a:hover{color:#7c3aed;transform:translateX(5px)}
 
 .copyright{
   border-top:1px solid #64748b40;
@@ -766,7 +626,6 @@ footer{
   from{opacity:0;transform:translateY(25px) scale(.94)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
-
 .animate-in{animation:floatIn .8s ease both}
 
 @media(hover:hover) and (pointer:fine){
@@ -777,8 +636,7 @@ footer{
 @media(max-width:1050px){
   .nav-links{gap:9px}
   .nav-links a{font-size:11px}
-  .login-main-btn,
-  .signup-btn{padding:10px 12px}
+  .login-main-btn,.signup-btn{padding:10px 12px}
 }
 
 /* MOBILE MENU */
@@ -798,7 +656,6 @@ footer{
 
   .nav-links.show{display:flex}
   .nav-links a{padding:9px;font-size:13px}
-
   .login-buttons{margin-left:auto}
   .hero-grid{grid-template-columns:1fr}
   .opportunity-grid{grid-template-columns:repeat(2,1fr)}
@@ -810,7 +667,6 @@ footer{
 /* SMALL MOBILE */
 @media(max-width:560px){
   section{padding:45px 0}
-
   .logo{font-size:14px}
   .logo-image-wrap{width:49px;height:49px;min-width:49px}
   .logo-title{font-size:14px}
@@ -823,36 +679,25 @@ footer{
 
   .login-dropdown,.signup-dropdown{flex:1}
 
-  .login-main-btn,
-  .signup-btn,
-  .eregister-btn{
+  .login-main-btn,.signup-btn,.eregister-btn{
     width:100%;
     padding:12px 8px;
     font-size:11px;
   }
 
-  .login-popup,.signup-popup{
-    width:min(320px,92vw);
-    right:0;
-  }
-
+  .login-popup,.signup-popup{width:min(320px,92vw);right:0}
   .scroll-panel{width:96%;min-height:45px}
   .scroll-label{min-width:115px;padding:12px 7px;font-size:10px}
   .scroll-text{font-size:12px;padding:12px 22px}
   .view-all{padding:12px 9px;font-size:9px}
-
   .hero{padding:48px 0}
   .hero-card{padding:22px}
   .hero-actions .btn{width:100%}
 
-  .learning-grid,
-  .opportunity-grid,
-  .why-grid{grid-template-columns:1fr}
-
+  .learning-grid,.opportunity-grid,.why-grid{grid-template-columns:1fr}
   .stats-grid{gap:12px}
   .stat-card{padding:20px 10px}
   .stat-card .number{font-size:26px}
-
   .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
   .quote-box{padding:28px 18px}
   .cta-box{padding:32px 18px}
@@ -905,13 +750,8 @@ footer{
     <div class="login-buttons">
 
       <div class="login-dropdown" id="loginDropdown">
-        <button
-          type="button"
-          class="login-main-btn"
-          id="loginToggle"
-          aria-expanded="false"
-          aria-controls="loginPopup"
-        >
+        <button type="button" class="login-main-btn" id="loginToggle"
+          aria-expanded="false" aria-controls="loginPopup">
           LOGIN <span class="login-arrow">▼</span>
         </button>
 
@@ -939,13 +779,8 @@ footer{
       </div>
 
       <div class="signup-dropdown" id="signupDropdown">
-        <button
-          type="button"
-          class="signup-btn signup-main-btn"
-          id="signupToggle"
-          aria-expanded="false"
-          aria-controls="signupPopup"
-        >
+        <button type="button" class="signup-btn signup-main-btn"
+          id="signupToggle" aria-expanded="false" aria-controls="signupPopup">
           ✦ SIGN UP <span class="login-arrow">▼</span>
         </button>
 
@@ -972,9 +807,7 @@ footer{
         </div>
       </div>
 
-      <a href="external-registration.html" class="eregister-btn">
-        e-Learn ↗
-      </a>
+      <a href="external-registration.html" class="eregister-btn">e-Learn ↗</a>
 
     </div>
   </div>
@@ -1028,25 +861,27 @@ footer{
       </p>
 
       <div class="hero-actions">
-        <a href="student-register.html" class="btn btn-primary tilt-panel">
-          Student Sign Up ↗
-        </a>
-
-        <a href="external-registration.html" class="btn btn-secondary tilt-panel">
-          e-Learn ↗
-        </a>
-
-        <a href="courses.html" class="btn btn-secondary tilt-panel">
-          Explore Courses ↗
-        </a>
-
-        <a href="about.html" class="btn btn-secondary tilt-panel">
-          Discover More ↗
-        </a>
+        <a href="student-register.html" class="btn btn-primary tilt-panel">Student Sign Up ↗</a>
+        <a href="external-registration.html" class="btn btn-secondary tilt-panel">e-Learn ↗</a>
+        <a href="courses.html" class="btn btn-secondary tilt-panel">Explore Courses ↗</a>
+        <a href="about.html" class="btn btn-secondary tilt-panel">Discover More ↗</a>
       </div>
     </div>
 
+    <!-- CORRECTED HERO CARD -->
     <div class="hero-card tilt-panel">
+
+      <!-- DYNAMIC 3D HERO IMAGE -->
+      <div class="glh-image-panel">
+        <img
+          data-glh-image="public|home|hero"
+          class="glh-transparent-image"
+          src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+          alt="Global Learning Hub educational 3D illustration"
+          loading="eager"
+        >
+      </div>
+
       <div class="depth-content">
         <h3>🚀 Your Learning Journey Starts Here</h3>
 
@@ -1090,7 +925,6 @@ footer{
 <!-- PLATFORM HIGHLIGHTS -->
 <section>
   <div class="container">
-
     <div class="section-heading">
       <h2>Our Learning Hub at a Glance</h2>
       <p>A platform focused on learning, knowledge and continuous development.</p>
@@ -1103,21 +937,18 @@ footer{
           <p>Academic Courses</p>
         </div>
       </div>
-
       <div class="stat-card tilt-panel">
         <div class="depth-content">
           <div class="number">💻</div>
           <p>Online Learning</p>
         </div>
       </div>
-
       <div class="stat-card tilt-panel">
         <div class="depth-content">
           <div class="number">👨‍🏫</div>
           <p>Learning Guidance</p>
         </div>
       </div>
-
       <div class="stat-card tilt-panel">
         <div class="depth-content">
           <div class="number">🌟</div>
@@ -1125,14 +956,12 @@ footer{
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- EXPLORE OPPORTUNITIES -->
 <section>
   <div class="container">
-
     <div class="section-heading">
       <h2>Explore Learning Opportunities</h2>
       <p>Discover different ways to learn, practise and improve your skills.</p>
@@ -1201,14 +1030,12 @@ footer{
 <!-- LEARNING APPROACH -->
 <section>
   <div class="container">
-
     <div class="section-heading">
       <h2>Choose Your Learning Approach</h2>
       <p>Flexible learning opportunities to suit different needs and preferences.</p>
     </div>
 
     <div class="learning-grid">
-
       <div class="learning-panel online-panel tilt-panel">
         <div class="depth-content">
           <div class="big-icon">💻</div>
@@ -1226,7 +1053,6 @@ footer{
           <a href="offline-tutoring.html">Learn More →</a>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -1234,14 +1060,12 @@ footer{
 <!-- WHY CHOOSE US -->
 <section>
   <div class="container">
-
     <div class="section-heading">
       <h2>Why Choose Global Learning Hub?</h2>
       <p>Learning is more than collecting marks. It is about building knowledge and skills.</p>
     </div>
 
     <div class="why-grid">
-
       <div class="why-card tilt-panel">
         <div class="depth-content">
           <span>🎯</span>
@@ -1289,7 +1113,6 @@ footer{
           <p>Encourage students with guidance and a supportive learning environment.</p>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -1297,7 +1120,6 @@ footer{
 <!-- MOTIVATIONAL QUOTE -->
 <section>
   <div class="container">
-
     <div class="quote-box tilt-panel">
       <div class="depth-content">
         <div class="quote-mark">❝</div>
@@ -1305,38 +1127,29 @@ footer{
         <p>Learn Today. Lead Tomorrow. Make a Difference.</p>
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- FINAL CALL TO ACTION -->
 <section>
   <div class="container">
-
     <div class="cta-box tilt-panel">
       <div class="depth-content">
         <h2>Start Your Learning Journey Today!</h2>
         <p>Take the next step towards knowledge, confidence and personal growth. Create your student account, explore our courses and become an active learner.</p>
 
         <div class="hero-actions" style="justify-content:center;">
-          <a href="student-register.html" class="btn btn-primary tilt-panel">
-            Create Student Account ↗
-          </a>
-
-          <a href="courses.html" class="btn btn-secondary tilt-panel">
-            Explore Courses ↗
-          </a>
+          <a href="student-register.html" class="btn btn-primary tilt-panel">Create Student Account ↗</a>
+          <a href="courses.html" class="btn btn-secondary tilt-panel">Explore Courses ↗</a>
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="container">
-
     <div class="footer-grid">
 
       <div class="footer-column">
@@ -1351,8 +1164,8 @@ footer{
         <a href="courses.html">Courses</a>
         <a href="announcements.html">Announcements</a>
         <a href="contact.html">Contact</a>
-         <a href="gallery.html">🖼️ Gallery</a>
-  <a href="academic-experts.html">🎓 Our Academic Experts</a>
+        <a href="gallery.html">🖼️ Gallery</a>
+        <a href="academic-experts.html">🎓 Our Academic Experts</a>
       </div>
 
       <div class="footer-column">
@@ -1382,7 +1195,6 @@ footer{
       © <span id="year"></span> Global Learning Hub. All Rights Reserved.
       <br>Learn Without Limits. Achieve Beyond.
     </div>
-
   </div>
 </footer>
 
@@ -1393,8 +1205,7 @@ const navLinks=document.getElementById("navLinks");
 
 menuToggle.addEventListener("click",()=>{
   navLinks.classList.toggle("show");
-  menuToggle.textContent=
-    navLinks.classList.contains("show")?"✕":"☰";
+  menuToggle.textContent=navLinks.classList.contains("show")?"✕":"☰";
 });
 
 /* CLOSE MOBILE MENU AFTER NAVIGATION */
@@ -1439,8 +1250,8 @@ signupToggle.addEventListener("click",(event)=>{
 });
 
 document.addEventListener("click",(event)=>{
-  if(!loginDropdown.contains(event.target)) closeLoginPopup();
-  if(!signupDropdown.contains(event.target)) closeSignupPopup();
+  if(!loginDropdown.contains(event.target))closeLoginPopup();
+  if(!signupDropdown.contains(event.target))closeSignupPopup();
 });
 
 document.addEventListener("keydown",(event)=>{
@@ -1457,15 +1268,13 @@ document.querySelectorAll(".login-panel").forEach(link=>{
   });
 });
 
-/* CLOSE DROPDOWNS WHEN OPENING THE MOBILE MENU */
 menuToggle.addEventListener("click",()=>{
   closeLoginPopup();
   closeSignupPopup();
 });
 
 /* FOOTER YEAR */
-document.getElementById("year").textContent=
-  new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();
 
 /* DAILY INSPIRATIONAL MESSAGE */
 const dailyMessages=[
@@ -1507,9 +1316,7 @@ function updateDailyMessage(){
   const now=new Date();
   const start=new Date(now.getFullYear(),0,0);
   const day=Math.floor((now-start)/86400000);
-
-  const message=
-    "✨ "+dailyMessages[day%dailyMessages.length]+" ✨";
+  const message="✨ "+dailyMessages[day%dailyMessages.length]+" ✨";
 
   document.getElementById("dailyMessage").textContent=message;
   document.getElementById("dailyMessageClone").textContent=message;
@@ -1518,107 +1325,65 @@ function updateDailyMessage(){
 updateDailyMessage();
 
 /* FIREBASE ANNOUNCEMENTS */
-
 function showAnnouncements(messages){
+  const fallback="Welcome to Global Learning Hub. Important announcements and notices will appear here.";
+  const message=messages.length?messages.join("     ✦     "):fallback;
 
-  const fallback =
-    "Welcome to Global Learning Hub. Important announcements and notices will appear here.";
+  const first=document.getElementById("announcementContent");
+  const second=document.getElementById("announcementContentClone");
 
-  const message = messages.length
-    ? messages.join("     ✦     ")
-    : fallback;
-
-  const first = document.getElementById("announcementContent");
-  const second = document.getElementById("announcementContentClone");
-
-  if(first) first.textContent = "📢 " + message + "     ✦     ";
-  if(second) second.textContent = "📢 " + message + "     ✦     ";
+  if(first)first.textContent="📢 "+message+"     ✦     ";
+  if(second)second.textContent="📢 "+message+"     ✦     ";
 }
 
 async function loadAnnouncements(){
-
   try{
+    const {db}=await import("./firebase-config.js");
 
-    const {db} = await import("./firebase-config.js");
-
-    const {
-      collection,
-      getDocs,
-      query,
-      where
-    } = await import(
+    const {collection,getDocs,query,where}=await import(
       "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
     );
 
-    // Retrieve published announcements only
-    const announcementsQuery = query(
+    const announcementsQuery=query(
       collection(db,"announcements"),
       where("status","==","published")
     );
 
-    const snapshot = await getDocs(announcementsQuery);
+    const snapshot=await getDocs(announcementsQuery);
+    const announcements=snapshot.docs.map(doc=>doc.data());
 
-    const announcements = snapshot.docs.map(doc => doc.data());
-
-    // Latest announcements first
-    announcements.sort((a,b) => {
-
-      const dateA =
-        a.createdAt?.toMillis?.() ||
-        a.updatedAt?.toMillis?.() || 0;
-
-      const dateB =
-        b.createdAt?.toMillis?.() ||
-        b.updatedAt?.toMillis?.() || 0;
-
-      return dateB - dateA;
+    announcements.sort((a,b)=>{
+      const dateA=a.createdAt?.toMillis?.()||a.updatedAt?.toMillis?.()||0;
+      const dateB=b.createdAt?.toMillis?.()||b.updatedAt?.toMillis?.()||0;
+      return dateB-dateA;
     });
 
-    const messages = announcements.map(data => {
-
-      const title = data.title || "Notice";
-
-      const body =
-        data.message ||
-        data.announcement ||
-        data.content ||
-        data.text ||
-        "";
-
-      return title + (body ? " — " + body : "");
+    const messages=announcements.map(data=>{
+      const title=data.title||"Notice";
+      const body=data.message||data.announcement||data.content||data.text||"";
+      return title+(body?" — "+body:"");
     });
 
     showAnnouncements(messages);
 
   }catch(error){
-
     console.error("Announcement loading error:",error);
-
-    showAnnouncements([
-      "Unable to load announcements. Please visit the Announcements page."
-    ]);
-
+    showAnnouncements(["Unable to load announcements. Please visit the Announcements page."]);
   }
 }
 
-// Initial announcement loading
 loadAnnouncements();
-
-// Automatically refresh every 60 seconds
 setInterval(loadAnnouncements,60000);
-
 
 /* 3D TILT EFFECT */
 if(
   window.matchMedia("(hover:hover) and (pointer:fine)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ){
-
   document.querySelectorAll(".tilt-panel").forEach(panel=>{
 
     panel.addEventListener("pointermove",event=>{
       const rect=panel.getBoundingClientRect();
-
       const x=(event.clientX-rect.left)/rect.width;
       const y=(event.clientY-rect.top)/rect.height;
 
@@ -1626,8 +1391,7 @@ if(
       const rotateX=(.5-y)*26;
       const rotateZ=(x-.5)*3;
 
-      panel.style.transition=
-        "transform 100ms ease-out,box-shadow 200ms ease";
+      panel.style.transition="transform 100ms ease-out,box-shadow 200ms ease";
 
       panel.style.transform=
         "perspective(900px) rotateX("+rotateX+"deg) rotateY("+
@@ -1637,175 +1401,109 @@ if(
     panel.addEventListener("pointerleave",()=>{
       panel.style.transition=
         "transform 800ms cubic-bezier(.2,.8,.2,1),box-shadow 800ms ease";
-
       panel.style.transform="";
     });
-
   });
 }
 </script>
 
-
-
-  
-<!-- =====================================================
- GLOBAL LEARNING HUB
- RANDOM MULTICOLOUR 3D MASTER THEME
- Paste before </body> in remaining HTML pages only.
-===================================================== -->
-
+<!-- RANDOM MULTICOLOUR 3D MASTER THEME -->
 <style id="GLH_RANDOM_3D_THEME">
+:root{--glh-text:#202044}
 
-:root {
-  --glh-text: #202044;
+body{
+  background:linear-gradient(135deg,#fffdf2,#edf1ff,#fff0e8,#f5edff)!important;
+  color:var(--glh-text);
 }
 
-/* PAGE BACKGROUND */
-body {
-  background: linear-gradient(
-    135deg,
-    #fffdf2,
-    #edf1ff,
-    #fff0e8,
-    #f5edff
-  ) !important;
-  color: var(--glh-text);
+.glh-random-panel{
+  color:#202044!important;
+  border:1px solid rgba(70,60,110,.25)!important;
+  border-radius:17px!important;
+  box-shadow:0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important;
 }
 
-/* INDIVIDUAL 3D PANELS */
-.glh-random-panel {
-  color: #202044 !important;
-  border: 1px solid rgba(70,60,110,.25) !important;
-  border-radius: 17px !important;
-
-  box-shadow:
-    0 6px 0 rgba(50,50,100,.14),
-    0 11px 22px rgba(30,40,90,.15),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease !important;
+.glh-random-panel:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 0 rgba(50,50,100,.10),0 16px 26px rgba(30,40,90,.20),inset 0 2px 6px rgba(255,255,255,.85)!important;
 }
 
-.glh-random-panel:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 10px 0 rgba(50,50,100,.10),
-    0 16px 26px rgba(30,40,90,.20),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-}
-
-/* 3D BUTTONS */
+/* THEME BUTTONS WITHOUT OVERRIDING THEIR ORIGINAL COLOURS */
 body button,
 body input[type="button"],
 body input[type="submit"],
 body input[type="reset"],
-body .btn,
-body a.btn,
-body .button {
-  background: linear-gradient(
-    135deg,
-    #70234d,
-    #352080,
-    #173b91
-  ) !important;
-
-  color: #ffffff !important;
-  border: 1px solid #e5d5ff !important;
-  border-radius: 11px !important;
-
-  box-shadow:
-    0 5px 0 #25164f,
-    0 8px 15px rgba(30,30,90,.22) !important;
-
-  transition: all .2s ease !important;
-  cursor: pointer;
+body .button{
+  background:linear-gradient(135deg,#70234d,#352080,#173b91)!important;
+  color:#ffffff!important;
+  border:1px solid #e5d5ff!important;
+  border-radius:11px!important;
+  box-shadow:0 5px 0 #25164f,0 8px 15px rgba(30,30,90,.22)!important;
+  transition:all .2s ease!important;
+  cursor:pointer;
 }
 
 body button:hover,
 body input[type="button"]:hover,
 body input[type="submit"]:hover,
-body .btn:hover,
-body a.btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.15);
+body .button:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.15);
 }
 
 body button:active,
-body input[type="submit"]:active,
-body .btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #25164f !important;
+body input[type="submit"]:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 #25164f!important;
 }
 
 /* FORM FIELDS */
 body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 body select,
-body textarea {
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #f2edff
-  ) !important;
-
-  color: #202044 !important;
-  border: 1px solid #c9b8e9 !important;
-  border-radius: 9px !important;
-  max-width: 100%;
+body textarea{
+  background:linear-gradient(135deg,#ffffff,#f2edff)!important;
+  color:#202044!important;
+  border:1px solid #c9b8e9!important;
+  border-radius:9px!important;
+  max-width:100%;
 }
 
 /* TABLES */
-body table {
-  max-width: 100%;
-  border-collapse: collapse;
-  border-radius: 12px;
-  overflow: hidden;
+body table{
+  max-width:100%;
+  border-collapse:collapse;
+  border-radius:12px;
+  overflow:hidden;
 }
 
-body th {
-  background: linear-gradient(
-    135deg,
-    #512080,
-    #243b91
-  ) !important;
-
-  color: #ffffff !important;
-  padding: 12px !important;
+body th{
+  background:linear-gradient(135deg,#512080,#243b91)!important;
+  color:#ffffff!important;
+  padding:12px!important;
 }
 
-body td {
-  color: #202044 !important;
-  padding: 10px !important;
-  border-bottom: 1px solid #ddd6ef !important;
+body td{
+  color:#202044!important;
+  padding:10px!important;
+  border-bottom:1px solid #ddd6ef!important;
 }
 
-body tr:nth-child(even) {
-  background: #f0edff !important;
-}
+body tr:nth-child(even){background:#f0edff!important}
 
-/* RESPONSIVE IMAGES */
-body img,
-body video {
-  max-width: 100%;
-}
+/* RESPONSIVE MEDIA */
+body img,body video{max-width:100%}
 
-/* MOBILE TABLE SUPPORT */
-@media(max-width:600px) {
-  body table {
-    display: block;
-    overflow-x: auto;
-  }
+@media(max-width:600px){
+  body table{display:block;overflow-x:auto}
 }
-
 </style>
 
 <script id="GLH_RANDOM_PANEL_ENGINE">
-(function () {
+(function(){
   "use strict";
 
-  /* DIFFERENT GRADIENT COLOURS */
-  const gradients = [
+  const gradients=[
     "linear-gradient(135deg,#d9edff,#80bfff)",
     "linear-gradient(135deg,#ddffe5,#83dda0)",
     "linear-gradient(135deg,#f1e0ff,#c39af2)",
@@ -1838,198 +1536,116 @@ body video {
     "linear-gradient(135deg,#dceaff,#a1c7f0)"
   ];
 
-  /* SHUFFLE COLOURS RANDOMLY */
-  function shuffle(array) {
-    const copy = array.slice();
-
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+  function shuffle(array){
+    const copy=array.slice();
+    for(let i=copy.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
     }
-
     return copy;
   }
 
-  let colourPool = shuffle(gradients);
-  let colourIndex = 0;
+  let colourPool=shuffle(gradients);
+  let colourIndex=0;
+  const assigned=new WeakSet();
 
-  const assigned = new WeakSet();
-
-  /* COMMON PANEL SELECTORS */
-  const panelSelector = [
-    ".card",
-    ".panel",
-    ".box",
-    ".course-card",
-    ".dashboard-card",
-    ".stat-card",
-    ".content-card",
-    ".info-card",
-    ".section-card",
-    ".main-panel",
-    ".inner-panel",
-    ".dashboard-section",
-    ".announcement-card",
-    ".exam-card",
-    ".tutor-card",
-    ".profile-card",
-    ".feature-card",
-    ".widget",
-    ".modal-content",
-    ".form-container",
-    "[class*='card']",
-    "[class*='panel']",
-    "[class*='widget']",
-    "[class*='tile']"
+  const panelSelector=[
+    ".card",".panel",".box",".course-card",".dashboard-card",
+    ".stat-card",".content-card",".info-card",".section-card",
+    ".main-panel",".inner-panel",".dashboard-section",
+    ".announcement-card",".exam-card",".tutor-card",
+    ".profile-card",".feature-card",".widget",".modal-content",
+    ".form-container","[class*='card']","[class*='panel']",
+    "[class*='widget']","[class*='tile']"
   ].join(",");
 
-  function nextColour() {
-    if (colourIndex >= colourPool.length) {
-      colourPool = shuffle(gradients);
-      colourIndex = 0;
+  function nextColour(){
+    if(colourIndex>=colourPool.length){
+      colourPool=shuffle(gradients);
+      colourIndex=0;
     }
-
     return colourPool[colourIndex++];
   }
 
-  function applyColours(root) {
-    if (!root || !root.querySelectorAll) return;
+  function applyColours(root){
+    if(!root||!root.querySelectorAll)return;
 
-    const elements = [];
+    const elements=[];
 
-    if (root.matches && root.matches(panelSelector)) {
-      elements.push(root);
-    }
+    if(root.matches&&root.matches(panelSelector))elements.push(root);
+    root.querySelectorAll(panelSelector).forEach(element=>elements.push(element));
 
-    root.querySelectorAll(panelSelector).forEach(element => {
-      elements.push(element);
-    });
+    elements.forEach(panel=>{
+      if(assigned.has(panel))return;
 
-    elements.forEach(panel => {
-
-      if (assigned.has(panel)) return;
-
-      /* PROTECT IMPORTANT WEBSITE ELEMENTS */
-      if (
-        panel.closest("nav, header, footer") ||
-        panel.matches(
-          "button,a,input,select,textarea,form,table,tr,td,th"
-        ) ||
-        panel.classList.contains("no-glh-theme") ||
+      if(
+        panel.closest("nav,header,footer")||
+        panel.matches("button,a,input,select,textarea,form,table,tr,td,th")||
+        panel.classList.contains("no-glh-theme")||
         panel.closest(".no-glh-theme")
-      ) return;
+      )return;
 
       assigned.add(panel);
-
-      const colour = nextColour();
+      const colour=nextColour();
 
       panel.classList.add("glh-random-panel");
-
-      panel.style.setProperty(
-        "background",
-        colour,
-        "important"
-      );
-
-      panel.style.setProperty(
-        "color",
-        "#202044",
-        "important"
-      );
-
-      panel.style.setProperty(
-        "border-radius",
-        "17px",
-        "important"
-      );
-
+      panel.style.setProperty("background",colour,"important");
+      panel.style.setProperty("color","#202044","important");
+      panel.style.setProperty("border-radius","17px","important");
       panel.style.setProperty(
         "box-shadow",
         "0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)",
         "important"
       );
-
     });
   }
 
-  function startTheme() {
+  function startTheme(){
     applyColours(document.body);
 
-    /* SUPPORT PANELS ADDED LATER BY FIREBASE */
-    const observer = new MutationObserver(records => {
-      records.forEach(record => {
-        record.addedNodes.forEach(node => {
-          if (node.nodeType === 1) {
-            applyColours(node);
-          }
+    const observer=new MutationObserver(records=>{
+      records.forEach(record=>{
+        record.addedNodes.forEach(node=>{
+          if(node.nodeType===1)applyColours(node);
         });
       });
     });
 
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
+    observer.observe(document.body,{childList:true,subtree:true});
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      startTheme,
-      { once: true }
-    );
-  } else {
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",startTheme,{once:true});
+  }else{
     startTheme();
   }
-
 })();
 </script>
 
-
-<!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
-
-
-<!-- GLOBAL LEARNING HUB AI HELP DESK -->
+<!-- AI HELP DESK -->
 <script src="./ai-helpdesk.js" defer></script>
 
-
-<!-- GLOBAL LEARNING HUB PWA SERVICE WORKER -->
+<!-- PWA SERVICE WORKER -->
 <script>
-(function () {
+(function(){
   "use strict";
 
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-
-      navigator.serviceWorker.register("./service-worker.js", {
-        scope: "./"
-      })
-
-      .then(function (registration) {
-        console.log(
-          "Global Learning Hub PWA successfully registered:",
-          registration.scope
-        );
-      })
-
-      .catch(function (error) {
-        console.error(
-          "Global Learning Hub PWA registration failed:",
-          error
-        );
-      });
-
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
+        .then(function(registration){
+          console.log("Global Learning Hub PWA successfully registered:",registration.scope);
+        })
+        .catch(function(error){
+          console.error("Global Learning Hub PWA registration failed:",error);
+        });
     });
   }
 })();
 </script>
-<!-- GLOBAL LEARNING HUB - DYNAMIC 3D IMAGE SYSTEM -->
 
-<link rel="stylesheet" href="./glh-dynamic-images.css">
-
+<!-- DYNAMIC 3D IMAGE SYSTEM -->
 <script src="./glh-dynamic-images.js"></script>
-
-<!-- END DYNAMIC IMAGE SYSTEM -->
 
 </body>
 </html>
