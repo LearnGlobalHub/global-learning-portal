@@ -4,12 +4,12 @@
   "name": "Global Learning Hub",
   "short_name": "GLH",
   "description": "Learn Without Limits",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#4338ca",
+  "theme_color": "#172554",
   "icons": [
     {
       "src": "./pwa-icons/icon-192.png",
