@@ -4,197 +4,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102347">
+<meta name="theme-color" content="#172554">
 <title>Announcement Management | Global Learning Hub</title>
-
 <style>
-:root{
-  --navy:#102347;
-  --blue:#2563eb;
-  --text:#172b4d;
-  --muted:#64748b;
-  --bg:#f4f7fc;
-  --border:#e2e8f0;
-  --white:#fff;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--bg);color:var(--text);min-height:100vh;
-}
-button,a,input,textarea,select{font:inherit}
-.topbar{
-  background:linear-gradient(110deg,#102347,#173b70);
-  color:white;padding:19px 5%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:14px;flex-wrap:wrap;
-  box-shadow:0 5px 20px #10234722;
-}
-.brand h1{font-size:22px}
-.brand p{font-size:12px;color:#cbd5e1;margin-top:5px}
-.top-actions{display:flex;gap:9px;flex-wrap:wrap}
-.top-actions a,.top-actions button{
-  padding:10px 14px;border-radius:8px;
-  font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;
-}
-.back-link{
-  color:white;background:#ffffff12;
-  border:1px solid #ffffff40;
-}
-.logout{
-  background:white;color:#991b1b;border:0;
-}
-.container{max-width:1100px;width:94%;margin:27px auto}
-.page-intro{margin-bottom:20px}
-.page-intro h2{font-size:21px;margin-bottom:7px}
-.page-intro p{font-size:13px;line-height:1.6;color:var(--muted)}
-.panel{
-  background:white;border:1px solid var(--border);
-  border-radius:14px;padding:22px;margin-bottom:18px;
-  box-shadow:0 4px 16px #10234708;
-}
-.panel-heading{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-  margin-bottom:17px;
-}
-.panel h2{font-size:17px;color:#18345e}
-.panel-description{
-  font-size:12px;color:var(--muted);
-  line-height:1.6;margin-top:8px;
-}
-label{
-  display:block;font-size:12px;font-weight:bold;
-  color:#334155;margin:15px 0 7px;
-}
-input,textarea,select{
-  width:100%;padding:12px 13px;
-  border:1px solid #cbd5e1;border-radius:8px;
-  background:white;color:var(--text);
-  font-size:13px;outline:none;
-}
-input:focus,textarea:focus,select:focus{
-  border-color:#6094ef;
-  box-shadow:0 0 0 3px #dbeafe;
-}
-textarea{min-height:125px;resize:vertical;line-height:1.6}
-.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.btn{
-  border:0;border-radius:8px;padding:10px 15px;
-  font-size:12px;font-weight:bold;cursor:pointer;
-  text-decoration:none;display:inline-block;
-}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:#2563eb;color:white}
-.secondary{background:#eaf0f8;color:#334155}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#f4f6ff,#f5f3ff,#ecfeff);color:#172554;min-height:100vh}
+header{background:linear-gradient(120deg,#172554,#2563eb,#7042e8);color:white;padding:24px 5%;text-align:center}
+header h1{font-size:27px;margin-bottom:7px}
+header p{font-size:13px;color:#dbeafe}
+.container{max-width:1100px;width:94%;margin:25px auto}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:15px;padding:22px;margin-bottom:20px;box-shadow:0 5px 18px rgba(15,23,42,.06)}
+.panel h2{color:#1d4ed8;font-size:20px;margin-bottom:16px}
+label{display:block;font-weight:bold;font-size:13px;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:14px;background:white}
+textarea{min-height:110px;resize:vertical}
+button,.action-link{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
+.primary{background:linear-gradient(120deg,#2563eb,#7042e8);color:white}
+.secondary{background:#e2e8f0;color:#172554}
 .publish{background:#dcfce7;color:#166534}
-.unpublish{background:#fff7e6;color:#92400e}
+.unpublish{background:#fef3c7;color:#92400e}
 .delete{background:#fee2e2;color:#991b1b}
 .edit{background:#dbeafe;color:#1d4ed8}
-.notice{
-  display:none;padding:12px 14px;border-radius:9px;
-  margin-bottom:15px;font-size:13px;line-height:1.5;
-  overflow-wrap:anywhere;
-}
+.button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.notice{padding:13px;border-radius:9px;margin-bottom:15px;font-size:14px;line-height:1.5;display:none;overflow-wrap:anywhere}
 .notice.error{display:block;background:#fee2e2;color:#991b1b}
 .notice.success{display:block;background:#dcfce7;color:#166534}
-.notice.info{display:block;background:#eff6ff;color:#1d4ed8}
-.announcement{
-  border:1px solid var(--border);border-radius:11px;
-  padding:17px;margin-top:12px;background:white;
-}
-.announcement h3{font-size:15px;color:#18345e;margin-bottom:9px}
-.announcement p{
-  font-size:13px;line-height:1.7;color:#475569;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.meta{font-size:11px;color:var(--muted);margin-top:10px}
-.status{
-  display:inline-block;border-radius:20px;
-  padding:5px 10px;font-size:10px;font-weight:bold;
-  margin-top:10px;
-}
+.notice.info{display:block;background:#dbeafe;color:#1e40af}
+.announcement{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:13px;background:#fff}
+.announcement h3{font-size:16px;margin-bottom:7px;color:#1e3a8a}
+.announcement p{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:12px;color:#64748b;margin-top:10px}
+.status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:bold;margin-top:9px}
 .status.published{background:#dcfce7;color:#166534}
 .status.draft{background:#f1f5f9;color:#475569}
-.empty{
-  padding:24px;text-align:center;color:var(--muted);
-  font-size:13px;background:#f8fafc;border-radius:10px;
-  margin-top:12px;
-}
 #adminArea{display:none}
-footer{
-  text-align:center;color:#94a3b8;
-  padding:25px 10px;font-size:12px;
-}
-button:focus-visible,a:focus-visible{
-  outline:3px solid #93c5fd;outline-offset:3px;
-}
-@media(max-width:600px){
-  .topbar{padding:17px}
-  .brand h1{font-size:20px}
-  .container{margin:19px auto}
-  .panel{padding:16px}
-  .button-row .btn{flex:1 1 auto;text-align:center}
-}
+#loginMessage{display:none}
+footer{background:#172554;color:#cbd5e1;text-align:center;padding:18px;font-size:12px;margin-top:30px}
+@media(max-width:600px){header h1{font-size:22px}.panel{padding:16px}.button-row button{flex:1 1 auto}}
 </style>
 </head>
-
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <h1>Global Learning Hub</h1>
-    <p>Announcement Management Centre</p>
-  </div>
-
-  <div class="top-actions">
-    <a href="admin-dashboard.html" class="back-link">← Dashboard</a>
-    <button type="button" class="logout" id="logoutButton">Sign Out</button>
-  </div>
+<header>
+  <h1>Announcement Management</h1>
+  <p>Global Learning Hub | Administrator Centre</p>
 </header>
 
 <main class="container">
-
-  <section class="page-intro">
-    <h2>Announcement Management</h2>
-    <p>Create and manage announcements for the Global Learning Hub website.</p>
-  </section>
-
   <section class="panel" id="loginMessage">
     <h2>Administrator Login Required</h2>
-    <p class="panel-description" id="loginText">
-      Please sign in using your authorised administrator account.
-    </p>
+    <div id="loginText">Please sign in using your authorised administrator account.</div>
     <div class="button-row">
-      <a class="btn primary" href="admin-login.html">Go to Admin Login</a>
+      <a class="action-link primary" href="admin-login.html">Go to Admin Login</a>
     </div>
   </section>
 
   <div id="adminArea">
-
     <section class="panel">
-      <div class="panel-heading">
-        <h2 id="formHeading">Create New Announcement</h2>
-      </div>
-
-      <div id="messageBox" class="notice" role="status" aria-live="polite"></div>
+      <h2>Create / Edit Announcement</h2>
+      <div id="messageBox" class="notice"></div>
 
       <form id="announcementForm">
-
         <label for="announcementTitle">Announcement Title</label>
-        <input
-          type="text"
-          id="announcementTitle"
-          maxlength="120"
-          placeholder="Enter announcement title"
-          required>
+        <input type="text" id="announcementTitle" maxlength="120" placeholder="Enter announcement title" required>
 
         <label for="announcementMessage">Announcement Message</label>
-        <textarea
-          id="announcementMessage"
-          maxlength="1500"
-          placeholder="Enter announcement details"
-          required></textarea>
+        <textarea id="announcementMessage" maxlength="1500" placeholder="Enter announcement details" required></textarea>
 
         <label for="announcementStatus">Publication Status</label>
         <select id="announcementStatus">
@@ -203,42 +78,29 @@ button:focus-visible,a:focus-visible{
         </select>
 
         <div class="button-row">
-          <button type="submit" class="btn primary" id="saveButton">
-            Save Announcement
-          </button>
-
-          <button type="button" class="btn secondary"
-            id="cancelButton" style="display:none">
-            Cancel Edit
-          </button>
+          <button type="submit" class="primary" id="saveButton">Save Announcement</button>
+          <button type="button" class="secondary" id="cancelButton" style="display:none">Cancel Edit</button>
         </div>
-
       </form>
     </section>
 
     <section class="panel">
-      <div class="panel-heading">
-        <h2>Manage Announcements</h2>
-        <button type="button" class="btn secondary" id="refreshButton">
-          ↻ Refresh
-        </button>
-      </div>
-
-      <p class="panel-description">
-        Published announcements can be displayed on the homepage.
-        Draft announcements remain hidden from visitors.
+      <h2>Manage Announcements</h2>
+      <p style="font-size:13px;color:#64748b;line-height:1.6">
+        Published announcements can be displayed on the public announcements page. Draft announcements remain hidden from visitors.
       </p>
-
-      <div id="announcementList">
-        <div class="empty">Loading announcements...</div>
-      </div>
+      <div id="announcementList">Loading announcements...</div>
     </section>
 
     <section class="panel">
       <h2>Administrator Account</h2>
-      <p class="panel-description" id="adminEmail"></p>
+      <p id="adminEmail" style="font-size:14px;color:#475569"></p>
+      <div class="button-row">
+        <button type="button" class="secondary" id="refreshButton">Refresh Announcements</button>
+        <button type="button" class="delete" id="logoutButton">Sign Out</button>
+        <a class="action-link secondary" href="admin-dashboard.html">Back to Dashboard</a>
+      </div>
     </section>
-
   </div>
 </main>
 
@@ -246,15 +108,8 @@ button:focus-visible,a:focus-visible{
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
-
-import {
-  onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-  collection,addDoc,getDocs,doc,updateDoc,
-  deleteDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {collection,addDoc,getDocs,doc,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const ADMIN_UID="eCDFaDWCPvTDkh6Vz0JYGlQd30c2";
 const ADMIN_EMAIL="jeeclassroom@gmail.com";
@@ -273,51 +128,43 @@ const messageBox=document.getElementById("messageBox");
 
 let currentAdmin=null;
 let editingId=null;
-let saving=false;
 
 function showMessage(message,type="info"){
   messageBox.textContent=message;
   messageBox.className="notice "+type;
 }
-
 function clearMessage(){
   messageBox.textContent="";
   messageBox.className="notice";
 }
-
 function escapeHTML(value=""){
   return String(value).replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
-
 function resetForm(){
   form.reset();
   editingId=null;
   saveButton.textContent="Save Announcement";
   cancelButton.style.display="none";
-  document.getElementById("formHeading").textContent="Create New Announcement";
   clearMessage();
 }
-
 function formatDate(timestamp){
-  if(!timestamp||!timestamp.toDate)return "Date not available";
-  return timestamp.toDate().toLocaleString("en-IN",{
-    timeZone:"Asia/Kolkata",
-    dateStyle:"medium",
-    timeStyle:"short"
-  });
+  if(!timestamp)return "Date not available";
+  const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
+  if(Number.isNaN(date.getTime()))return "Date not available";
+  return date.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
 }
 
-/* VERIFY ADMINISTRATOR */
 onAuthStateChanged(auth,async user=>{
   if(!user){
-    window.location.replace("admin-login.html");
+    adminArea.style.display="none";
+    loginMessage.style.display="block";
+    loginText.textContent="Please sign in using your authorised administrator account.";
     return;
   }
 
-  const isAdmin=
-    user.uid===ADMIN_UID &&
+  const isAdmin=user.uid===ADMIN_UID &&
     user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase() &&
     sessionStorage.getItem("glh_admin_verified")==="true";
 
@@ -325,48 +172,34 @@ onAuthStateChanged(auth,async user=>{
     adminArea.style.display="none";
     loginMessage.style.display="block";
     loginText.textContent="Access denied. Please sign in using the authorised administrator account.";
-    sessionStorage.removeItem("glh_admin_verified");
     await signOut(auth);
-    window.location.replace("admin-login.html");
+    sessionStorage.removeItem("glh_admin_verified");
     return;
   }
 
   currentAdmin=user;
   loginMessage.style.display="none";
   adminArea.style.display="block";
-
-  document.getElementById("adminEmail").textContent=
-    "Signed in as: "+user.email;
-
+  document.getElementById("adminEmail").textContent="Signed in as: "+user.email;
   await loadAnnouncements();
 });
 
-/* SAVE OR UPDATE */
 form.addEventListener("submit",async event=>{
   event.preventDefault();
-
-  if(!currentAdmin||saving)return;
+  if(!currentAdmin)return;
 
   const title=titleInput.value.trim();
   const message=messageInput.value.trim();
   const status=statusInput.value;
+  const wasEditing=Boolean(editingId);
+  const idBeingEdited=editingId;
 
   if(!title||!message){
-    showMessage("Please enter both the announcement title and message.","error");
+    showMessage("Please enter both title and message.","error");
     return;
   }
 
-  if(!["draft","published"].includes(status)){
-    showMessage("Please select a valid publication status.","error");
-    return;
-  }
-
-  const wasEditing=Boolean(editingId);
-  const targetId=editingId;
-
-  saving=true;
   saveButton.disabled=true;
-  cancelButton.disabled=true;
   saveButton.textContent="Saving...";
 
   try{
@@ -378,206 +211,163 @@ form.addEventListener("submit",async event=>{
     };
 
     if(wasEditing){
-      await updateDoc(doc(db,"announcements",targetId),data);
+      await updateDoc(doc(db,"announcements",idBeingEdited),data);
     }else{
       data.createdAt=serverTimestamp();
+      data.createdBy=currentAdmin.email;
       await addDoc(collection(db,"announcements"),data);
     }
 
     resetForm();
-
-    showMessage(
-      wasEditing
-        ?"Announcement updated successfully."
-        :"Announcement saved successfully.",
-      "success"
-    );
-
+    showMessage(wasEditing?"Announcement updated successfully.":"Announcement saved successfully.","success");
     await loadAnnouncements();
 
   }catch(error){
     console.error(error);
     showMessage("Unable to save announcement: "+error.message,"error");
-
   }finally{
-    saving=false;
     saveButton.disabled=false;
-    cancelButton.disabled=false;
-    saveButton.textContent=editingId
-      ?"Update Announcement"
-      :"Save Announcement";
+    saveButton.textContent=editingId?"Update Announcement":"Save Announcement";
   }
 });
 
-/* LOAD ANNOUNCEMENTS */
 async function loadAnnouncements(){
   if(!currentAdmin)return;
-
-  list.innerHTML='<div class="empty">Loading announcements...</div>';
+  list.textContent="Loading announcements...";
 
   try{
     const snapshot=await getDocs(collection(db,"announcements"));
+    const items=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+    items.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
 
-    const items=snapshot.docs.map(item=>({
-      id:item.id,
-      ...item.data()
-    }));
-
-    items.sort((a,b)=>
-      (b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)
-    );
-
-    if(items.length===0){
-      list.innerHTML='<div class="empty">No announcements created yet.</div>';
+    if(!items.length){
+      list.textContent="No announcements created yet.";
       return;
     }
 
     list.innerHTML="";
-
     items.forEach(item=>{
       const card=document.createElement("article");
       card.className="announcement";
 
+      const safeTitle=escapeHTML(item.title||"Untitled");
+      const safeMessage=escapeHTML(item.message||"");
       const published=item.status==="published";
 
       card.innerHTML=`
-        <h3>${escapeHTML(item.title||"Untitled")}</h3>
-        <p>${escapeHTML(item.message||"")}</p>
-        <span class="status ${published?"published":"draft"}">
-          ${published?"PUBLISHED":"DRAFT"}
-        </span>
-        <div class="meta">
-          Created: ${escapeHTML(formatDate(item.createdAt))}
-        </div>
+        <h3>${safeTitle}</h3>
+        <p>${safeMessage}</p>
+        <span class="status ${published?"published":"draft"}">${published?"PUBLISHED":"DRAFT"}</span>
+        <div class="meta">Created: ${escapeHTML(formatDate(item.createdAt))}</div>
         <div class="button-row">
-          <button type="button" class="btn edit" data-action="edit">Edit</button>
-          <button type="button"
-            class="btn ${published?"unpublish":"publish"}"
-            data-action="toggle">
-            ${published?"Unpublish":"Publish"}
-          </button>
-          <button type="button" class="btn delete" data-action="delete">Delete</button>
-        </div>
-      `;
+          <button class="edit" data-action="edit">Edit</button>
+          <button class="${published?"unpublish":"publish"}" data-action="toggle">${published?"Unpublish":"Publish"}</button>
+          <button class="delete" data-action="delete">Delete</button>
+        </div>`;
 
-      card.querySelector('[data-action="edit"]').addEventListener(
-        "click",()=>editAnnouncement(item)
-      );
-
-      card.querySelector('[data-action="toggle"]').addEventListener(
-        "click",()=>togglePublication(item)
-      );
-
-      card.querySelector('[data-action="delete"]').addEventListener(
-        "click",()=>removeAnnouncement(item)
-      );
-
+      card.querySelector('[data-action="edit"]').addEventListener("click",()=>editAnnouncement(item));
+      card.querySelector('[data-action="toggle"]').addEventListener("click",()=>togglePublication(item));
+      card.querySelector('[data-action="delete"]').addEventListener("click",()=>removeAnnouncement(item));
       list.appendChild(card);
     });
-
   }catch(error){
     console.error(error);
-    list.innerHTML=
-      '<div class="empty">Could not load announcements. Please check Firestore security rules and try again.</div>';
+    list.textContent="Could not load announcements. Check Firestore security rules.";
   }
 }
 
-/* EDIT */
 function editAnnouncement(item){
-  if(saving)return;
-
   editingId=item.id;
   titleInput.value=item.title||"";
   messageInput.value=item.message||"";
-  statusInput.value=item.status==="published"?"published":"draft";
-
+  statusInput.value=item.status||"draft";
   saveButton.textContent="Update Announcement";
   cancelButton.style.display="inline-block";
-  document.getElementById("formHeading").textContent="Edit Announcement";
-
   clearMessage();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* PUBLISH / UNPUBLISH */
 async function togglePublication(item){
-  if(!currentAdmin||saving)return;
-
+  if(!currentAdmin)return;
   const newStatus=item.status==="published"?"draft":"published";
-
-  const confirmed=window.confirm(
-    newStatus==="published"
-      ?"Publish this announcement?"
-      :"Unpublish this announcement?"
-  );
-
-  if(!confirmed)return;
 
   try{
     await updateDoc(doc(db,"announcements",item.id),{
       status:newStatus,
       updatedAt:serverTimestamp()
     });
-
-    showMessage(
-      newStatus==="published"
-        ?"Announcement published successfully."
-        :"Announcement unpublished successfully.",
-      "success"
-    );
-
+    showMessage(newStatus==="published"?"Announcement published.":"Announcement unpublished.","success");
     await loadAnnouncements();
-
   }catch(error){
     console.error(error);
     showMessage("Unable to change publication status: "+error.message,"error");
   }
 }
 
-/* DELETE */
 async function removeAnnouncement(item){
-  if(!currentAdmin||saving)return;
-
-  const confirmed=window.confirm(
-    "Are you sure you want to permanently delete this announcement?"
-  );
-
-  if(!confirmed)return;
+  if(!currentAdmin)return;
+  if(!confirm("Are you sure you want to permanently delete this announcement?"))return;
 
   try{
     await deleteDoc(doc(db,"announcements",item.id));
-
-    if(editingId===item.id)resetForm();
-
     showMessage("Announcement deleted successfully.","success");
+    if(editingId===item.id)resetForm();
     await loadAnnouncements();
-
   }catch(error){
     console.error(error);
     showMessage("Unable to delete announcement: "+error.message,"error");
   }
 }
 
-cancelButton.addEventListener("click",()=>{
-  if(!saving)resetForm();
-});
-
-document.getElementById("refreshButton").addEventListener(
-  "click",loadAnnouncements
-);
-
-document.getElementById("logoutButton").addEventListener(
-  "click",async()=>{
-    try{
-      sessionStorage.removeItem("glh_admin_verified");
-      await signOut(auth);
-      window.location.replace("admin-login.html");
-    }catch(error){
-      showMessage("Sign out failed: "+error.message,"error");
-    }
+cancelButton.addEventListener("click",resetForm);
+document.getElementById("refreshButton").addEventListener("click",loadAnnouncements);
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  try{
+    sessionStorage.removeItem("glh_admin_verified");
+    await signOut(auth);
+    window.location.replace("admin-login.html");
+  }catch(error){
+    showMessage("Sign out failed: "+error.message,"error");
   }
-);
+});
 </script>
 
+<!-- GLH MULTICOLOUR 3D THEME -->
+<style id="GLH_RANDOM_3D_THEME">
+body{background:linear-gradient(135deg,#fffdf2,#edf1ff,#fff0e8,#f5edff)!important;color:#202044}
+.glh-random-panel{border:1px solid rgba(70,60,110,.25)!important;border-radius:17px!important;box-shadow:0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)!important;transition:transform .25s ease}
+.glh-random-panel:hover{transform:translateY(-4px)}
+body img,body video{max-width:100%}
+@media(max-width:600px){body table{display:block;overflow-x:auto}}
+</style>
+<script id="GLH_RANDOM_PANEL_ENGINE">
+(()=>{
+const gradients=["linear-gradient(135deg,#d9edff,#80bfff)","linear-gradient(135deg,#ddffe5,#83dda0)","linear-gradient(135deg,#f1e0ff,#c39af2)","linear-gradient(135deg,#fff0ce,#ffbd62)","linear-gradient(135deg,#d8fbff,#70dce9)","linear-gradient(135deg,#ffe0f0,#f39ac6)","linear-gradient(135deg,#fff5c9,#f2d65e)","linear-gradient(135deg,#e0e4ff,#9daeff)","linear-gradient(135deg,#ffe4d9,#ffad91)","linear-gradient(135deg,#dcf5ed,#8bd6c0)"];
+const shuffle=a=>{const c=a.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+let pool=shuffle(gradients),index=0;
+const assigned=new WeakSet();
+const selector=".card,.panel,.box,.course-card,.dashboard-card,.stat-card,.content-card,.info-card,.section-card,.main-panel,.inner-panel,.dashboard-section,.announcement-card,.exam-card,.tutor-card,.profile-card,.feature-card,.widget,.modal-content,.form-container";
+function apply(root){
+if(!root||!root.querySelectorAll)return;
+const items=[];
+if(root.matches?.(selector))items.push(root);
+root.querySelectorAll(selector).forEach(x=>items.push(x));
+items.forEach(panel=>{
+if(assigned.has(panel)||panel.closest("nav,header,footer")||panel.matches("button,a,input,select,textarea,form,table,tr,td,th")||panel.closest(".no-glh-theme"))return;
+assigned.add(panel);
+if(index>=pool.length){pool=shuffle(gradients);index=0}
+panel.classList.add("glh-random-panel");
+panel.style.setProperty("background",pool[index++],"important");
+panel.style.setProperty("color","#202044","important");
+panel.style.setProperty("border-radius","17px","important");
+});
+}
+function start(){
+apply(document.body);
+new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)apply(n)}))).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
