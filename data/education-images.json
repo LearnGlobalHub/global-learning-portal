@@ -1,6 +1,6 @@
 
 {
-  "version": 1,
+  "version": 3,
   "updatedAt": null,
   "rotationIntervalMs": 7000,
   "groups": [
@@ -8,30 +8,50 @@
       "role": "student",
       "page": "dashboard",
       "panel": "hero",
+      "mode": "automatic",
+      "selectedIndex": 0,
+      "rotationIntervalMs": 7000,
+      "controls": true,
       "images": []
     },
     {
       "role": "faculty",
       "page": "dashboard",
       "panel": "hero",
+      "mode": "automatic",
+      "selectedIndex": 0,
+      "rotationIntervalMs": 7000,
+      "controls": true,
       "images": []
     },
     {
       "role": "admin",
       "page": "dashboard",
       "panel": "hero",
+      "mode": "automatic",
+      "selectedIndex": 0,
+      "rotationIntervalMs": 7000,
+      "controls": true,
       "images": []
     },
     {
       "role": "parent",
       "page": "dashboard",
       "panel": "hero",
+      "mode": "automatic",
+      "selectedIndex": 0,
+      "rotationIntervalMs": 7000,
+      "controls": true,
       "images": []
     },
     {
       "role": "public",
       "page": "home",
       "panel": "hero",
+      "mode": "automatic",
+      "selectedIndex": 0,
+      "rotationIntervalMs": 7000,
+      "controls": true,
       "images": []
     }
   ]
