@@ -2,8 +2,8 @@
 /*
  GLOBAL LEARNING HUB
  TRANSPARENT 3D PANEL IMAGE MANAGER
- Version 3.0
- GitHub ZIP publishing + browser-side saved workspace
+ Version 4.0
+ Improved browser storage + panel assignment + GitHub ZIP publishing
 */
 
 (() => {
@@ -15,7 +15,8 @@
     images: [],
     slots: [],
     db: null,
-    started: false
+    started: false,
+    storageAvailable: false
   };
 
   const roles = [
@@ -66,9 +67,16 @@
     })[char]);
   }
 
-  function status(id, message) {
+  function status(id, message, type) {
     const element = $(id);
-    if (element) element.textContent = message;
+    if (!element) return;
+
+    element.textContent = message;
+
+    if (type) {
+      element.className = "message " + type;
+      element.style.display = "block";
+    }
   }
 
   function openDatabase() {
@@ -92,23 +100,61 @@
         }
       };
 
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const db = request.result;
+
+        db.onversionchange = () => db.close();
+
+        resolve(db);
+      };
+
       request.onerror = () => reject(request.error);
+
+      request.onblocked = () => {
+        reject(new Error("Close other Global Learning Hub tabs and refresh."));
+      };
     });
   }
 
   function dbRequest(storeName, mode, action) {
     return new Promise((resolve, reject) => {
+      if (!state.db) {
+        reject(new Error("Browser storage is unavailable."));
+        return;
+      }
+
+      let request;
+      let result;
+
       const transaction = state.db.transaction(storeName, mode);
       const store = transaction.objectStore(storeName);
-      const request = action(store);
 
-      request.onsuccess = () => resolve(request.result);
+      try {
+        request = action(store);
+      } catch (error) {
+        reject(error);
+        return;
+      }
+
+      request.onsuccess = () => {
+        result = request.result;
+      };
+
       request.onerror = () => reject(request.error);
+
+      transaction.oncomplete = () => resolve(result);
+
+      transaction.onerror = () => reject(transaction.error);
+
+      transaction.onabort = () => reject(
+        transaction.error || new Error("Storage operation was cancelled.")
+      );
     });
   }
 
   async function saveImageRecord(image) {
+    if (!state.db) return false;
+
     await dbRequest("images", "readwrite", store =>
       store.put({
         id: image.id,
@@ -117,6 +163,8 @@
         blob: image.blob
       })
     );
+
+    return true;
   }
 
   async function saveSlots() {
@@ -128,7 +176,10 @@
     }));
 
     await dbRequest("settings", "readwrite", store =>
-      store.put({ key: "slots", value: slots })
+      store.put({
+        key: "slots",
+        value: slots
+      })
     );
   }
 
@@ -139,13 +190,15 @@
       store => store.getAll()
     );
 
-    state.images = (records || []).map(record => ({
-      id: record.id,
-      name: record.name,
-      path: record.path,
-      blob: record.blob,
-      url: URL.createObjectURL(record.blob)
-    }));
+    state.images = (records || [])
+      .filter(record => record.blob)
+      .map(record => ({
+        id: record.id,
+        name: record.name,
+        path: record.path,
+        blob: record.blob,
+        url: URL.createObjectURL(record.blob)
+      }));
 
     const saved = await dbRequest(
       "settings",
@@ -155,50 +208,80 @@
 
     state.slots = Array.isArray(saved?.value)
       ? saved.value.map(slot => ({
-          ...slot,
+          id: slot.id || uid(),
+          role: roles.includes(slot.role) ? slot.role : "student",
+          page: pages.includes(slot.page) ? slot.page : "dashboard",
+          panel: String(slot.panel || "hero"),
           imageIds: Array.isArray(slot.imageIds)
             ? slot.imageIds
             : [],
-          selectedIndex: Number(slot.selectedIndex) || 0,
-          rotationIntervalMs:
-            Math.max(2000, Number(slot.rotationIntervalMs) || 7000),
+          mode: slot.mode === "manual" ? "manual" : "automatic",
+          selectedIndex: Math.max(
+            0,
+            Number(slot.selectedIndex) || 0
+          ),
+          rotationIntervalMs: Math.min(
+            120000,
+            Math.max(2000, Number(slot.rotationIntervalMs) || 7000)
+          ),
           controls: slot.controls !== false
         }))
       : [];
 
     if (!state.slots.length) {
-      state.slots.push({
-        id: uid(),
-        role: "student",
-        page: "dashboard",
-        panel: "hero",
-        imageIds: [],
-        mode: "automatic",
-        selectedIndex: 0,
-        rotationIntervalMs: 7000,
-        controls: true
-      });
-
+      state.slots.push(createDefaultSlot());
       await saveSlots();
     }
   }
 
-  function addSlot(data = {}) {
-    state.slots.push({
+  function createDefaultSlot(data = {}) {
+    return {
       id: uid(),
       role: data.role || "student",
       page: data.page || "dashboard",
       panel: data.panel || "hero",
-      imageIds: data.imageIds || [],
-      mode: data.mode || "automatic",
+      imageIds: Array.isArray(data.imageIds)
+        ? [...data.imageIds]
+        : [],
+      mode: data.mode === "manual" ? "manual" : "automatic",
       selectedIndex: Number(data.selectedIndex) || 0,
-      rotationIntervalMs:
-        Math.max(2000, Number(data.rotationIntervalMs) || 7000),
+      rotationIntervalMs: Math.min(
+        120000,
+        Math.max(2000, Number(data.rotationIntervalMs) || 7000)
+      ),
       controls: data.controls !== false
-    });
+    };
+  }
+
+  function addSlot(data = {}) {
+    state.slots.push(createDefaultSlot(data));
 
     renderSlots();
-    saveSlots().catch(console.error);
+
+    saveSlots().catch(error => {
+      console.error(error);
+      status("exportStatus", "Panel added, but browser saving failed.", "failure");
+    });
+  }
+
+  function getAssignedImages(slot) {
+    return slot.imageIds
+      .map(id => state.images.find(img => img.id === id))
+      .filter(Boolean);
+  }
+
+  function clampSelectedIndex(slot) {
+    const assigned = getAssignedImages(slot);
+
+    if (!assigned.length) {
+      slot.selectedIndex = 0;
+      return;
+    }
+
+    slot.selectedIndex = Math.min(
+      Math.max(0, Number(slot.selectedIndex) || 0),
+      assigned.length - 1
+    );
   }
 
   function renderSlots() {
@@ -213,6 +296,8 @@
     }
 
     state.slots.forEach(slot => {
+      clampSelectedIndex(slot);
+
       const el = document.createElement("div");
       el.className = "slot";
 
@@ -237,9 +322,7 @@
         </option>`
       ).join("");
 
-      const assigned = slot.imageIds
-        .map(id => state.images.find(img => img.id === id))
-        .filter(Boolean);
+      const assigned = getAssignedImages(slot);
 
       const selectedImageOptions = assigned.length
         ? assigned.map((img, index) =>
@@ -341,16 +424,12 @@
           const key = control.dataset.k;
 
           if (key === "images") {
-            slot.imageIds =
-              [...control.selectedOptions].map(option => option.value);
+            slot.imageIds = [
+              ...control.selectedOptions
+            ].map(option => option.value);
 
             slot.selectedIndex = 0;
-            renderSlots();
-            saveSlots().catch(console.error);
-            return;
-          }
-
-          if (key === "selectedIndex") {
+          } else if (key === "selectedIndex") {
             slot.selectedIndex = Number(control.value) || 0;
           } else if (key === "rotationIntervalMs") {
             slot.rotationIntervalMs = Math.min(
@@ -359,11 +438,16 @@
             );
           } else if (key === "controls") {
             slot.controls = control.checked;
+          } else if (key === "panel") {
+            slot.panel = control.value.trim() || "hero";
           } else {
             slot[key] = control.value;
           }
 
-          renderPreview();
+          clampSelectedIndex(slot);
+
+          renderSlots();
+
           saveSlots().catch(console.error);
         });
       });
@@ -371,9 +455,12 @@
       el.querySelector(".remove").addEventListener("click", () => {
         if (!confirm("Remove this panel assignment?")) return;
 
-        state.slots = state.slots.filter(item => item.id !== slot.id);
+        state.slots = state.slots.filter(
+          item => item.id !== slot.id
+        );
 
         renderSlots();
+
         saveSlots().catch(console.error);
       });
 
@@ -392,15 +479,13 @@
     let count = 0;
 
     state.slots.forEach(slot => {
-      const assigned = slot.imageIds
-        .map(id => state.images.find(img => img.id === id))
-        .filter(Boolean);
+      const assigned = getAssignedImages(slot);
 
       if (!assigned.length) return;
 
-      const selected = assigned[
-        Math.min(slot.selectedIndex, assigned.length - 1)
-      ];
+      clampSelectedIndex(slot);
+
+      const selected = assigned[slot.selectedIndex];
 
       const card = document.createElement("div");
       card.className = "preview-card";
@@ -434,37 +519,40 @@
 
   function createManifest() {
     return {
-      version: 2,
+      version: 3,
       updatedAt: new Date().toISOString(),
       rotationIntervalMs: 7000,
 
       groups: state.slots.map(slot => {
-        const images = slot.imageIds
-          .map(id => state.images.find(img => img.id === id))
-          .filter(Boolean)
-          .map(img => ({
-            src: img.path,
-            alt: img.name
-          }));
+        clampSelectedIndex(slot);
+
+        const images = getAssignedImages(slot).map(img => ({
+          src: img.path,
+          alt: img.name
+        }));
 
         return {
           role: slot.role,
           page: slot.page,
           panel: slot.panel,
           mode: slot.mode,
-          selectedIndex: Math.min(
-            slot.selectedIndex,
-            Math.max(0, images.length - 1)
-          ),
-          rotationIntervalMs: Math.min(
-            120000,
-            Math.max(2000, Number(slot.rotationIntervalMs) || 7000)
-          ),
+          selectedIndex: slot.selectedIndex,
+          rotationIntervalMs: slot.rotationIntervalMs,
           controls: slot.controls,
           images
         };
       }).filter(group => group.images.length > 0)
     };
+  }
+
+  function getUsedImages() {
+    const usedIds = new Set();
+
+    state.slots.forEach(slot => {
+      slot.imageIds.forEach(id => usedIds.add(id));
+    });
+
+    return state.images.filter(img => usedIds.has(img.id));
   }
 
   function downloadBlob(blob, filename) {
@@ -478,7 +566,7 @@
     link.click();
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
   }
 
   async function handleImageUpload(event) {
@@ -504,41 +592,57 @@
           ? "png"
           : "webp";
 
-      const filename =
-        safeName(file.name.replace(/\.[^.]+$/, "")) +
-        "-" + uid() + "." + extension;
-
       const image = {
         id: uid(),
         name: file.name,
-        path: "images/3d-education/uploads/" + filename,
+        path: "images/3d-education/uploads/" +
+          safeName(file.name.replace(/\.[^.]+$/, "")) +
+          "-" + uid() + "." + extension,
         blob: file,
         url: URL.createObjectURL(file)
       };
 
       try {
-        await saveImageRecord(image);
+        if (state.storageAvailable) {
+          await saveImageRecord(image);
+        }
+
         state.images.push(image);
         added++;
+
       } catch (error) {
         console.error("Could not save image:", error);
-        URL.revokeObjectURL(image.url);
-        rejected++;
+
+        // Keep the image available in this open session.
+        state.images.push(image);
+        added++;
       }
     }
 
     status(
       "uploadStatus",
       `Added ${added} image(s). ${rejected} file(s) rejected. ` +
-      "Your browser workspace has been saved."
+      (state.storageAvailable
+        ? "Browser workspace saved."
+        : "Images are available in this session. Download the ZIP before closing the page.")
     );
 
     renderSlots();
+
     event.target.value = "";
   }
 
   async function exportJson() {
     const manifest = createManifest();
+
+    if (!manifest.groups.length) {
+      status(
+        "exportStatus",
+        "Assign at least one image to a panel before exporting.",
+        "failure"
+      );
+      return;
+    }
 
     const blob = new Blob(
       [JSON.stringify(manifest, null, 2)],
@@ -547,48 +651,60 @@
 
     downloadBlob(blob, "education-images.json");
 
-    status("exportStatus", "Image configuration downloaded.");
+    status(
+      "exportStatus",
+      "Image configuration downloaded successfully.",
+      "success"
+    );
   }
 
   async function exportPackage() {
-    if (!state.images.length) {
-      status("exportStatus", "Please upload at least one image first.");
-      return;
-    }
+    const manifest = createManifest();
+    const usedImages = getUsedImages();
 
-    if (!createManifest().groups.length) {
-      status("exportStatus", "Assign at least one image to a panel first.");
+    if (!usedImages.length || !manifest.groups.length) {
+      status(
+        "exportStatus",
+        "Upload images and assign them to at least one panel first.",
+        "failure"
+      );
       return;
     }
 
     if (!window.JSZip) {
       status(
         "exportStatus",
-        "ZIP library did not load. Check your internet connection."
+        "ZIP library did not load. Check your internet connection.",
+        "failure"
       );
       return;
     }
 
-    status("exportStatus", "Preparing your GitHub ZIP package...");
+    status(
+      "exportStatus",
+      "Preparing your GitHub ZIP package..."
+    );
 
     try {
       await saveSlots();
 
-      const zip = new JSZip();
-      const manifest = createManifest();
+      const zip = new window.JSZip();
 
       zip.file(
         "data/education-images.json",
         JSON.stringify(manifest, null, 2)
       );
 
-      state.images.forEach(img => {
-        zip.file(img.path, img.blob);
+      usedImages.forEach(img => {
+        if (img.blob) {
+          zip.file(img.path, img.blob);
+        }
       });
 
       zip.file(
         "README-PUBLISH.txt",
-        `GLOBAL LEARNING HUB - TRANSPARENT 3D PANEL IMAGE PACKAGE
+        `GLOBAL LEARNING HUB
+TRANSPARENT 3D PANEL IMAGE PACKAGE
 
 CONTENTS
 - data/education-images.json
@@ -598,33 +714,34 @@ CONTENTS
 PUBLISHING STEPS
 1. Download and extract this ZIP file.
 2. Open your Global Learning Hub GitHub repository.
-3. Upload the extracted images folder and data folder.
-4. Merge with the existing repository folders.
-5. Do not delete your existing website files.
-6. Allow the new education-images.json to replace the old version.
-7. Commit the changes to the main branch.
+3. Upload the extracted data and images folders.
+4. Merge them with the existing repository folders.
+5. Do not delete existing website files.
+6. Replace the old data/education-images.json.
+7. Commit changes to the main branch.
 8. Wait for GitHub Pages to deploy.
 
 IMPORTANT
-- Keep the original folder structure.
-- Do not rename the uploaded image files.
-- Do not upload the ZIP file itself as a replacement for your website.
-- The public website cannot securely write directly into GitHub.
+- Preserve the original folder structure.
+- Do not rename image files.
+- Do not upload this ZIP as a replacement for your website.
+- Only images assigned to panels are included.
+- GitHub Pages cannot securely write directly to GitHub from this browser.
 
 IMAGE DISPLAY
 - Automatic mode rotates assigned images.
-- Manual mode keeps the selected image.
-- Previous / Next controls appear when enabled.
-- Rotation interval is set separately for each panel.
+- Manual mode displays the selected image.
+- Previous / Next controls can be enabled.
+- Each panel has its own rotation interval.
 
 PANEL IDENTIFICATION
-Each image group is identified by:
+Each group is identified by:
 role + page + panel
 
 The matching website panel must contain the corresponding
-data-glh-image attribute for the image to appear.
+data-glh-image attribute.
 
-SUPPORTED IMAGE FORMATS
+SUPPORTED FORMATS
 PNG, WebP and JPEG.
 
 Generated: ${new Date().toISOString()}
@@ -644,13 +761,17 @@ Generated: ${new Date().toISOString()}
 
       status(
         "exportStatus",
-        "ZIP downloaded successfully. Extract it and follow README-PUBLISH.txt."
+        `ZIP downloaded successfully. ${usedImages.length} assigned image(s) included. Extract and follow README-PUBLISH.txt.`,
+        "success"
       );
+
     } catch (error) {
       console.error(error);
+
       status(
         "exportStatus",
-        "Could not create ZIP. Please try again."
+        "Could not create ZIP. Please try again.",
+        "failure"
       );
     }
   }
@@ -660,13 +781,18 @@ Generated: ${new Date().toISOString()}
       "Clear all uploaded images and panel assignments from this browser?"
     )) return;
 
-    state.images.forEach(img => URL.revokeObjectURL(img.url));
+    state.images.forEach(img => {
+      URL.revokeObjectURL(img.url);
+    });
 
     state.images = [];
     state.slots = [];
 
-    await dbRequest("images", "readwrite", store => store.clear());
-    await dbRequest("settings", "readwrite", store => store.clear());
+    if (state.db) {
+      await dbRequest("images", "readwrite", store => store.clear());
+
+      await dbRequest("settings", "readwrite", store => store.clear());
+    }
 
     $("imageFiles").value = "";
 
@@ -685,7 +811,6 @@ Generated: ${new Date().toISOString()}
 
   async function start() {
     if (state.started) return;
-    state.started = true;
 
     const requiredIds = [
       "imageFiles",
@@ -702,41 +827,45 @@ Generated: ${new Date().toISOString()}
     const missing = requiredIds.filter(id => !$(id));
 
     if (missing.length) {
-      console.error("GLH Image Manager: Missing HTML elements:", missing);
+      console.error(
+        "GLH Image Manager: Missing HTML elements:",
+        missing
+      );
       return;
     }
 
+    state.started = true;
+
     try {
       state.db = await openDatabase();
+
+      state.storageAvailable = true;
+
       await restoreWorkspace();
 
       status(
         "uploadStatus",
-        `${state.images.length} saved image(s) restored. ` +
-        "You can continue editing your panels."
+        `${state.images.length} saved image(s) restored. You can continue editing your panels.`
       );
+
     } catch (error) {
       console.error(error);
 
+      state.storageAvailable = false;
+
+      state.slots = [createDefaultSlot()];
+
       status(
         "uploadStatus",
-        "Browser storage is unavailable. Keep this page open and export your ZIP before leaving."
+        "Browser storage is unavailable. You can still upload images in this session. Download your ZIP before closing this page.",
+        "failure"
       );
-
-      state.slots = [{
-        id: uid(),
-        role: "student",
-        page: "dashboard",
-        panel: "hero",
-        imageIds: [],
-        mode: "automatic",
-        selectedIndex: 0,
-        rotationIntervalMs: 7000,
-        controls: true
-      }];
     }
 
-    $("imageFiles").addEventListener("change", handleImageUpload);
+    $("imageFiles").addEventListener(
+      "change",
+      handleImageUpload
+    );
 
     $("addSlot").addEventListener("click", () => {
       addSlot();
@@ -749,7 +878,12 @@ Generated: ${new Date().toISOString()}
     $("reset").addEventListener("click", () => {
       resetWorkspace().catch(error => {
         console.error(error);
-        status("exportStatus", "Could not clear the workspace.");
+
+        status(
+          "exportStatus",
+          "Could not clear the workspace.",
+          "failure"
+        );
       });
     });
 
@@ -757,7 +891,11 @@ Generated: ${new Date().toISOString()}
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
+    document.addEventListener(
+      "DOMContentLoaded",
+      start,
+      { once: true }
+    );
   } else {
     start();
   }
