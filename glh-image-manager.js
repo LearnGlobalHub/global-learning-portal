@@ -1,4 +1,10 @@
 
+/*
+ GLOBAL LEARNING HUB
+ TRANSPARENT 3D PANEL IMAGE MANAGER
+ Manual + Automatic Modes
+*/
+
 (() => {
   "use strict";
 
@@ -59,7 +65,12 @@
       role: data.role || "student",
       page: data.page || "dashboard",
       panel: data.panel || "hero",
-      imageIds: data.imageIds || []
+      imageIds: data.imageIds || [],
+      mode: data.mode || "automatic",
+      selectedIndex: Number(data.selectedIndex) || 0,
+      rotationIntervalMs:
+        Number(data.rotationIntervalMs) || 7000,
+      controls: data.controls !== false
     });
 
     renderSlots();
@@ -67,6 +78,8 @@
 
   function renderSlots() {
     const container = $("slots");
+    if (!container) return;
+
     container.innerHTML = "";
 
     if (!state.slots.length) {
@@ -99,6 +112,16 @@
         </option>`
       ).join("");
 
+      const selectedImageOptions = slot.imageIds.map((id, index) => {
+        const img = state.images.find(item => item.id === id);
+        if (!img) return "";
+
+        return `<option value="${index}"
+          ${index === slot.selectedIndex ? "selected" : ""}>
+          ${escapeHtml(img.name)}
+        </option>`;
+      }).join("");
+
       el.innerHTML = `
         <div class="field">
           <label>Portal / Role</label>
@@ -122,13 +145,61 @@
             Select Images (multiple allowed)
           </label>
 
-          <select data-k="images" multiple size="4">
+          <select data-k="images" multiple size="5">
             ${imageOptions}
           </select>
         </div>
 
+        <div class="field">
+          <label>Image Display Mode</label>
+
+          <select data-k="mode">
+            <option value="manual"
+              ${slot.mode === "manual" ? "selected" : ""}>
+              Manual Selection
+            </option>
+
+            <option value="automatic"
+              ${slot.mode === "automatic" ? "selected" : ""}>
+              Automatic Rotation
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Initial / Manual Image</label>
+
+          <select data-k="selectedIndex">
+            ${selectedImageOptions}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Automatic Rotation Interval (milliseconds)</label>
+
+          <input
+            type="number"
+            min="2000"
+            step="1000"
+            data-k="rotationIntervalMs"
+            value="${slot.rotationIntervalMs}"
+          >
+        </div>
+
+        <div class="field">
+          <label>
+            <input
+              type="checkbox"
+              data-k="controls"
+              ${slot.controls ? "checked" : ""}
+              style="width:auto;margin-right:7px"
+            >
+            Show Previous / Next Controls
+          </label>
+        </div>
+
         <button class="remove" type="button">
-          Remove
+          Remove Panel
         </button>
       `;
 
@@ -139,6 +210,21 @@
           if (key === "images") {
             slot.imageIds =
               [...control.selectedOptions].map(option => option.value);
+
+            slot.selectedIndex = 0;
+            renderSlots();
+            return;
+          }
+
+          if (key === "selectedIndex") {
+            slot.selectedIndex = Number(control.value) || 0;
+          } else if (key === "rotationIntervalMs") {
+            slot.rotationIntervalMs = Math.max(
+              2000,
+              Number(control.value) || 7000
+            );
+          } else if (key === "controls") {
+            slot.controls = control.checked;
           } else {
             slot[key] = control.value;
           }
@@ -147,7 +233,7 @@
         });
       });
 
-      el.querySelector("button").addEventListener("click", () => {
+      el.querySelector(".remove").addEventListener("click", () => {
         state.slots = state.slots.filter(
           item => item.id !== slot.id
         );
@@ -162,49 +248,82 @@
   }
 
   function renderPreview() {
-    const selectedIds = new Set(
-      state.slots.flatMap(slot => slot.imageIds)
-    );
-
-    const selectedImages = state.images.filter(
-      img => selectedIds.has(img.id)
-    );
-
     const preview = $("preview");
+    if (!preview) return;
 
-    if (!selectedImages.length) {
+    preview.innerHTML = "";
+
+    let count = 0;
+
+    state.slots.forEach(slot => {
+      const assigned = slot.imageIds
+        .map(id => state.images.find(img => img.id === id))
+        .filter(Boolean);
+
+      if (!assigned.length) return;
+
+      const selected = assigned[
+        Math.min(slot.selectedIndex, assigned.length - 1)
+      ];
+
+      const card = document.createElement("div");
+      card.className = "preview-card";
+
+      const image = document.createElement("img");
+      image.src = selected.url;
+      image.alt = selected.name;
+
+      const info = document.createElement("div");
+      info.textContent =
+        `${slot.role} / ${slot.page} / ${slot.panel}`;
+
+      const mode = document.createElement("small");
+      mode.textContent =
+        slot.mode === "automatic"
+          ? "Automatic rotation"
+          : "Manual selection";
+
+      card.append(image, info, mode);
+      preview.appendChild(card);
+
+      count++;
+    });
+
+    if (!count) {
       preview.innerHTML =
         "<p>Assign images to a panel to see previews.</p>";
-      return;
     }
-
-    preview.innerHTML = selectedImages.map(img => `
-      <div class="preview-card">
-        <img src="${img.url}" alt="">
-        <div>${escapeHtml(img.name)}</div>
-      </div>
-    `).join("");
   }
 
   function createManifest() {
     return {
-      version: 1,
+      version: 2,
       updatedAt: new Date().toISOString(),
       rotationIntervalMs: 7000,
 
-      groups: state.slots.map(slot => ({
-        role: slot.role,
-        page: slot.page,
-        panel: slot.panel,
-
-        images: slot.imageIds
+      groups: state.slots.map(slot => {
+        const images = slot.imageIds
           .map(id => state.images.find(img => img.id === id))
           .filter(Boolean)
           .map(img => ({
             src: img.path,
             alt: img.name
-          }))
-      })).filter(group => group.images.length > 0)
+          }));
+
+        return {
+          role: slot.role,
+          page: slot.page,
+          panel: slot.panel,
+          mode: slot.mode,
+          selectedIndex: slot.selectedIndex,
+          rotationIntervalMs: Math.max(
+            2000,
+            Number(slot.rotationIntervalMs) || 7000
+          ),
+          controls: slot.controls,
+          images
+        };
+      }).filter(group => group.images.length > 0)
     };
   }
 
@@ -214,7 +333,9 @@
 
     link.href = url;
     link.download = filename;
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
@@ -308,6 +429,15 @@
 4. Commit the changes to the main branch.
 5. Wait for GitHub Pages to deploy.
 
+Manual mode:
+The selected image is displayed until the visitor changes it.
+
+Automatic mode:
+Images rotate using the interval saved for that panel.
+
+Previous / Next controls:
+These are displayed when enabled in the panel settings.
+
 The public website cannot securely write files directly into GitHub.
 `
     );
@@ -353,11 +483,13 @@ The public website cannot securely write files directly into GitHub.
     renderSlots();
   });
 
-  // Initial panel
   addSlot({
     role: "student",
     page: "dashboard",
-    panel: "hero"
+    panel: "hero",
+    mode: "automatic",
+    rotationIntervalMs: 7000,
+    controls: true
   });
 
 })();
