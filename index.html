@@ -1985,39 +1985,45 @@ body video {
 })();
 </script>
 
+
 <!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
 
 
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js", {
-      scope: "./"
-    })
-    .then(registration => {
-      console.log("Global Learning Hub PWA registered:", registration.scope);
-    })
-    .catch(error => {
-      console.error("PWA registration failed:", error);
-    });
-  });
-}
-</script>
-  <script src="./ai-helpdesk.js" defer></script>
-  
+<!-- GLOBAL LEARNING HUB AI HELP DESK -->
+<script src="./ai-helpdesk.js" defer></script>
+
+
+<!-- GLOBAL LEARNING HUB PWA SERVICE WORKER -->
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(registration => {
-        console.log("Global Learning Hub PWA registered:", registration.scope);
+(function () {
+  "use strict";
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+
+      navigator.serviceWorker.register("./service-worker.js", {
+        scope: "./"
       })
-      .catch(error => {
-        console.error("Service Worker registration failed:", error);
+
+      .then(function (registration) {
+        console.log(
+          "Global Learning Hub PWA successfully registered:",
+          registration.scope
+        );
+      })
+
+      .catch(function (error) {
+        console.error(
+          "Global Learning Hub PWA registration failed:",
+          error
+        );
       });
-  });
-}
+
+    });
+  }
+})();
 </script>
+
 
 </body>
 </html>
