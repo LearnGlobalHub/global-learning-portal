@@ -172,6 +172,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 #imageManagerArea #slots select[multiple]{min-height:110px}
 #imageManagerArea input[type=checkbox]{width:auto;accent-color:var(--blue)}
+#saveUploadedImages{
+  display:block;width:100%;margin-top:12px;
+  background:#087a55
+}
+#saveUploadedImages:hover{background:#066344}
+#saveUploadedImages:disabled{opacity:.5}
 footer{
   text-align:center;padding:25px 15px;color:var(--muted);
   font-size:12px;border-top:1px solid var(--border);background:white
@@ -345,9 +351,6 @@ footer{
 
 </section>
 
-
-<!-- EXISTING TRANSPARENT 3D PANEL IMAGE MANAGER -->
-
 <section class="panel" id="imageManagerArea">
 
   <div class="manager-heading">
@@ -378,7 +381,16 @@ footer{
       <input type="file" id="imageFiles"
         accept="image/png,image/webp,image/jpeg" multiple>
     </div>
+
     <p id="uploadStatus" aria-live="polite">No images selected.</p>
+
+    <button
+      type="button"
+      id="saveUploadedImages"
+      class="primary-btn"
+      disabled>
+      SAVE UPLOADED IMAGES
+    </button>
   </div>
 
   <hr class="manager-separator">
@@ -429,7 +441,6 @@ footer{
   © 2026 Global Learning Hub. All Rights Reserved.
 </footer>
 
-
 <script type="module">
 
 import {auth,db} from "./firebase-config.js";
@@ -441,7 +452,6 @@ import {
 import {
   collection,getDocs,addDoc,doc,updateDoc,deleteDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
 
 const ADMIN_UID = "eCDFaDWCPvTDkh6Vz0JYGlQd30c2";
 const ADMIN_EMAIL = "jeeclassroom@gmail.com";
@@ -471,18 +481,15 @@ const galleryRef = collection(db,"gallery");
 let currentEditId = null;
 let imageManagerLoaded = false;
 
-
 function showMessage(message,type){
   formMessage.textContent = message;
   formMessage.className = "message " + type;
   formMessage.style.display = "block";
 }
 
-
 function getDriveId(url){
   try{
     const parsed = new URL(url);
-
     if(parsed.hostname === "drive.google.com"){
       return parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
         || parsed.searchParams.get("id");
@@ -490,7 +497,6 @@ function getDriveId(url){
   }catch(error){}
   return null;
 }
-
 
 function getImageDisplayUrl(url){
   const id = getDriveId(url);
@@ -501,41 +507,31 @@ function getImageDisplayUrl(url){
   return url;
 }
 
-
 function getVideoDisplayUrl(url){
   const id = getDriveId(url);
-
   if(id){
     return "https://drive.google.com/file/d/"
       + encodeURIComponent(id) + "/preview";
   }
-
   return url;
 }
-
 
 function hidePreviews(){
   imagePreview.style.display = "none";
   imagePreview.removeAttribute("src");
-
   videoPreview.style.display = "none";
   videoPreview.removeAttribute("src");
 }
 
-
 function updatePlacementFields(){
   const isHome = ["home","both"].includes(locationInput.value);
-
   homeSlotField.style.display = isHome ? "flex" : "none";
   homeSlotInput.required = isHome;
-
   if(!isHome) homeSlotInput.value = "";
 }
 
-
 function updatePreview(){
   hidePreviews();
-
   const url = mediaUrlInput.value.trim();
   if(!url) return;
 
@@ -543,48 +539,37 @@ function updatePreview(){
     imagePreview.onload = () => {
       imagePreview.style.display = "block";
     };
-
     imagePreview.onerror = () => {
       imagePreview.style.display = "none";
     };
-
     imagePreview.src = getImageDisplayUrl(url);
-
   }else{
     videoPreview.src = getVideoDisplayUrl(url);
     videoPreview.style.display = "block";
   }
 }
 
-
 mediaUrlInput.addEventListener("input",updatePreview);
 mediaTypeInput.addEventListener("change",updatePreview);
 locationInput.addEventListener("change",updatePlacementFields);
-
 
 document.getElementById("openUploadBtn").addEventListener("click",()=>{
   window.open(UPLOAD_URL,"_blank","noopener");
 });
 
-
 function resetForm(){
   form.reset();
   currentEditId = null;
-
   saveBtn.textContent = "Publish Media";
   document.getElementById("cancelBtn").style.display = "none";
-
   hidePreviews();
   updatePlacementFields();
-
   formMessage.style.display = "none";
 }
-
 
 function createMediaPreview(data){
   const type = data.mediaType || "image";
   const url = data.mediaUrl || data.videoUrl || data.imageUrl || "";
-
   if(!url) return null;
 
   if(type === "video"){
@@ -601,33 +586,26 @@ function createMediaPreview(data){
   img.src = getImageDisplayUrl(url);
   img.alt = data.title || "Gallery image";
   img.loading = "lazy";
-
   img.onerror = () => {
     img.alt = "Image preview unavailable. Check Drive sharing permissions.";
     img.style.display = "none";
   };
-
   return img;
 }
-
 
 function getPlacementLabel(data){
   const showHome = data.showOnHome === true;
   const showGallery = data.showOnGallery !== false;
-
   if(showHome && showGallery) return "Home + Gallery";
   if(showHome) return "Home Only";
   return "Gallery Only";
 }
 
-
 function editEntry(id,data){
   currentEditId = id;
-
   document.getElementById("title").value = data.title || "";
   document.getElementById("category").value = data.category || "";
   document.getElementById("description").value = data.description || "";
-
   mediaTypeInput.value = data.mediaType || "image";
 
   locationInput.value =
@@ -635,19 +613,15 @@ function editEntry(id,data){
     data.showOnHome === true ? "home" : "gallery";
 
   homeSlotInput.value = data.homeSlot ? String(data.homeSlot) : "";
-
   mediaUrlInput.value =
     data.mediaUrl || data.videoUrl || data.imageUrl || "";
 
   updatePlacementFields();
   updatePreview();
-
   saveBtn.textContent = "Update Media Entry";
   document.getElementById("cancelBtn").style.display = "inline-block";
-
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
 
 async function loadGallery(){
   galleryList.innerHTML = "";
@@ -722,7 +696,6 @@ async function loadGallery(){
       remove.addEventListener("click",()=>deleteEntry(id));
 
       actions.append(edit,toggle,remove);
-
       card.append(heading,category,description,mediaType,placement,status,actions);
       galleryList.appendChild(card);
     });
@@ -734,21 +707,16 @@ async function loadGallery(){
   }
 }
 
-
 async function checkHomeSlotAvailable(slot){
   const snapshot = await getDocs(galleryRef);
-
   return !snapshot.docs.some(item=>{
     if(item.id === currentEditId) return false;
-
     const data = item.data();
-
     return data.published === true
       && data.showOnHome === true
       && Number(data.homeSlot) === Number(slot);
   });
 }
-
 
 async function toggleEntry(id,isPublished){
   try{
@@ -756,34 +724,27 @@ async function toggleEntry(id,isPublished){
       published:!isPublished,
       updatedAt:serverTimestamp()
     });
-
     await loadGallery();
     alert("Media status updated.");
-
   }catch(error){
     console.error(error);
     alert("Unable to update status. Check Firebase rules.");
   }
 }
 
-
 async function deleteEntry(id){
   if(!confirm("Are you sure you want to delete this media entry?")) return;
-
   try{
     await deleteDoc(doc(db,"gallery",id));
     await loadGallery();
     alert("Media entry deleted from the gallery database.");
-
   }catch(error){
     console.error(error);
     alert("Unable to delete entry. Check Firebase rules.");
   }
 }
 
-
 document.getElementById("cancelBtn").addEventListener("click",resetForm);
-
 
 form.addEventListener("submit",async(event)=>{
   event.preventDefault();
@@ -791,14 +752,12 @@ form.addEventListener("submit",async(event)=>{
   const title = document.getElementById("title").value.trim();
   const category = document.getElementById("category").value;
   const description = document.getElementById("description").value.trim();
-
   const mediaType = mediaTypeInput.value;
   const mediaUrl = mediaUrlInput.value.trim();
   const placement = locationInput.value;
 
   const showOnHome = placement === "home" || placement === "both";
   const showOnGallery = placement === "gallery" || placement === "both";
-
   const homeSlot = showOnHome ? Number(homeSlotInput.value) : null;
 
   if(!title || !category || !mediaUrl){
@@ -808,7 +767,6 @@ form.addEventListener("submit",async(event)=>{
 
   try{
     const parsed = new URL(mediaUrl);
-
     if(!["https:","http:"].includes(parsed.protocol)){
       throw new Error("Invalid URL");
     }
@@ -826,10 +784,8 @@ form.addEventListener("submit",async(event)=>{
   saveBtn.textContent = "Checking and Saving...";
 
   try{
-
     if(showOnHome){
       const available = await checkHomeSlotAvailable(homeSlot);
-
       if(!available){
         showMessage(
           "Home Panel " + homeSlot +
@@ -845,36 +801,26 @@ form.addEventListener("submit",async(event)=>{
       title,
       category,
       description,
-
       mediaType,
       mediaUrl,
-
-      // Keep old image field for compatibility with existing image records.
       imageUrl: mediaType === "image" ? mediaUrl : "",
-
-      // Separate video field for future/public page use.
       videoUrl: mediaType === "video" ? mediaUrl : "",
-
       showOnHome,
       showOnGallery,
       homeSlot,
-
       published:true,
       updatedAt:serverTimestamp()
     };
 
     if(currentEditId){
       await updateDoc(doc(db,"gallery",currentEditId),data);
-
       showMessage("Media entry updated successfully.","success");
-
     }else{
       await addDoc(galleryRef,{
         ...data,
         createdAt:serverTimestamp(),
         createdBy:auth.currentUser.uid
       });
-
       showMessage("Media entry published successfully.","success");
     }
 
@@ -887,18 +833,15 @@ form.addEventListener("submit",async(event)=>{
       error.message || "Unable to save. Check Firebase security rules.",
       "failure"
     );
-
   }finally{
     saveBtn.disabled = false;
-
     if(!currentEditId){
       saveBtn.textContent = "Publish Media";
     }
   }
 });
 
-
-/* LOAD THE EXISTING 3D IMAGE MANAGER AFTER ADMIN VERIFICATION */
+/* LOAD THE IMAGE MANAGER AFTER ADMIN VERIFICATION */
 
 function loadScript(src){
   return new Promise((resolve,reject)=>{
@@ -910,10 +853,8 @@ function loadScript(src){
   });
 }
 
-
 async function initializeImageManager(){
   if(imageManagerLoaded) return;
-
   imageManagerLoaded = true;
 
   const status = document.getElementById("exportStatus");
@@ -922,26 +863,20 @@ async function initializeImageManager(){
     await loadScript(
       "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
     );
-
     await loadScript("./glh-image-manager.js");
-
   }catch(error){
     console.error(error);
     imageManagerLoaded = false;
-
     status.textContent =
       "Image manager could not load. Check your internet connection and refresh.";
-
     status.className = "message failure";
     status.style.display = "block";
   }
 }
 
-
 /* FIREBASE ADMIN AUTHENTICATION */
 
 onAuthStateChanged(auth,async(user)=>{
-
   if(!user){
     window.location.replace("admin-login.html");
     return;
@@ -958,22 +893,16 @@ onAuthStateChanged(auth,async(user)=>{
 
   try{
     await loadGallery();
-
     loading.style.display = "none";
     mainContent.style.display = "block";
-
     updatePlacementFields();
-
     await initializeImageManager();
-
   }catch(error){
     console.error(error);
     loading.textContent = "Unable to load Gallery. Please refresh.";
   }
-
 });
 
 </script>
-
 </body>
 </html>
