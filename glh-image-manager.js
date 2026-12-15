@@ -2,8 +2,9 @@
 /*
  GLOBAL LEARNING HUB
  TRANSPARENT 3D PANEL IMAGE MANAGER
- Version 4.0
- Improved browser storage + panel assignment + GitHub ZIP publishing
+ Version 4.1
+ Improved browser storage + panel assignment
+ Explicit image saving + GitHub ZIP publishing
 */
 
 (() => {
@@ -13,10 +14,12 @@
 
   const state = {
     images: [],
+    pendingFiles: [],
     slots: [],
     db: null,
     started: false,
-    storageAvailable: false
+    storageAvailable: false,
+    savingImages: false
   };
 
   const roles = [
@@ -79,6 +82,21 @@
     }
   }
 
+  function updateSaveButton() {
+    const button = $("saveUploadedImages");
+    if (!button) return;
+
+    const count = state.pendingFiles.length;
+
+    button.disabled = count === 0 || state.savingImages;
+
+    button.textContent = state.savingImages
+      ? "SAVING IMAGES..."
+      : count
+        ? `SAVE UPLOADED IMAGES (${count})`
+        : "SAVE UPLOADED IMAGES";
+  }
+
   function openDatabase() {
     return new Promise((resolve, reject) => {
       if (!("indexedDB" in window)) {
@@ -111,7 +129,9 @@
       request.onerror = () => reject(request.error);
 
       request.onblocked = () => {
-        reject(new Error("Close other Global Learning Hub tabs and refresh."));
+        reject(new Error(
+          "Close other Global Learning Hub tabs and refresh."
+        ));
       };
     });
   }
@@ -147,13 +167,16 @@
       transaction.onerror = () => reject(transaction.error);
 
       transaction.onabort = () => reject(
-        transaction.error || new Error("Storage operation was cancelled.")
+        transaction.error ||
+        new Error("Storage operation was cancelled.")
       );
     });
   }
 
   async function saveImageRecord(image) {
-    if (!state.db) return false;
+    if (!state.db) {
+      throw new Error("Browser storage is unavailable.");
+    }
 
     await dbRequest("images", "readwrite", store =>
       store.put({
@@ -209,21 +232,38 @@
     state.slots = Array.isArray(saved?.value)
       ? saved.value.map(slot => ({
           id: slot.id || uid(),
-          role: roles.includes(slot.role) ? slot.role : "student",
-          page: pages.includes(slot.page) ? slot.page : "dashboard",
+
+          role: roles.includes(slot.role)
+            ? slot.role
+            : "student",
+
+          page: pages.includes(slot.page)
+            ? slot.page
+            : "dashboard",
+
           panel: String(slot.panel || "hero"),
+
           imageIds: Array.isArray(slot.imageIds)
             ? slot.imageIds
             : [],
-          mode: slot.mode === "manual" ? "manual" : "automatic",
+
+          mode: slot.mode === "manual"
+            ? "manual"
+            : "automatic",
+
           selectedIndex: Math.max(
             0,
             Number(slot.selectedIndex) || 0
           ),
+
           rotationIntervalMs: Math.min(
             120000,
-            Math.max(2000, Number(slot.rotationIntervalMs) || 7000)
+            Math.max(
+              2000,
+              Number(slot.rotationIntervalMs) || 7000
+            )
           ),
+
           controls: slot.controls !== false
         }))
       : [];
@@ -237,18 +277,35 @@
   function createDefaultSlot(data = {}) {
     return {
       id: uid(),
-      role: data.role || "student",
-      page: data.page || "dashboard",
+
+      role: roles.includes(data.role)
+        ? data.role
+        : "student",
+
+      page: pages.includes(data.page)
+        ? data.page
+        : "dashboard",
+
       panel: data.panel || "hero",
+
       imageIds: Array.isArray(data.imageIds)
         ? [...data.imageIds]
         : [],
-      mode: data.mode === "manual" ? "manual" : "automatic",
+
+      mode: data.mode === "manual"
+        ? "manual"
+        : "automatic",
+
       selectedIndex: Number(data.selectedIndex) || 0,
+
       rotationIntervalMs: Math.min(
         120000,
-        Math.max(2000, Number(data.rotationIntervalMs) || 7000)
+        Math.max(
+          2000,
+          Number(data.rotationIntervalMs) || 7000
+        )
       ),
+
       controls: data.controls !== false
     };
   }
@@ -260,7 +317,12 @@
 
     saveSlots().catch(error => {
       console.error(error);
-      status("exportStatus", "Panel added, but browser saving failed.", "failure");
+
+      status(
+        "exportStatus",
+        "Panel added, but browser saving failed.",
+        "failure"
+      );
     });
   }
 
@@ -429,17 +491,22 @@
             ].map(option => option.value);
 
             slot.selectedIndex = 0;
+
           } else if (key === "selectedIndex") {
             slot.selectedIndex = Number(control.value) || 0;
+
           } else if (key === "rotationIntervalMs") {
             slot.rotationIntervalMs = Math.min(
               120000,
               Math.max(2000, Number(control.value) || 7000)
             );
+
           } else if (key === "controls") {
             slot.controls = control.checked;
+
           } else if (key === "panel") {
             slot.panel = control.value.trim() || "hero";
+
           } else {
             slot[key] = control.value;
           }
@@ -569,19 +636,28 @@
     setTimeout(() => URL.revokeObjectURL(url), 3000);
   }
 
+  /*
+   STAGE SELECTED IMAGES
+   Images are NOT saved until the Save button is clicked.
+  */
+
   async function handleImageUpload(event) {
-    const selectedFiles = [...event.target.files];
+    const selectedFiles = [...(event.target.files || [])];
 
     let added = 0;
     let rejected = 0;
 
     for (const file of selectedFiles) {
-      if (!["image/png", "image/webp", "image/jpeg"].includes(file.type)) {
+      if (![
+        "image/png",
+        "image/webp",
+        "image/jpeg"
+      ].includes(file.type)) {
         rejected++;
         continue;
       }
 
-      if (file.size > MAX_FILE_SIZE) {
+      if (!file.size || file.size > MAX_FILE_SIZE) {
         rejected++;
         continue;
       }
@@ -592,44 +668,133 @@
           ? "png"
           : "webp";
 
+      const imageId = uid();
+
       const image = {
-        id: uid(),
+        id: imageId,
         name: file.name,
-        path: "images/3d-education/uploads/" +
+
+        path:
+          "images/3d-education/uploads/" +
           safeName(file.name.replace(/\.[^.]+$/, "")) +
-          "-" + uid() + "." + extension,
+          "-" + imageId + "." + extension,
+
         blob: file,
         url: URL.createObjectURL(file)
       };
 
-      try {
-        if (state.storageAvailable) {
-          await saveImageRecord(image);
-        }
+      state.pendingFiles.push(image);
+      added++;
+    }
 
-        state.images.push(image);
-        added++;
+    updateSaveButton();
 
-      } catch (error) {
-        console.error("Could not save image:", error);
+    const pendingCount = state.pendingFiles.length;
 
-        // Keep the image available in this open session.
-        state.images.push(image);
-        added++;
-      }
+    let message =
+      `${added} image(s) selected. ` +
+      `${rejected} file(s) rejected. `;
+
+    if (pendingCount) {
+      message +=
+        `${pendingCount} image(s) waiting to be saved. ` +
+        "Click SAVE UPLOADED IMAGES to continue.";
+    } else {
+      message += "No pending images.";
+    }
+
+    if (!state.storageAvailable) {
+      message +=
+        " Browser storage is unavailable; download the ZIP before closing this page.";
     }
 
     status(
       "uploadStatus",
-      `Added ${added} image(s). ${rejected} file(s) rejected. ` +
-      (state.storageAvailable
-        ? "Browser workspace saved."
-        : "Images are available in this session. Download the ZIP before closing the page.")
+      message,
+      rejected ? "failure" : ""
     );
 
-    renderSlots();
-
     event.target.value = "";
+  }
+
+  /*
+   SAVE PENDING IMAGES
+   Saves images to IndexedDB after explicit user confirmation.
+  */
+
+  async function saveSelectedImages() {
+    if (state.savingImages || !state.pendingFiles.length) {
+      return;
+    }
+
+    state.savingImages = true;
+    updateSaveButton();
+
+    const pending = [...state.pendingFiles];
+    const failed = [];
+
+    let saved = 0;
+
+    status(
+      "uploadStatus",
+      "Saving selected images. Please wait..."
+    );
+
+    try {
+      for (const image of pending) {
+        try {
+          if (state.storageAvailable) {
+            await saveImageRecord(image);
+          }
+
+          state.images.push(image);
+          saved++;
+
+        } catch (error) {
+          console.error(
+            "Could not save image:",
+            image.name,
+            error
+          );
+
+          failed.push(image);
+        }
+      }
+
+      state.pendingFiles = failed;
+
+      renderSlots();
+
+      if (failed.length) {
+        status(
+          "uploadStatus",
+          `${saved} image(s) saved successfully. ` +
+          `${failed.length} image(s) could not be saved. ` +
+          "Please click Save again to retry.",
+          "failure"
+        );
+
+      } else if (!state.storageAvailable) {
+        status(
+          "uploadStatus",
+          `${saved} image(s) added to this session. ` +
+          "Browser storage is unavailable. Download the GitHub ZIP before closing this page.",
+          "failure"
+        );
+
+      } else {
+        status(
+          "uploadStatus",
+          `${saved} image(s) saved successfully to browser storage. ` +
+          "You can now assign them to your panels.",
+          "success"
+        );
+      }
+
+    } finally {
+      state.savingImages = false;
+      updateSaveButton();
+    }
   }
 
   async function exportJson() {
@@ -659,6 +824,15 @@
   }
 
   async function exportPackage() {
+    if (state.pendingFiles.length) {
+      status(
+        "exportStatus",
+        "You still have unsaved images. Click SAVE UPLOADED IMAGES before creating the ZIP.",
+        "failure"
+      );
+      return;
+    }
+
     const manifest = createManifest();
     const usedImages = getUsedImages();
 
@@ -785,16 +959,31 @@ Generated: ${new Date().toISOString()}
       URL.revokeObjectURL(img.url);
     });
 
+    state.pendingFiles.forEach(img => {
+      URL.revokeObjectURL(img.url);
+    });
+
     state.images = [];
+    state.pendingFiles = [];
     state.slots = [];
 
     if (state.db) {
-      await dbRequest("images", "readwrite", store => store.clear());
+      await dbRequest(
+        "images",
+        "readwrite",
+        store => store.clear()
+      );
 
-      await dbRequest("settings", "readwrite", store => store.clear());
+      await dbRequest(
+        "settings",
+        "readwrite",
+        store => store.clear()
+      );
     }
 
     $("imageFiles").value = "";
+
+    updateSaveButton();
 
     status("uploadStatus", "Workspace cleared.");
     status("exportStatus", "");
@@ -814,6 +1003,7 @@ Generated: ${new Date().toISOString()}
 
     const requiredIds = [
       "imageFiles",
+      "saveUploadedImages",
       "slots",
       "preview",
       "addSlot",
@@ -831,6 +1021,7 @@ Generated: ${new Date().toISOString()}
         "GLH Image Manager: Missing HTML elements:",
         missing
       );
+
       return;
     }
 
@@ -845,7 +1036,8 @@ Generated: ${new Date().toISOString()}
 
       status(
         "uploadStatus",
-        `${state.images.length} saved image(s) restored. You can continue editing your panels.`
+        `${state.images.length} saved image(s) restored. ` +
+        "Select new images and click Save Uploaded Images to add more."
       );
 
     } catch (error) {
@@ -857,7 +1049,7 @@ Generated: ${new Date().toISOString()}
 
       status(
         "uploadStatus",
-        "Browser storage is unavailable. You can still upload images in this session. Download your ZIP before closing this page.",
+        "Browser storage is unavailable. Images can still be added to this session, but download the ZIP before closing this page.",
         "failure"
       );
     }
@@ -867,13 +1059,24 @@ Generated: ${new Date().toISOString()}
       handleImageUpload
     );
 
+    $("saveUploadedImages").addEventListener(
+      "click",
+      saveSelectedImages
+    );
+
     $("addSlot").addEventListener("click", () => {
       addSlot();
     });
 
-    $("exportJson").addEventListener("click", exportJson);
+    $("exportJson").addEventListener(
+      "click",
+      exportJson
+    );
 
-    $("exportPackage").addEventListener("click", exportPackage);
+    $("exportPackage").addEventListener(
+      "click",
+      exportPackage
+    );
 
     $("reset").addEventListener("click", () => {
       resetWorkspace().catch(error => {
@@ -887,6 +1090,7 @@ Generated: ${new Date().toISOString()}
       });
     });
 
+    updateSaveButton();
     renderSlots();
   }
 
