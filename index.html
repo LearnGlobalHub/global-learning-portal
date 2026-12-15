@@ -281,6 +281,7 @@ header{
   border:2px solid #fff;
   box-shadow:inset 0 0 0 1px rgba(23,37,84,.08);
   background:#e2e8f0;
+  transition:opacity .3s ease;
 }
 .student-flip-face.front{z-index:2;transform:rotateY(0deg) translateZ(1px);-webkit-transform:rotateY(0deg) translateZ(1px)}
 .student-flip-face.back{z-index:1;transform:rotateY(180deg) translateZ(1px);-webkit-transform:rotateY(180deg) translateZ(1px)}
@@ -290,6 +291,8 @@ header{
   display:block;
   object-fit:cover;
   object-position:center 20%;
+  opacity:1!important;
+  visibility:visible!important;
 }
 .student-flip-overlay{
   position:absolute;
@@ -338,6 +341,28 @@ header{
 }
 @media(max-width:1050px){
   .student-flip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:850px){
+  .student-flip-stage{
+    transform-style:flat;
+    -webkit-transform-style:flat;
+    transition:transform .28s ease-in-out;
+  }
+  .student-flip-stage.is-flipping{
+    transform:perspective(900px) rotateY(90deg) scale(.96);
+  }
+  .student-flip-face{
+    backface-visibility:visible;
+    -webkit-backface-visibility:visible;
+    transform:none!important;
+    -webkit-transform:none!important;
+    opacity:0;
+    z-index:1;
+  }
+  .student-flip-face.is-active{
+    opacity:1;
+    z-index:2;
+  }
 }
 @media(max-width:560px){
   .student-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -636,7 +661,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <div class="student-flip-card no-glh-theme" data-panel-index="0" title="Click to flip or watch automatic rotation">
         <div class="student-flip-shell no-glh-theme">
           <div class="student-flip-stage no-glh-theme">
-            <div class="student-flip-face front no-glh-theme">
+            <div class="student-flip-face front is-active no-glh-theme">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw0Y0KIsyrPqWnT68BtY1f2kdnLpvipfX6_Y1qRlN6GsyMTFQ4EEFgOKVukBxOyjZle8QdKC5xpWgrQU4lMNgrtm7xut9agK_0yLf48FK5AW49rQ7k0TimJRy1_oAVrUSJmXzkhxu6VrGFVUotkU3obJAljZKxv0MwxHoh6sFnCFGb3gQ6dGejM1RyhwoNX9-pbYvkv7YkTbGEUPXi1vLAzAtzL2b2GVgn4QK1EDlXKaagwOs" alt="Online Learning Student" loading="eager" data-stitch-original-src="f80ab8480a76ed49===../../images/student_p1_1.jpg">
               <div class="student-flip-overlay"><span class="student-flip-tag">Online Study</span><div class="student-flip-caption">Flexible Digital Learning</div></div>
             </div>
@@ -654,7 +679,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <div class="student-flip-card no-glh-theme" data-panel-index="1" title="Click to flip or watch automatic rotation">
         <div class="student-flip-shell no-glh-theme">
           <div class="student-flip-stage no-glh-theme">
-            <div class="student-flip-face front no-glh-theme">
+            <div class="student-flip-face front is-active no-glh-theme">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJTYQDspTy_Sb2vd3Oan4raOH3HuA7CZ-pzcz3osI3EpG9OQ8EALXjTWJ3jY_nPIGBU94PpaP0NQkVeSd4jwpNeEmRJKm6EKFQCLb2wOz2vZ8CZ8_VjndRtDhL2UR0uPIjQf6y-FcpW0SaqTdM6G-2zOrsmVGxeLur9nyklJf-vHbzJYbQrMjrXreRkWAkmiQ9dg5miKax0XWxLl8SlgtSc5d51nlO4VyWi-oNpWxBSoeWWdg" alt="Students Collaborating" loading="eager" data-stitch-original-src="70187b2410cf09e8===../../images/student_p2_1.jpg">
               <div class="student-flip-overlay"><span class="student-flip-tag">Teamwork</span><div class="student-flip-caption">Collaborative Study</div></div>
             </div>
@@ -672,7 +697,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <div class="student-flip-card no-glh-theme" data-panel-index="2" title="Click to flip or watch automatic rotation">
         <div class="student-flip-shell no-glh-theme">
           <div class="student-flip-stage no-glh-theme">
-            <div class="student-flip-face front no-glh-theme">
+            <div class="student-flip-face front is-active no-glh-theme">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrAD2m3e1oQt-qNvi8V2oF6qq_5kLn2c8wgCkX_ANGEgydP7WtNngsOT-fDGsKM0Y_YG0oAQhBGEmNtSMqrw4f0SGGtgznx7X6wXze6h6oLH5MFYZRYf78-mdsBiUAHddRUmuSWLgqC3aMA9E6c3M_s0kc-I2JLYAA7uSbLAXyJ37QtTTq-GOyKMh3bfNCxtzNhUb0-aqIHaqbSgFW-V_vMAlpHJDAKebvP5NLFhhs-G0V27pRI" alt="Student Writing Study Notes" loading="eager" data-stitch-original-src="3179eeb28a67c961===../../images/student_p3_1.jpg">
               <div class="student-flip-overlay"><span class="student-flip-tag">Exam Prep</span><div class="student-flip-caption">Structured Note Taking</div></div>
             </div>
@@ -690,7 +715,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <div class="student-flip-card no-glh-theme" data-panel-index="3" title="Click to flip or watch automatic rotation">
         <div class="student-flip-shell no-glh-theme">
           <div class="student-flip-stage no-glh-theme">
-            <div class="student-flip-face front no-glh-theme">
+            <div class="student-flip-face front is-active no-glh-theme">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSpKw7L3npS4FyCqARL9Ky7ijOSEkgIHSPQjyth3VYW_gIfLb9nAmsRJGOQsvtspE1sINHYrge80QecoiZNxNU1G4MrgUSDPUf8F4KjoiQXAPwqMU0QUXk092m-rrhE2PWcewDP2I2JlOPkq-pTjD_8RUBchiCPmCoL85bMF4k1SbRy6VQIzuZxLUEX7pOjLuTdbJTkqetWktREeP5RaU6oCd_IEp4_GZn_fhS0GFrvQuPZm4" alt="STEM Lab Student" loading="eager" data-stitch-original-src="84e5f73d4a543c2d===../../images/student_p4_1.jpg">
               <div class="student-flip-overlay"><span class="student-flip-tag">STEM &amp; Tech</span><div class="student-flip-caption">Science &amp; Innovation</div></div>
             </div>
@@ -708,7 +733,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <div class="student-flip-card no-glh-theme" data-panel-index="4" title="Click to flip or watch automatic rotation">
         <div class="student-flip-shell no-glh-theme">
           <div class="student-flip-stage no-glh-theme">
-            <div class="student-flip-face front no-glh-theme">
+            <div class="student-flip-face front is-active no-glh-theme">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzQnr2FdVdIIz8cC-T2TzNzgvsRPAgFamiPf-jqyp6PqnwTafGSg-jRm8UkDnEcHmTDFHZBQUeBBQ2FPDWOPAG-yMacqouamFep_qVKVqg67uTaQaU5qmE_3k2suthw3vEmELZAC02bx4YSsBN7myDTCfqo0kNayjQL0iTx3akOPtNVJJyixui0vPra-XLhZ9UWt-3KEAssphflPd4VO_BMPLWFPLNLdOO3mf1v8XUuMVRBro" alt="Student Reading in Library" loading="eager" data-stitch-original-src="b0b19e929ccf5916===../../images/student_p5_1.jpg">
               <div class="student-flip-overlay"><span class="student-flip-tag">Campus Life</span><div class="student-flip-caption">Library &amp; Research</div></div>
             </div>
@@ -758,7 +783,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
   </div>
 </div>
 </footer>
-<script data-stitch-original-script="f80ab8480a76ed49===../../images/student_p1_1.jpg|||820a56a1773de1bb===../../images/student_p1_2.jpg|||a4752a49444acd16===../../images/student_p1_3.jpg|||b24b94399544df2e===../../images/student_p1_4.jpg|||e2bcce725138e2ad===../../images/student_p1_5.jpg|||70187b2410cf09e8===../../images/student_p2_1.jpg|||6fd34f9cd9db72e3===../../images/student_p2_2.jpg|||e6d53e59d52c61fd===../../images/student_p2_3.jpg|||5e80ccc2d7310ca1===../../images/student_p2_4.jpg|||fc417339c498607b===../../images/student_p2_5.jpg|||3179eeb28a67c961===../../images/student_p3_1.jpg|||d03dac992b0771d0===../../images/student_p3_2.jpg|||f4a39961d899fc55===../../images/student_p3_3.jpg|||472ff01f018b585f===../../images/student_p3_4.jpg|||a87ed0a486828268===../../images/student_p3_5.jpg|||84e5f73d4a543c2d===../../images/student_p4_1.jpg|||bb338f02aff19b3d===../../images/student_p4_2.jpg|||9aef4b9580f9ab72===../../images/student_p4_3.jpg|||40fa5f6cc0ee2ab1===../../images/student_p4_4.jpg|||283d099c08b1b6c0===../../images/student_p4_5.jpg|||b0b19e929ccf5916===../../images/student_p5_1.jpg|||2e9efb4d63971f64===../../images/student_p5_2.jpg|||35babca174ff4085===../../images/student_p5_3.jpg|||0aeb7bd27fbc58d2===../../images/student_p5_4.jpg|||12d478080f4bbcff===../../images/student_p5_5.jpg">
+<script data-stitch-original-script="f80ab8480a76ed49===../../images/student_p1_1.jpg|||820a56a1773de1bb===../../images/student_p1_2.jpg|||a4752a49444acd16===../../images/student_p1_3.jpg|||b24b94399544df2e===../../images/student_p1_4.jpg|||32d2bf2e54bf21e6===../../images/student_p1_5.jpg|||70187b2410cf09e8===../../images/student_p2_1.jpg|||6fd34f9cd9db72e3===../../images/student_p2_2.jpg|||e6d53e59d52c61fd===../../images/student_p2_3.jpg|||5e80ccc2d7310ca1===../../images/student_p2_4.jpg|||fc417339c498607b===../../images/student_p2_5.jpg|||3179eeb28a67c961===../../images/student_p3_1.jpg|||d03dac992b0771d0===../../images/student_p3_2.jpg|||c6d950b3c1a0cf18===../../images/student_p3_3.jpg|||472ff01f018b585f===../../images/student_p3_4.jpg|||89d4d3133fa3c8fc===../../images/student_p3_5.jpg|||84e5f73d4a543c2d===../../images/student_p4_1.jpg|||bb338f02aff19b3d===../../images/student_p4_2.jpg|||9aef4b9580f9ab72===../../images/student_p4_3.jpg|||40fa5f6cc0ee2ab1===../../images/student_p4_4.jpg|||283d099c08b1b6c0===../../images/student_p4_5.jpg|||b0b19e929ccf5916===../../images/student_p5_1.jpg|||2e9efb4d63971f64===../../images/student_p5_2.jpg|||35babca174ff4085===../../images/student_p5_3.jpg|||1fc49ccdc4907d6c===../../images/student_p5_4.jpg|||c6c5eb2c5dba0601===../../images/student_p5_5.jpg">
 "use strict";
 /* MOBILE MENU */
 const menuToggle=document.getElementById("menuToggle");
@@ -1183,7 +1208,7 @@ loadHomeMedia();
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrBS1Hb_5sUPOhX-i6_Xhvrbr-uLKqIYSPMOy-i-bokiPSYMx7Zrfcmw6PK2wMf4q7W7da-vwgpPvnvNYFECDzQJFVTXxpPAHyduEuQSc1jHvvrBBu5oXyJrtkGW45Fue6HfJqUaY_EBfzxxJg-LILj1ylGOPmkfCFu6fsEPg3wogqvO8GoCcRdLO89QfylW1ZOuGFg-XE9XZ5PuBAr6Nh-hRvLxYxDCxb4h2BELiLKb29Uibxc",tag:"Online Study",caption:"Focused Coding Practice"},
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrBI9kkRATTBzknPkyWvr20sW0q-xYujvcTlUpQFT4pBQqzoQ0f9WYr1OtWOVCdNYXQbQJDt9G7i-pk0CZmwFbAxHRrHcC3WseA6vQSewx0Xm2X7zIPMXp5ujOKLlqUa8v0XJHGKcDNiwZrsc3LxRoCCn1gOaxRc4Xh-9S0uPQODlB8mks5Q2RfFJqrywi3CfPIyklUUq4p4TeQV48bNK-uhF_oHnmncUcP9JnRU5cOU1YxS3TM",tag:"Online Study",caption:"Interactive Tablet Notes"},
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrDV8N4ntNMlYn5d8OUTSlpszZ0t1ree9ahe8UHvf8QLFBzDltQkUFLTH7l5Jzh9jVkLgJL6lRRKH_DqVhPhSp_8WYW54eVM_44hDPhH1II22xMuDj9Q1N2MD3hhOZkJdtv18WrqW9gWKsWEbe-0v6ZKSHtxgYA2C4_pCPldTvCs2ktm2eFxysXBZkqukxlIKnkCp0C2SBwNdKTIhHlHcn-U3EML-YukeGh0XtTjxTgmeqKsFUA",tag:"Online Study",caption:"Live Video Tutoring"},
-      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBSmyaZjGdaRZNLwRucHngfIRb4qB5nK5v6Fv4t2RKkUrIjKSajeat3dI7-bqUIpu5HmK0DAzF1s7bu0VwiRtc2KGNi_hBnlatxI5XYox3aF8-PFUntJ7rH3S7P-WWGPD-HL9KX_SzyTIqcvecUDnMtuBFPrXWOtJj4HBbcJCT1dKOvoar9Kr18D2So0F3FC0D_2s1cIKs0Y1rKQ-FBbLKXsppagvWYwpPe6TUWsyw2vqDnoKI",tag:"Engineering",caption:"3D CAD & Design Modeling"}
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBfE7xfO8cvIgYgKm1LPfkerlvhjxvwjqXncCIbQvSrl6qcxzIJ4pCzqZ65hNvPfEME_OGIXfLPrblGxsIdSF5c1S_-xjbwfGBDHMLZL7NEw78_AXfzeG2zDHB5eu1T8ym9Qv6N2_kAiFGmKlKGjEAwv1ixUYgvEKMozgQ4MZud2A1bHW1D6sEUvC_JABUCufjB0zf-_HC5lrJc6G0eJxZxuk6mdZ-khNOEccMjX8vvTc3GvPU",tag:"Engineering",caption:"3D CAD & Design Modeling"}
     ],
     [
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrAJTYQDspTy_Sb2vd3Oan4raOH3HuA7CZ-pzcz3osI3EpG9OQ8EALXjTWJ3jY_nPIGBU94PpaP0NQkVeSd4jwpNeEmRJKm6EKFQCLb2wOz2vZ8CZ8_VjndRtDhL2UR0uPIjQf6y-FcpW0SaqTdM6G-2zOrsmVGxeLur9nyklJf-vHbzJYbQrMjrXreRkWAkmiQ9dg5miKax0XWxLl8SlgtSc5d51nlO4VyWi-oNpWxBSoeWWdg",tag:"Teamwork",caption:"Collaborative Study"},
@@ -1195,9 +1220,9 @@ loadHomeMedia();
     [
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrAD2m3e1oQt-qNvi8V2oF6qq_5kLn2c8wgCkX_ANGEgydP7WtNngsOT-fDGsKM0Y_YG0oAQhBGEmNtSMqrw4f0SGGtgznx7X6wXze6h6oLH5MFYZRYf78-mdsBiUAHddRUmuSWLgqC3aMA9E6c3M_s0kc-I2JLYAA7uSbLAXyJ37QtTTq-GOyKMh3bfNCxtzNhUb0-aqIHaqbSgFW-V_vMAlpHJDAKebvP5NLFhhs-G0V27pRI",tag:"Exam Prep",caption:"Structured Note Taking"},
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrB9G1Qv6RlVEH5jYQLSKEyccBbv79ZnwFkcVa9JRnTSmBarm-jppRJ8vD2vjaKNuyD4lBGOltAQtiQpBZgnDLrAl2K5gXfo8Wg6hjmNF1lOBnGeReiOGBuHpVpbHulF5e0HEjTqVKL3kzHhAT7OlW2ulYRd-L4DvR8e38wahMFVMYH_IkTWnZXTKN-No6BlOmH78V-pBOSr8tuWz7RMmYjAO3AeWL2PDmlSwfoZqxvfEzCGCvA",tag:"Exam Prep",caption:"Online Assessment"},
-      {src:"https://lh3.googleusercontent.com/aida/ALJJyrD4teoEQAebs2kE99D9zPV9UK1nt-JYtWMU2HvpVexDEa5VPdP2UsTHwxTjZzw8U3fK-InyliPPHakW3PCD9lwayi14fsYY_ZniRm-wr64yH4TZ7_8eLYLvnHMePcdNwitOt7k78xTVa0cZPlDNE5RI4Kd-o6hUdOlI90DYjvqMVknV85tvlQxYUW2aEsxfeW50Aq-juxnwFPWhY1skGI-J-_02hKtAMhJGT8qnXV5nP3yO_VI",tag:"Exam Prep",caption:"Smart Revision Cards"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDrdBEY4Z62rno9EDgmyTiKQoLFFId_3GtqoBYQ8EmQCcO3Q__AfqrI0l7_fCQ3QTCDXn_naewHiHOM4iIn5orm39XyhyaSr0tEBNjgeW5DRkatun_z2zl4o4H9DRXBfmUbVWbhjea6cO2o76xqt8z-FBJ32-Zcl-Vm6qHf6pguPb_hH2EhRrE3qYmRjNQT4qtH1jzuSi6Xz6NTewUoHLEYyRrjpHzj_mgenu0ldTEtwKn9QZA",tag:"Exam Prep",caption:"Smart Revision Cards"},
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrBBEg1eD4hQ2u3H8TI25H5LpCs6F8u36_FKRUwljUveJ5N4G1OerYl-g9UAFSxsI2UkGuaBX3DgnY1N9YOonvRLRs9X5BqSq6UK9b_U6WDMonRzLb7U_05Yzz0lQhUIXwvllxNXA4kWF1WxmV35-Sm5lFGVx4RqFUzSpRE_5RLP3rSk78mrdQ_hq17SX8ctzQpYjl6Y8XfKj9yk7KB4S1FfhmMqpQg19jHTKxwUNr5Jcgs6TmU",tag:"Exam Prep",caption:"Confident Results"},
-      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBXZQrZN4O8r0tCXOIPMc0atQ_hy34tVDGeSKqo5CadJ45yqW4vY3lBc7invdugHbKukbHjj0brFIP8dGnL1KqZDLr9PVnIZeF7jQbPPTGTtDXHLUJz0YvwgojuwqqStrFTcASEsb3mvV7XRVUJf6Vo5jHACTmz1TPaepRZ_SovyKMxJNXYgrFmVGqy42AONOlJEdAiL4fV5HG5oNz5aQ2N1RHMPufLopyj5gU73uP6YDbBXnE",tag:"Engineering",caption:"Engineering Math & Logic"}
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBT3jpNLINUvBW5_nezWUwR3_nBZhg4xM0_eXiC9DMcfzGTwMkqCA7C91rQEX9zGJmD35FfEuvRJP-HIc8ybwYD2ktd8s_rJMvh56gDUIYtfWIiUILEAL1qQXTYVbyLN1buuedinAZzBfmZaP0lWasogizYLA6zst6EX2L1HlLvvt7Sk1luxwDob1caGBKZP7qPtLyQxZMfdGzhw87_bqvewitfbu7NZX5ekOdXePSxMqYv614",tag:"Engineering",caption:"Engineering Math & Logic"}
     ],
     [
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrBSpKw7L3npS4FyCqARL9Ky7ijOSEkgIHSPQjyth3VYW_gIfLb9nAmsRJGOQsvtspE1sINHYrge80QecoiZNxNU1G4MrgUSDPUf8F4KjoiQXAPwqMU0QUXk092m-rrhE2PWcewDP2I2JlOPkq-pTjD_8RUBchiCPmCoL85bMF4k1SbRy6VQIzuZxLUEX7pOjLuTdbJTkqetWktREeP5RaU6oCd_IEp4_GZn_fhS0GFrvQuPZm4",tag:"STEM & Tech",caption:"Science & Innovation"},
@@ -1210,8 +1235,8 @@ loadHomeMedia();
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrCzQnr2FdVdIIz8cC-T2TzNzgvsRPAgFamiPf-jqyp6PqnwTafGSg-jRm8UkDnEcHmTDFHZBQUeBBQ2FPDWOPAG-yMacqouamFep_qVKVqg67uTaQaU5qmE_3k2suthw3vEmELZAC02bx4YSsBN7myDTCfqo0kNayjQL0iTx3akOPtNVJJyixui0vPra-XLhZ9UWt-3KEAssphflPd4VO_BMPLWFPLNLdOO3mf1v8XUuMVRBro",tag:"Campus Life",caption:"Library & Research"},
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrArvdUM8mxGKtjOfEA04MPZH-YaqpNZVgtPuF1NrHyz2ST5ZJzy8yppWi0TMba5t9UcwMxIF-m1l6VR_OcnZI_pCcccvFawKg3apzzpBEmVSOYTWKbZ5RISr_CumL1njhlPqZ_Ty9ilxMrm2lCaZF7k3ncN4GVGALIz5VMYr3eUeKrDjcUpcSwiBIt1X2gTOKk5ASNdJ1G7kJ8YaV0di56hGZLjEjdEneA2CmTQB7urZy473g",tag:"Campus Life",caption:"Ready for Tomorrow"},
       {src:"https://lh3.googleusercontent.com/aida/ALJJyrCCv4E13dyAqqK_rh_eDLRrJlCN4gIKkYnVB7aQGW90mMCxNxeT353wpKD66ZVl_y4wjAjwYiErFYRHbbrBmiPkKH-npROjBsNNJV-RARcTBMjklzMGOrBE1MpdjGSoeen3c5DSBZqQ3WIsLYPSdXyjCSspxqEISuKFS7LITN8xqmimSWOyE20LZmaO73kcrzvskwGD9iNcN27DP725x0pt7FQE7BGvncDV0xjV4IjPUpYwvu4",tag:"Campus Life",caption:"Confident Presentations"},
-      {src:"https://lh3.googleusercontent.com/aida/ALJJyrAfwpI5S4Eb-RzfODeF7ZkjVUnqxzX8wPBfxsBa3YRsLSg2jSrWO2DJvSouSMxmoo7I_gXF_3Z9xujQmwCpdV4XTPCGre0MqQ0iJb28_wwmBI10AexloASNSAkt5wVEFJUWvYj5oaDcwfEeeU7N-XWN2-Bm0oRNKOHyX2vvhD7JB_tU7VRjP0FIm8UnA38Zcyea3loeIomQz4q1McYUCi1bpRPw-13CGVv5ekgUucjNLr-qJQo",tag:"Campus Life",caption:"Goal-Driven Learning"},
-      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBEI9OCHLD0Af54L96CIUPAt3zCMUSc9Q_R8g14Rh7rbD2888rbFmbRc_9R9I0HgVGQxozCVEY5c_TMZoTN_dPFVB5qcM4nj2lHOVMKR8MjPNJslwj4vJ9SFztT19FFS0zxb16PW7vblmtV0AfqmBEbPvxLZoze1-jatxlN15Rse3JUHcJJ531PdhbBNXgBLuxRhDNRBpAjUTA_DNinIESgI4fFq8a5_fbsdslji5JF8bNpotM",tag:"Engineering",caption:"Solar & STEM Mentorship"}
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrC3GuQ-LNK_pvR2wbOtuSPTN-VOs4YETovj_RVLq6LG0Rl_jbaHpIucDgSr1pbKjskLKofOEudtA-pnBfE6kTiAUlBQTr2Xyltfz82VsYV1ku2IrGqLBaFSGpeHZeV88QAxjZYnS6gHa0176Wl-_8BsCgNx0YCWDhn7JoF7hf_xTs1GNjPSuVed402qE7mtJOqjXPSOU3rqLf5rE2YcwSnNkA6rpGFt7vDHaKkpi_id2SjTMaI",tag:"Campus Life",caption:"Goal-Driven Learning"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrA4V2E-YVg62l063IRZLa-ozRdbOp7JWcNt0VWe-9cPvKmjCeKTFMvlofavS0tuHrWFGAnDkl-nxnfKQ8YHCLTnkgt6DnMUuMrJOW7UdWeGdK-RRCkv2jRhatYhEC_B3iWzoVuktvzUQLo56DJ_HzmMl1HsHonalAA4WXibuBEq7MPyQJNEusq1-fRp_cJFoZNdOE_jcM0f0j-2ILvYvLJcQxFR9t2bw-tAnIm7JnUEcFK4ZLc",tag:"Engineering",caption:"Solar & STEM Mentorship"}
     ]
   ];
   function attachFallback(img){
@@ -1262,10 +1287,24 @@ loadHomeMedia();
       const nextFace=showingFront?backFace:frontFace;
       const prevFace=showingFront?frontFace:backFace;
       setFace(nextFace,slides[currentSlide]);
-      nextFace.style.zIndex="2";
-      prevFace.style.zIndex="1";
-      angle+=180;
-      stage.style.transform="rotateY("+angle+"deg)";
+      if(window.innerWidth<=850){
+        stage.style.transform="";
+        stage.classList.add("is-flipping");
+        setTimeout(()=>{
+          prevFace.classList.remove("is-active");
+          nextFace.classList.add("is-active");
+          nextFace.style.zIndex="2";
+          prevFace.style.zIndex="1";
+          stage.classList.remove("is-flipping");
+        },220);
+      }else{
+        prevFace.classList.remove("is-active");
+        nextFace.classList.add("is-active");
+        nextFace.style.zIndex="2";
+        prevFace.style.zIndex="1";
+        angle+=180;
+        stage.style.transform="rotateY("+angle+"deg)";
+      }
       showingFront=!showingFront;
       updateDots(currentSlide);
     }
