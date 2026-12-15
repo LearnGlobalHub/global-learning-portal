@@ -61,15 +61,48 @@ nav a:hover{color:#9333ea}
 }
 
 .container{
-  width:min(1180px,92%);
+  width:min(1450px,96%);
   margin:auto;
   padding-bottom:60px;
 }
 
+.expert-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.expert-count{
+  font-size:14px;
+  color:#475569;
+  font-weight:700;
+}
+
+.search-box{
+  width:min(380px,100%);
+  padding:13px 17px;
+  border:1px solid #c7d2fe;
+  border-radius:25px;
+  background:white;
+  outline:none;
+  font-size:14px;
+  color:#172554;
+  box-shadow:0 4px 12px #64748b15;
+}
+
+.search-box:focus{
+  border-color:#7c3aed;
+  box-shadow:0 0 0 3px #c4b5fd55;
+}
+
 .expert-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(265px,1fr));
-  gap:25px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  align-items:stretch;
 }
 
 .expert-card{
@@ -79,14 +112,16 @@ nav a:hover{color:#9333ea}
   overflow:hidden;
   box-shadow:0 9px 25px #64748b20;
   transition:transform .25s,box-shadow .25s;
+  min-width:0;
 }
+
 .expert-card:hover{
   transform:translateY(-6px);
   box-shadow:0 15px 30px #64748b30;
 }
 
 .photo-area{
-  height:235px;
+  height:260px;
   background:linear-gradient(135deg,#e2e8f0,#dbeafe,#ede9fe);
   display:flex;
   align-items:center;
@@ -94,12 +129,14 @@ nav a:hover{color:#9333ea}
   overflow:hidden;
   position:relative;
 }
+
 .photo-area img{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
 }
+
 .photo-placeholder{
   display:flex;
   flex-direction:column;
@@ -107,53 +144,65 @@ nav a:hover{color:#9333ea}
   justify-content:center;
   gap:9px;
   color:#64748b;
+  width:100%;
+  height:100%;
 }
+
 .photo-placeholder svg{width:62px;height:62px;opacity:.7}
 .photo-placeholder span{font-size:12px}
 
 .expert-content{padding:22px}
+
 .expert-content h2{
   font-size:21px;
   color:#1e293b;
   margin-bottom:7px;
+  overflow-wrap:anywhere;
 }
+
 .designation{
   font-size:13px;
   color:#6d28d9;
   font-weight:700;
   margin-bottom:16px;
 }
+
 .info{
   margin-top:12px;
   padding:11px 12px;
   border-radius:12px;
   background:linear-gradient(120deg,#eff6ff,#f5f3ff);
 }
+
 .info strong{
   display:block;
   color:#3730a3;
   font-size:12px;
   margin-bottom:5px;
 }
+
 .info p{
   color:#475569;
   font-size:13px;
   line-height:1.6;
   overflow-wrap:anywhere;
 }
+
 .bio{
   color:#64748b;
   font-size:13px;
   line-height:1.7;
   margin-top:14px;
+  overflow-wrap:anywhere;
 }
 
 .status{
   text-align:center;
-  padding:35px 15px;
+  padding:40px 15px;
   color:#64748b;
   line-height:1.7;
 }
+
 .loading{font-weight:700;color:#475569}
 
 footer{
@@ -163,6 +212,7 @@ footer{
   color:#475569;
   font-size:13px;
 }
+
 footer a{
   color:#3730a3;
   text-decoration:none;
@@ -170,11 +220,22 @@ footer a{
   margin:0 8px;
 }
 
+@media(max-width:1150px){
+  .expert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:850px){
+  .expert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 @media(max-width:600px){
   header{justify-content:center;text-align:center}
   nav{justify-content:center}
   .hero{padding:45px 18px 30px}
   .expert-grid{grid-template-columns:1fr}
+  .expert-toolbar{justify-content:center}
+  .search-box{width:100%}
+  .photo-area{height:280px}
 }
 </style>
 </head>
@@ -206,11 +267,26 @@ footer a{
 </section>
 
 <main class="container">
+
+  <div class="expert-toolbar">
+    <div class="expert-count" id="expertCount">
+      Loading academic experts...
+    </div>
+
+    <input
+      type="search"
+      id="expertSearch"
+      class="search-box"
+      placeholder="Search by name, subject or designation..."
+      aria-label="Search academic experts">
+  </div>
+
   <div id="expertGrid" class="expert-grid"></div>
 
   <div id="status" class="status loading">
-    Loading academic experts...
+    Loading all published academic experts...
   </div>
+
 </main>
 
 <footer>
@@ -223,7 +299,9 @@ footer a{
 </footer>
 
 <script type="module">
+
 import {db} from "./firebase-config.js";
+
 import {
   collection,
   getDocs,
@@ -233,8 +311,14 @@ import {
 
 const expertGrid=document.getElementById("expertGrid");
 const statusBox=document.getElementById("status");
+const searchBox=document.getElementById("expertSearch");
+const expertCount=document.getElementById("expertCount");
 
-document.getElementById("year").textContent=new Date().getFullYear();
+let allExperts=[];
+let filteredExperts=[];
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
 
 function escapeHTML(value=""){
   return String(value).replace(/[&<>"']/g,char=>({
@@ -246,64 +330,123 @@ function escapeHTML(value=""){
   })[char]);
 }
 
-function getImageURL(url=""){
-  url=String(url).trim();
-  if(!url)return "";
+function validURL(value=""){
+  try{
+    const url=new URL(String(value).trim());
 
-  const match=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(match){
-    return "https://drive.google.com/thumbnail?id="+match[1]+"&sz=w1200";
+    return ["https:","http:"].includes(url.protocol)
+      ?url.href
+      :"";
+  }catch{
+    return "";
   }
-
-  const idMatch=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  if(idMatch && url.includes("drive.google.com")){
-    return "https://drive.google.com/thumbnail?id="+idMatch[1]+"&sz=w1200";
-  }
-
-  return url;
 }
 
-function photoHTML(url,name){
-  const safeURL=escapeHTML(getImageURL(url));
-  const safeName=escapeHTML(name);
+function getDriveID(value=""){
+  const url=String(value).trim();
 
-  if(!safeURL){
+  const fileMatch=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+
+  if(fileMatch)return fileMatch[1];
+
+  if(url.includes("drive.google.com")){
+    const idMatch=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+    if(idMatch)return idMatch[1];
+  }
+
+  return "";
+}
+
+function getPersonImage(person){
+  return person.photoUrl ||
+         person.imageUrl ||
+         person.profileImage ||
+         person.photo ||
+         person.image ||
+         "";
+}
+
+function getImageURL(value=""){
+  const url=String(value).trim();
+
+  if(!url)return "";
+
+  const driveID=getDriveID(url);
+
+  if(driveID){
+    return "https://drive.google.com/thumbnail?id="+
+      encodeURIComponent(driveID)+"&sz=w1200";
+  }
+
+  return validURL(url);
+}
+
+function placeholderHTML(){
+  return `
+    <div class="photo-placeholder">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+      </svg>
+      <span>Photo not available</span>
+    </div>`;
+}
+
+function photoHTML(value,name){
+  const imageURL=getImageURL(value);
+  const safeName=escapeHTML(name||"Academic Expert");
+
+  if(!imageURL){
     return `
       <div class="photo-area">
-        <div class="photo-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <path d="m21 15-5-5L5 21"/>
-          </svg>
-          <span>Photo not available</span>
-        </div>
+        ${placeholderHTML()}
       </div>`;
   }
 
   return `
     <div class="photo-area">
-      <img src="${safeURL}" alt="${safeName}" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="photo-placeholder" style="display:none;position:absolute;inset:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.5">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-          <path d="m21 15-5-5L5 21"/>
-        </svg>
-        <span>Photo not available</span>
+      <img
+        src="${escapeHTML(imageURL)}"
+        alt="${safeName}"
+        loading="lazy"
+        onerror="
+          this.style.display='none';
+          this.nextElementSibling.style.display='flex';
+        ">
+
+      <div style="display:none;position:absolute;inset:0">
+        ${placeholderHTML()}
       </div>
     </div>`;
 }
 
+function infoHTML(label,value){
+  if(!value)return "";
+
+  return `
+    <div class="info">
+      <strong>${label}</strong>
+      <p>${escapeHTML(value)}</p>
+    </div>`;
+}
+
 function renderExperts(experts){
+  expertCount.textContent=
+    "Showing "+experts.length+" of "+allExperts.length+
+    " published academic experts";
+
   if(!experts.length){
     expertGrid.innerHTML="";
     statusBox.style.display="block";
-    statusBox.textContent=
-      "Our academic expert profiles will be available here soon.";
+
+    statusBox.textContent=allExperts.length
+      ?"No matching academic experts found."
+      :"Academic expert profiles will be available here soon.";
+
     return;
   }
 
@@ -312,7 +455,7 @@ function renderExperts(experts){
   expertGrid.innerHTML=experts.map(person=>`
     <article class="expert-card">
 
-      ${photoHTML(person.photoUrl,person.name)}
+      ${photoHTML(getPersonImage(person),person.name)}
 
       <div class="expert-content">
 
@@ -322,40 +465,52 @@ function renderExperts(experts){
           ${escapeHTML(person.designation||"Academic Expert")}
         </div>
 
-        ${person.qualification?`
-          <div class="info">
-            <strong>QUALIFICATION</strong>
-            <p>${escapeHTML(person.qualification)}</p>
-          </div>`:""}
+        ${infoHTML("QUALIFICATION",person.qualification)}
 
-        ${person.experience?`
-          <div class="info">
-            <strong>EXPERIENCE</strong>
-            <p>${escapeHTML(person.experience)}</p>
-          </div>`:""}
+        ${infoHTML("EXPERIENCE",person.experience)}
 
-        ${person.expertise?`
-          <div class="info">
-            <strong>AREAS OF EXPERTISE</strong>
-            <p>${escapeHTML(person.expertise)}</p>
-          </div>`:""}
+        ${infoHTML("AREAS OF EXPERTISE",person.expertise)}
 
-        ${person.achievements?`
-          <div class="info">
-            <strong>ACHIEVEMENTS</strong>
-            <p>${escapeHTML(person.achievements)}</p>
-          </div>`:""}
+        ${infoHTML("ACHIEVEMENTS",person.achievements)}
 
         ${person.bio?`
-          <p class="bio">${escapeHTML(person.bio)}</p>`:""}
+          <p class="bio">${escapeHTML(person.bio)}</p>
+        `:""}
 
       </div>
+
     </article>
   `).join("");
 }
 
+function searchExperts(){
+  const term=searchBox.value.trim().toLowerCase();
+
+  filteredExperts=allExperts.filter(person=>{
+    const searchable=[
+      person.name,
+      person.designation,
+      person.qualification,
+      person.experience,
+      person.expertise,
+      person.achievements,
+      person.bio
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(term);
+  });
+
+  renderExperts(filteredExperts);
+}
+
+searchBox.addEventListener("input",searchExperts);
+
 async function loadExperts(){
   try{
+    statusBox.style.display="block";
+    statusBox.textContent=
+      "Loading all published academic experts...";
+
     const q=query(
       collection(db,"expertMembers"),
       where("published","==",true)
@@ -363,27 +518,40 @@ async function loadExperts(){
 
     const snapshot=await getDocs(q);
 
-    const experts=snapshot.docs.map(doc=>({
+    allExperts=snapshot.docs.map(doc=>({
       id:doc.id,
       ...doc.data()
     }));
 
-    experts.sort((a,b)=>
-      (a.name||"").localeCompare(b.name||"")
+    allExperts.sort((a,b)=>
+      String(a.name||"").localeCompare(
+        String(b.name||""),
+        undefined,
+        {sensitivity:"base"}
+      )
     );
 
-    renderExperts(experts);
+    console.log("GLH Academic Experts:",{
+      publishedProfiles:snapshot.size,
+      profilesDisplayed:allExperts.length
+    });
+
+    searchExperts();
 
   }catch(error){
     console.error("Academic experts loading error:",error);
+
     expertGrid.innerHTML="";
+    expertCount.textContent="Profiles unavailable";
     statusBox.style.display="block";
+
     statusBox.textContent=
       "Unable to load academic expert profiles. Please try again later.";
   }
 }
 
 loadExperts();
+
 </script>
 
 </body>
