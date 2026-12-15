@@ -1,7 +1,4 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
+ <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="./manifest.json">
@@ -233,6 +230,110 @@ header{
 .cta-box{padding:45px 25px;text-align:center;border-radius:28px;background:linear-gradient(135deg,#bfdbfe,#c4b5fd,#fbcfe8);border:1px solid white;box-shadow:0 20px 40px #17255425}
 .cta-box h2{font-size:clamp(25px,4vw,38px);margin-bottom:14px;color:#172554}
 .cta-box p{color:#334155;line-height:1.7;margin-bottom:23px}
+/* STUDENT 3D FLIPPING SHOWCASE ABOVE FOOTER */
+.student-showcase-section{padding:30px 0 18px}
+.student-flip-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+}
+.student-flip-card{
+  perspective:1100px;
+  cursor:pointer;
+  user-select:none;
+}
+.student-flip-shell{
+  padding:8px;
+  border-radius:20px;
+  border:1px solid #fff;
+  box-shadow:0 12px 26px rgba(23,37,84,.16),inset 0 2px 6px rgba(255,255,255,.85);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.student-flip-card:nth-child(1) .student-flip-shell{background:linear-gradient(145deg,#dbeafe,#c7d2fe)}
+.student-flip-card:nth-child(2) .student-flip-shell{background:linear-gradient(145deg,#f3e8ff,#fbcfe8)}
+.student-flip-card:nth-child(3) .student-flip-shell{background:linear-gradient(145deg,#cffafe,#bfdbfe)}
+.student-flip-card:nth-child(4) .student-flip-shell{background:linear-gradient(145deg,#dcfce7,#a7f3d0)}
+.student-flip-card:nth-child(5) .student-flip-shell{background:linear-gradient(145deg,#ffedd5,#fecdd3)}
+.student-flip-card:hover .student-flip-shell{
+  transform:translateY(-6px);
+  box-shadow:0 18px 34px rgba(23,37,84,.24),inset 0 2px 6px rgba(255,255,255,.9);
+}
+.student-flip-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:3/4;
+  transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.22,.61,.36,1);
+}
+.student-flip-face{
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border:2px solid #fff;
+  box-shadow:inset 0 0 0 1px rgba(23,37,84,.08);
+  background:#e2e8f0;
+}
+.student-flip-face.back{transform:rotateY(180deg)}
+.student-flip-face img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center top;
+}
+.student-flip-overlay{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:22px 10px 9px;
+  background:linear-gradient(to top,rgba(15,23,42,.82),rgba(15,23,42,.28) 65%,transparent);
+  color:#fff;
+  text-align:center;
+}
+.student-flip-tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(4px);
+  margin-bottom:4px;
+}
+.student-flip-caption{
+  font-size:12px;
+  font-weight:800;
+  line-height:1.3;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+.student-flip-dots{
+  display:flex;
+  justify-content:center;
+  gap:5px;
+  padding-top:8px;
+}
+.student-flip-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(23,37,84,.22);
+  transition:transform .3s ease,background .3s ease;
+}
+.student-flip-dot.active{
+  background:#4338ca;
+  transform:scale(1.25);
+}
+@media(max-width:1050px){
+  .student-flip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .student-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
 /* FOOTER */
 footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;padding:50px 0 20px;margin-top:40px;border-top:2px solid white}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:35px}
@@ -306,8 +407,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 <div class="navbar">
   <a href="index.html" class="logo">
     <span class="logo-image-wrap">
-      <img src="./images/logo.png" alt="Global Learning Hub Educational Logo" class="logo-image"
-      onerror="this.style.display='none';this.parentElement.innerHTML='🎓';">
+      <img src="./images/logo.png" alt="Global Learning Hub Educational Logo" class="logo-image" onerror="this.style.display=&#39;none&#39;;this.parentElement.innerHTML=&#39;🎓&#39;;">
     </span>
     <span class="logo-title">GLOBAL LEARNING HUB</span>
   </a>
@@ -377,7 +477,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
     </div>
   </div>
   <div class="scroll-panel announcement-panel tilt-panel">
-    <div class="scroll-label">📢 ANNOUNCEMENTS & NOTICES</div>
+    <div class="scroll-label">📢 ANNOUNCEMENTS &amp; NOTICES</div>
     <div class="scroll-window">
       <div class="scroll-track" id="announcementTrack">
         <span class="scroll-text" id="announcementContent">Welcome to Global Learning Hub. Important announcements and notices will appear here.</span>
@@ -511,6 +611,107 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
   </div></div>
 </div>
 </section>
+<!-- STUDENT 3D AUTO-FLIPPING SHOWCASE ABOVE FOOTER -->
+<section class="student-showcase-section" id="studentShowcaseSection" aria-label="Students in Action">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Our Students in Action</h2>
+      <p>Inspiring learners growing every day through online study, teamwork, exam prep and STEM.</p>
+    </div>
+    <div class="student-flip-grid" id="studentFlipGrid">
+      <!-- 5 Small 3D Auto-Flipping Panels (4 unique student images each) -->
+      <div class="student-flip-card no-glh-theme" data-panel-index="0" title="Click to flip or watch automatic rotation">
+        <div class="student-flip-shell no-glh-theme">
+          <div class="student-flip-stage no-glh-theme">
+            <div class="student-flip-face front no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNZXAfDBvPSxc_qvXQIRHZSffEe0ifjhH2aiYsHmJaZi4V18XlHcbX6k3F-J_boE4_MJUJ-_UMXJ0c6MVx-cw8t_OjxWwGUuuApY-TFjsmlso2aGmk3p7jmqOalsks4QQBAWWBZ2r4KneKfshuyM30FGcZX2GjBIa9Xs-VmdKW5CcNhirjI8PxoePoIoVII-TRAHQ9EBpDM-JaFq5nEBStAGJzs2ibkCZTxysaHUOz0q6Wyjw" alt="Online Learning Student" loading="lazy" data-stitch-original-src="411c99e3fd0cca07===../../images/student_p1_1.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Online Study</span><div class="student-flip-caption">Flexible Digital Learning</div></div>
+            </div>
+            <div class="student-flip-face back no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8BkP-6H3X6j4e0Nik1r-KfGG6JgRQ9zqwE32UUkHwk0oZrR0c6Y4v6ytp1mc9wGmLUphZ6--GYbeNYNgRW6qP5YvSoWefa8bk4PW1tnVwnG___JiigqzjRNzoDf1fNioTe2yCLBzHcWhIbC15Cj-3vTh-cBN-iPptFc5JZEAR4B9l5M96ypEzDONGGx5DsuRKelVIs8FSIJsI_W45VH7ZVk4AFkmJKFanJUrwXxWcgmB37A" alt="Student Coding Online" loading="lazy" data-stitch-original-src="7a64014f4b702277===../../images/student_p1_2.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Online Study</span><div class="student-flip-caption">Focused Coding Practice</div></div>
+            </div>
+          </div>
+          <div class="student-flip-dots">
+            <span class="student-flip-dot active"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-flip-card no-glh-theme" data-panel-index="1" title="Click to flip or watch automatic rotation">
+        <div class="student-flip-shell no-glh-theme">
+          <div class="student-flip-stage no-glh-theme">
+            <div class="student-flip-face front no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCc0zaYBZDIEbkT9IkX85U7YS4YmZBxPubli1fhfJId3m2QWbCJDdFu4-bMBgVHhY-UWT8hPSpbFldf7MuWkwiMItjzdBFd4-Gcsto29vf7iV4g00Ca_kFVFpmgPSq1viqjNVo3LZyTq-cfRQ7EDjNKsASP8d3es91yBEIBceY8sek8032LeRfPZc4gI_LuWGTWVDL2B5yyMuBQ_sCafwn8NFyPqUM2CWEGJzMFoAvU6KGCu-M" alt="Students Collaborating" loading="lazy" data-stitch-original-src="d15fd032a6bd6cd2===../../images/student_p2_1.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Teamwork</span><div class="student-flip-caption">Collaborative Study</div></div>
+            </div>
+            <div class="student-flip-face back no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeopMvDimD1fHeF5rzBb5EWsolabY4Sh1khoWtbqQx_HBQ1_vPEFZwB9Y8VqdwMidCQZ2xjTRQ_iN-NT6OkFuc2nUpO6GOcC4wzzX7Pu4a18MtvxuNqhL8bUamVXfmvSd2LPSUqHof2miw18NrJ0OH2S0wfsuWtI4qwwIYfG43-MQIIG6-2Loef1pNd3iLBcDZqXhyZl9QeN64wXn7VN3Bsf2K_EvgBxEJL2JEC9WR1oZwxw" alt="Group Project Discussion" loading="lazy" data-stitch-original-src="377e3c286a0982e4===../../images/student_p2_2.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Teamwork</span><div class="student-flip-caption">Peer Project Sessions</div></div>
+            </div>
+          </div>
+          <div class="student-flip-dots">
+            <span class="student-flip-dot active"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-flip-card no-glh-theme" data-panel-index="2" title="Click to flip or watch automatic rotation">
+        <div class="student-flip-shell no-glh-theme">
+          <div class="student-flip-stage no-glh-theme">
+            <div class="student-flip-face front no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJu6ykZ_R1wr_gZSQc05VepYekoTHlSfnmputmQIvFi66Ecn1Whl9QsDrwVxs7ewBDh4WVKkTz3aTjZWjeuTqsW4xKsBhC6cluldckdktlixbZt7LMKx96C_HkdwqeeRkCrI_2CWlQ5nd3tPohJ6PNSSBO-yCkUeHHq-0HmGZ29yhmUi7QqEi5aDuT0FUgfKw_yA4ZKqu_vLgv89JEZZSIdyPDuNp0IgMX3v2J3RO0FNSVEto" alt="Student Writing Study Notes" loading="lazy" data-stitch-original-src="ed70d27315d0010c===../../images/student_p3_1.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Exam Prep</span><div class="student-flip-caption">Structured Note Taking</div></div>
+            </div>
+            <div class="student-flip-face back no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgvXFJkroGooP1E7BOThM5baQKgF3KAeF1v4HBMHNb9xxshOTWPZMKXAAkKI8bweAJkw_JLgHspn2Oav4s6A-3qH8NXIVcFZRBHxHBIVC7QhpVycBoS0KcCJlF4xCERZ_K1pvfnKlj9jKz1VlRAW7W7-voT_joqVot-lfV5i-b1bI3d1d8JA6JPOww1HY5f-ZWJOhcBtOp9n00g0RfEosSKFqgIyAIGM2VFNUejiSioPZ7kcw" alt="Student Taking Online Exam" loading="lazy" data-stitch-original-src="a97af687ce52c45b===../../images/student_p3_2.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Exam Prep</span><div class="student-flip-caption">Online Assessment</div></div>
+            </div>
+          </div>
+          <div class="student-flip-dots">
+            <span class="student-flip-dot active"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-flip-card no-glh-theme" data-panel-index="3" title="Click to flip or watch automatic rotation">
+        <div class="student-flip-shell no-glh-theme">
+          <div class="student-flip-stage no-glh-theme">
+            <div class="student-flip-face front no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5cm0xbM40phs0MR5IiwlhVwi1Uxjh5mfLmrLidL7s0gb5Gf95eZk7otq4aoWqXmJRJjyYoyezz1eGqXZJYLoE2rnS5pyLvDsnxQIrjUaFgp9yB-KE12NCTr08B0aUtrkzuYrb3NicjiAsQ8xtT3QHGlyfK1ncY-F9tlAJquvM1OY3DZG8MyzVcm5Sp6OKnYhvSj5Kyw-8IPJAL4b64MEckSmPiNY-Qmm0KW68Jp_vXh1RAg" alt="STEM Lab Student" loading="lazy" data-stitch-original-src="63a23ab9b2ed7fbe===../../images/student_p4_1.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">STEM &amp; Tech</span><div class="student-flip-caption">Science &amp; Innovation</div></div>
+            </div>
+            <div class="student-flip-face back no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUczPaZkMylGQPlEnQrQ7BsjPcYATun1wq-n_IufweSRS4lcrQZyRdfSBarvbXK_IqTCjdiu7SBl_Y5Fk9K1RvBh5fZvzvoVBU3BN-OlFip06N4tf41ov1OLIu5afmY_4FGFIsoO5PVV9ArDiqISqcO5QwFLQaHOahw0315WGMMM4JZVgkRl90u2Y_7kr1xA36cZOQNnOgzu9FyPJxrMqaWnAekzokh5tsMT177wUMd44xAw" alt="Engineering Student Sketching" loading="lazy" data-stitch-original-src="8e7e1a01412463a3===../../images/student_p4_2.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">STEM &amp; Tech</span><div class="student-flip-caption">Design &amp; Engineering</div></div>
+            </div>
+          </div>
+          <div class="student-flip-dots">
+            <span class="student-flip-dot active"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-flip-card no-glh-theme" data-panel-index="4" title="Click to flip or watch automatic rotation">
+        <div class="student-flip-shell no-glh-theme">
+          <div class="student-flip-stage no-glh-theme">
+            <div class="student-flip-face front no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBz8hKUGlDwPpq8zDrNouPQ0auQrluuhloLdquQPhXoFyR5q0q7FXCTz34puq8Z8shjWEhemoDxnvhRo9c7ZBludX_ssgRsKsLx3nF-ySwD5cIuvgohO2-yzIArflC7tj4nFfW0Bf3tEOi_PQCzvPVRmnzttzU2_FVhSeoZglHNzjYBHVV6fkAXlycBTrl1KqI4wht41ctCEVVJ8hQeJyi9Xft5XNu_Z6PjY12uGZtUsC1NOVg" alt="Student Reading in Library" loading="lazy" data-stitch-original-src="9316047f6ffafc20===../../images/student_p5_1.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Campus Life</span><div class="student-flip-caption">Library &amp; Research</div></div>
+            </div>
+            <div class="student-flip-face back no-glh-theme">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUnEl7w5EFthWfjAMEMz7GDU9PDhzPg-6r_nh4DA83_HH4LS62W3e7Stqm7z-QNn-8O3gkF_zl3ZhumDJXrGGkAih1Y3gxaFGkoCOgnL-64EkBjNEWHtaDZCb5AaHJy_mn4lk2DJumNqEn3_-Vl2xLpk5cFeJsNmCSGrs-Y267gkUVO1FSHKZj0UeBcyv0aVkemlztMBOd3G5mfdyJjefKZHWy1MzoSlYcVHhbTmLzy0P0ySc" alt="Student on Campus" loading="lazy" data-stitch-original-src="1339556b42e0d5ed===../../images/student_p5_2.jpg">
+              <div class="student-flip-overlay"><span class="student-flip-tag">Campus Life</span><div class="student-flip-caption">Ready for Tomorrow</div></div>
+            </div>
+          </div>
+          <div class="student-flip-dots">
+            <span class="student-flip-dot active"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span><span class="student-flip-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- FOOTER -->
 <footer>
 <div class="container">
@@ -535,7 +736,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <a href="student-register.html">Student Sign Up</a><a href="external-registration.html">e-Register ↗</a>
       <a href="student-login.html">Student Login</a><a href="admin-login.html">Admin Login</a>
       <a href="student-dashboard.html">Student Dashboard</a><a href="study-materials.html">Study Materials</a>
-      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a>
     </div>
   </div>
   <div class="copyright">
@@ -544,7 +745,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
   </div>
 </div>
 </footer>
-<script>
+<script data-stitch-original-script="411c99e3fd0cca07===../../images/student_p1_1.jpg|||7a64014f4b702277===../../images/student_p1_2.jpg|||c372dd1909eb5003===../../images/student_p1_3.jpg|||e9f20761817fc7ae===../../images/student_p1_4.jpg|||d15fd032a6bd6cd2===../../images/student_p2_1.jpg|||377e3c286a0982e4===../../images/student_p2_2.jpg|||f3ce5829dbcb4828===../../images/student_p2_3.jpg|||b304cc5e93c8f20b===../../images/student_p2_4.jpg|||ed70d27315d0010c===../../images/student_p3_1.jpg|||a97af687ce52c45b===../../images/student_p3_2.jpg|||7b237e6789bdb91b===../../images/student_p3_3.jpg|||235b7d69930a45e4===../../images/student_p3_4.jpg|||63a23ab9b2ed7fbe===../../images/student_p4_1.jpg|||8e7e1a01412463a3===../../images/student_p4_2.jpg|||ba5cbfcfb8987066===../../images/student_p4_3.jpg|||83cdb96ade099b16===../../images/student_p4_4.jpg|||9316047f6ffafc20===../../images/student_p5_1.jpg|||1339556b42e0d5ed===../../images/student_p5_2.jpg|||48a228fc725a2c30===../../images/student_p5_3.jpg|||d82c215c321acf1d===../../images/student_p5_4.jpg">
 "use strict";
 /* MOBILE MENU */
 const menuToggle=document.getElementById("menuToggle");
@@ -958,6 +1159,92 @@ async function loadHomeMedia(){
 /* START BOTH MEDIA SECTIONS */
 loadGalleryGlimpse();
 loadHomeMedia();
+/* =====================================================
+   5 SMALL 3D AUTO-FLIPPING STUDENT PANELS
+   Each panel cycles automatically through 4 AI images.
+===================================================== */
+(function initStudentFlipPanels(){
+  const panelSets=[
+    [
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDNZXAfDBvPSxc_qvXQIRHZSffEe0ifjhH2aiYsHmJaZi4V18XlHcbX6k3F-J_boE4_MJUJ-_UMXJ0c6MVx-cw8t_OjxWwGUuuApY-TFjsmlso2aGmk3p7jmqOalsks4QQBAWWBZ2r4KneKfshuyM30FGcZX2GjBIa9Xs-VmdKW5CcNhirjI8PxoePoIoVII-TRAHQ9EBpDM-JaFq5nEBStAGJzs2ibkCZTxysaHUOz0q6Wyjw",tag:"Online Study",caption:"Flexible Digital Learning"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrD8BkP-6H3X6j4e0Nik1r-KfGG6JgRQ9zqwE32UUkHwk0oZrR0c6Y4v6ytp1mc9wGmLUphZ6--GYbeNYNgRW6qP5YvSoWefa8bk4PW1tnVwnG___JiigqzjRNzoDf1fNioTe2yCLBzHcWhIbC15Cj-3vTh-cBN-iPptFc5JZEAR4B9l5M96ypEzDONGGx5DsuRKelVIs8FSIJsI_W45VH7ZVk4AFkmJKFanJUrwXxWcgmB37A",tag:"Online Study",caption:"Focused Coding Practice"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrB2jA2GxbX7O6ifAYOYTWibwoRF_BEHV3qIUBx41JvQYh211uj_h_c-VXco-2GxT7a7tuxAKakaeTCHNiB6icZZ-JJiTTx3RDa-G_tpZln7b0NOuArwUdtdpaS4wuZ2DWZX-wi8TlJDZlJX0SG56f2EhVshh20yK1tG1UaLsK_vzPx8XI5cjm9GgT2PqjDFN5BniDzcFR25hIZQO9PnUlN6sRDY0Q6FkfDglfv9lSJJK6CA0xg",tag:"Online Study",caption:"Interactive Tablet Notes"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrA-y_oD5GvTn_k1I9mAMDt7SGdjv4noJNVZ-jBqs_7nbE1oYpqDPPXOGAfMoFFWU0y0rIVNdvXN9PRFi7-SPI2KDhM_1LR5wKmFPIyNxaN6zqqn8T6ezu3f2B1VZdmtdAIxE2pMuoW9hwz_bWNudU-RFOhYyQ-6Tw7uly0oWrVN8V_PWyW0eEkWMX_Zjclmz62vgzF9RHdJ-MpWqgkfjxFgqhtcqe2u1AUXA-F2DtpMtEWTZQI",tag:"Online Study",caption:"Live Video Tutoring"}
+    ],
+    [
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrCc0zaYBZDIEbkT9IkX85U7YS4YmZBxPubli1fhfJId3m2QWbCJDdFu4-bMBgVHhY-UWT8hPSpbFldf7MuWkwiMItjzdBFd4-Gcsto29vf7iV4g00Ca_kFVFpmgPSq1viqjNVo3LZyTq-cfRQ7EDjNKsASP8d3es91yBEIBceY8sek8032LeRfPZc4gI_LuWGTWVDL2B5yyMuBQ_sCafwn8NFyPqUM2CWEGJzMFoAvU6KGCu-M",tag:"Teamwork",caption:"Collaborative Study"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDeopMvDimD1fHeF5rzBb5EWsolabY4Sh1khoWtbqQx_HBQ1_vPEFZwB9Y8VqdwMidCQZ2xjTRQ_iN-NT6OkFuc2nUpO6GOcC4wzzX7Pu4a18MtvxuNqhL8bUamVXfmvSd2LPSUqHof2miw18NrJ0OH2S0wfsuWtI4qwwIYfG43-MQIIG6-2Loef1pNd3iLBcDZqXhyZl9QeN64wXn7VN3Bsf2K_EvgBxEJL2JEC9WR1oZwxw",tag:"Teamwork",caption:"Peer Project Sessions"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBZ4ThwwC1DkEBIpVnOd-d_YziAe4llNpC-vxA3Os15BK5QHiGeZFtjEiE972Im8OzN3edO8cGeXGHnUxT1NudT0TdXQPvqFLcmu5W6zF4XVuUPC6BSd4Jfkg8Yj8T4e3QT2IJxNyvfA4sDEySzifHdraVSB0s6fcLfUiqtMchgdFowdPYFOTCRZvZ537UYvvMCYN5y72H4rDG6rvFAg6hgEqtNIlqHs7DEmuZCbB0aZdWYxq8",tag:"Teamwork",caption:"Group Brainstorming"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrAPE2fD23VncuzmpbhsbwHLTfr6nJFNleKsNhmbwIJsu7SId5ZQldntgBuUxoAhOfW9uafyL0Nl1NIR4aqEKSQTTgLho8hxZF4kNi4MJqdv-t2OZ2TfIdpVSbLxOiBnJPegr8QJB_VUntiz3DASQE7xJO7LDj6Z-aSMELGo36pinjiwsvqAZm_qhre6WT-kiNyyV2bFm_ZRXpLhBzicdxIZhMU2zDh1oX49ttGBcSOm8NltPYA",tag:"Teamwork",caption:"Shared Achievements"}
+    ],
+    [
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrCJu6ykZ_R1wr_gZSQc05VepYekoTHlSfnmputmQIvFi66Ecn1Whl9QsDrwVxs7ewBDh4WVKkTz3aTjZWjeuTqsW4xKsBhC6cluldckdktlixbZt7LMKx96C_HkdwqeeRkCrI_2CWlQ5nd3tPohJ6PNSSBO-yCkUeHHq-0HmGZ29yhmUi7QqEi5aDuT0FUgfKw_yA4ZKqu_vLgv89JEZZSIdyPDuNp0IgMX3v2J3RO0FNSVEto",tag:"Exam Prep",caption:"Structured Note Taking"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDgvXFJkroGooP1E7BOThM5baQKgF3KAeF1v4HBMHNb9xxshOTWPZMKXAAkKI8bweAJkw_JLgHspn2Oav4s6A-3qH8NXIVcFZRBHxHBIVC7QhpVycBoS0KcCJlF4xCERZ_K1pvfnKlj9jKz1VlRAW7W7-voT_joqVot-lfV5i-b1bI3d1d8JA6JPOww1HY5f-ZWJOhcBtOp9n00g0RfEosSKFqgIyAIGM2VFNUejiSioPZ7kcw",tag:"Exam Prep",caption:"Online Assessment"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrCoVKqAfftRAUJFOKqKeCXgrWkpZ9qG2NInvnk2u35UxArjNyxUmAlHYP9FdEIGrcrNeQcjq2Lo4JuAXRxeXbY89dktvsTfWsofEwLAc8KeIKf9UqscRNNoVMUrCjnPWdQgRRbLe6fpEgd1MSbMp88LSY3X0Sp7SyjJC99Y70w-MFH6lFhBV0TirY_dZViiTQQ07WOapNBSmT4EA3LllssZzIrBBvWQ9yCcr7Rrh7S4xJwuFZw",tag:"Exam Prep",caption:"Smart Revision Cards"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDSWQ0TXIl96pDxA5hBnF9h9kTc9qVraXzr7nJbMymhGfep2Lnu2cogttemdwulPAC0KgywcCm7Ein11Dal0iqBX-AYX2Q-KtEAHlNOX3O_OrqTI4xVCHzcdwvjTWiyCbKUSUib21zuY1RpXLYGkZo4LpA4SJTZ13A-vhbLGGDm9OcXTFCSCxjhEb5ZiUSpq_0N3i5tOOLoXketvXDM01HswBnakhll-vArZTjt1t9vLk5JSg",tag:"Exam Prep",caption:"Confident Results"}
+    ],
+    [
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrD5cm0xbM40phs0MR5IiwlhVwi1Uxjh5mfLmrLidL7s0gb5Gf95eZk7otq4aoWqXmJRJjyYoyezz1eGqXZJYLoE2rnS5pyLvDsnxQIrjUaFgp9yB-KE12NCTr08B0aUtrkzuYrb3NicjiAsQ8xtT3QHGlyfK1ncY-F9tlAJquvM1OY3DZG8MyzVcm5Sp6OKnYhvSj5Kyw-8IPJAL4b64MEckSmPiNY-Qmm0KW68Jp_vXh1RAg",tag:"STEM & Tech",caption:"Science & Innovation"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDUczPaZkMylGQPlEnQrQ7BsjPcYATun1wq-n_IufweSRS4lcrQZyRdfSBarvbXK_IqTCjdiu7SBl_Y5Fk9K1RvBh5fZvzvoVBU3BN-OlFip06N4tf41ov1OLIu5afmY_4FGFIsoO5PVV9ArDiqISqcO5QwFLQaHOahw0315WGMMM4JZVgkRl90u2Y_7kr1xA36cZOQNnOgzu9FyPJxrMqaWnAekzokh5tsMT177wUMd44xAw",tag:"STEM & Tech",caption:"Design & Engineering"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDtGu1vJakDf_4tAeXP2ZGYJGCti71-fLpWq37KT_ApAlMZ-A_8hGPrFXadtX_kUlrcywhtvQQhHIjPLiMvLJEGthJKB4TrnjQLN4IqqDBFT_xSMlDqn0KZ3cMYpZ4MP2CU283_EWw5VlhQQJ6SFPByVYsBQ2loW-JLf4K-4bbow8gNj-9Lmpefrq-PIX_cBUP54DiJky4nXnnoFW9pbYiwi3x1cE2VOQ27DWnDs7PV2zZB7_k",tag:"STEM & Tech",caption:"Digital Skill Building"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBSqqtI_7pDGq1S4izpbpPT4AkoncgVXkvT4_7sObbWbfL0xC5VeCG3OPMi8DSoxR9dr7NPrnCJUVqotS3I4h0h5z1bfN-y_j0JjuOFTMCyicXRnrYYpa4SDC5rJxRvnXRu6qQ4ptD1dAog2keQuUJi9ncYOn9C0rWyDURP6taVCmyqki3Fhwh0n2NkTo2uea2cuGvRzC3iUYveBtFcLgGDpJnt-Ma919Zxsisi8AJnOX1voL0",tag:"STEM & Tech",caption:"Hands-on Robotics"}
+    ],
+    [
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrBz8hKUGlDwPpq8zDrNouPQ0auQrluuhloLdquQPhXoFyR5q0q7FXCTz34puq8Z8shjWEhemoDxnvhRo9c7ZBludX_ssgRsKsLx3nF-ySwD5cIuvgohO2-yzIArflC7tj4nFfW0Bf3tEOi_PQCzvPVRmnzttzU2_FVhSeoZglHNzjYBHVV6fkAXlycBTrl1KqI4wht41ctCEVVJ8hQeJyi9Xft5XNu_Z6PjY12uGZtUsC1NOVg",tag:"Campus Life",caption:"Library & Research"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDUnEl7w5EFthWfjAMEMz7GDU9PDhzPg-6r_nh4DA83_HH4LS62W3e7Stqm7z-QNn-8O3gkF_zl3ZhumDJXrGGkAih1Y3gxaFGkoCOgnL-64EkBjNEWHtaDZCb5AaHJy_mn4lk2DJumNqEn3_-Vl2xLpk5cFeJsNmCSGrs-Y267gkUVO1FSHKZj0UeBcyv0aVkemlztMBOd3G5mfdyJjefKZHWy1MzoSlYcVHhbTmLzy0P0ySc",tag:"Campus Life",caption:"Ready for Tomorrow"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrCWf3w3uUyWgBuemWtgrTmgUCd5KcLC0XDoudwWsbObW36YHh-dRRCsLQngbfthS3WYAlGUP1A3W_JYAnFu6hP5YW1R6x3gSy8Ykd8w0uZD03X84NZAnJDD7TKbcYCW5L8H_WUrt7WJU7kc9arazesOY9tRS-cuTyM01kk-55mfvIGpXPp_hPnEAed5SIvc5WvLSL6NhJKFufDVUV78xaKWLr9iLj59L0_tsaSf4OEz72WxyNA",tag:"Campus Life",caption:"Confident Presentations"},
+      {src:"https://lh3.googleusercontent.com/aida/ALJJyrDJwxEcw3Nzfjw-l3IHm6dyk-52CNVkPqY1FiH1hFhxrPjeBMdRBKjUEy8h5vQDV2O6BZF-UqeyNyfBa9LIpgmWJCepRDR6r0CwATHltQITNByjSdIqBIimFoUE77sq3uPaqj7aXq-A7OgsasdJebUIqgvRtj-p1Ig1usegBWYBf2cWC5wcwX0FgATMN6n1-ty1hJFinM_KxLvUwHjPcthhyICCmZvRLWaO4qgVaShGt1Vp5A",tag:"Campus Life",caption:"Goal-Driven Learning"}
+    ]
+  ];
+  panelSets.flat().forEach(item=>{
+    const pre=new Image();
+    pre.src=item.src;
+  });
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards=document.querySelectorAll("#studentFlipGrid .student-flip-card");
+  cards.forEach((card,idx)=>{
+    const slides=panelSets[idx];
+    if(!slides||!slides.length)return;
+    const stage=card.querySelector(".student-flip-stage");
+    const frontFace=card.querySelector(".student-flip-face.front");
+    const backFace=card.querySelector(".student-flip-face.back");
+    const dots=card.querySelectorAll(".student-flip-dot");
+    let currentSlide=0;
+    let angle=0;
+    let showingFront=true;
+    let paused=false;
+    function setFace(face,slide){
+      const img=face.querySelector("img");
+      const tag=face.querySelector(".student-flip-tag");
+      const cap=face.querySelector(".student-flip-caption");
+      if(img){img.src=slide.src;img.alt=slide.caption;}
+      if(tag)tag.textContent=slide.tag;
+      if(cap)cap.textContent=slide.caption;
+    }
+    function updateDots(activeIdx){
+      dots.forEach((dot,dIdx)=>dot.classList.toggle("active",dIdx===activeIdx));
+    }
+    function flipNext(){
+      currentSlide=(currentSlide+1)%slides.length;
+      const nextFace=showingFront?backFace:frontFace;
+      setFace(nextFace,slides[currentSlide]);
+      angle+=180;
+      stage.style.transform="rotateY("+angle+"deg)";
+      showingFront=!showingFront;
+      updateDots(currentSlide);
+    }
+    card.addEventListener("mouseenter",()=>{paused=true;});
+    card.addEventListener("mouseleave",()=>{paused=false;});
+    card.addEventListener("click",flipNext);
+    if(!reduceMotion){
+      setTimeout(()=>{
+        setInterval(()=>{
+          if(!paused)flipNext();
+        },3400);
+      },idx*650);
+    }
+  });
+})();
 /* 3D TILT EFFECT */
 if(
   window.matchMedia("(hover:hover) and (pointer:fine)").matches&&
@@ -1135,6 +1422,6 @@ window.addEventListener("load",function(){
 <link rel="stylesheet" href="./glh-dynamic-images.css">
 <script src="./glh-dynamic-images.js"></script>
 <!-- END DYNAMIC IMAGE SYSTEM -->
-</body>
-</html>
 
+
+</body></html>
