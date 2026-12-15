@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eef2ff">
-<title>Gallery | Global Learning Hub</title>
+<title>Full Gallery | Global Learning Hub</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -60,7 +60,26 @@ nav a:hover{color:#9333ea}
   font-size:16px;
 }
 
-.container{width:min(1250px,94%);margin:auto;padding-bottom:60px}
+.container{
+  width:min(1500px,96%);
+  margin:auto;
+  padding-bottom:60px;
+}
+
+.gallery-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:5px 0 22px;
+}
+
+.gallery-count{
+  font-size:14px;
+  font-weight:700;
+  color:#475569;
+}
 
 .filters{
   display:flex;
@@ -80,6 +99,7 @@ nav a:hover{color:#9333ea}
   cursor:pointer;
   box-shadow:0 4px 12px #64748b20;
 }
+
 .filter-btn.active{
   background:linear-gradient(135deg,#2563eb,#7c3aed);
   color:white;
@@ -87,7 +107,7 @@ nav a:hover{color:#9333ea}
 
 .gallery-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:24px;
   align-items:stretch;
 }
@@ -99,14 +119,16 @@ nav a:hover{color:#9333ea}
   overflow:hidden;
   box-shadow:0 9px 25px #64748b20;
   transition:transform .25s,box-shadow .25s;
+  min-width:0;
 }
+
 .gallery-card:hover{
   transform:translateY(-6px);
   box-shadow:0 15px 30px #64748b30;
 }
 
 .photo-area{
-  height:220px;
+  aspect-ratio:4/3;
   background:linear-gradient(135deg,#e2e8f0,#dbeafe,#ede9fe);
   display:flex;
   justify-content:center;
@@ -125,9 +147,7 @@ nav a:hover{color:#9333ea}
   border:0;
 }
 
-.photo-area iframe{
-  background:#0f172a;
-}
+.photo-area iframe{background:#0f172a}
 
 .photo-placeholder{
   display:flex;
@@ -139,10 +159,12 @@ nav a:hover{color:#9333ea}
   width:100%;
   height:100%;
 }
+
 .photo-placeholder svg{width:54px;height:54px;opacity:.7}
 .photo-placeholder span{font-size:12px}
 
 .card-content{padding:19px}
+
 .category{
   display:inline-block;
   padding:6px 11px;
@@ -153,15 +175,28 @@ nav a:hover{color:#9333ea}
   font-weight:700;
   margin-bottom:11px;
 }
-.card-content h3{font-size:19px;margin-bottom:9px;color:#1e293b}
-.card-content p{font-size:14px;line-height:1.65;color:#64748b;white-space:pre-line}
+
+.card-content h3{
+  font-size:18px;
+  margin-bottom:9px;
+  color:#1e293b;
+}
+
+.card-content p{
+  font-size:14px;
+  line-height:1.65;
+  color:#64748b;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
 
 .status{
   text-align:center;
-  padding:35px 15px;
+  padding:45px 15px;
   color:#64748b;
   line-height:1.7;
 }
+
 .loading{font-weight:700;color:#475569}
 
 footer{
@@ -171,12 +206,35 @@ footer{
   color:#475569;
   font-size:13px;
 }
-footer a{color:#3730a3;text-decoration:none;font-weight:700;margin:0 8px}
 
-@media(max-width:600px){
+footer a{
+  color:#3730a3;
+  text-decoration:none;
+  font-weight:700;
+  margin:0 8px;
+}
+
+@media(max-width:1100px){
+  .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:760px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .container{width:94%}
+}
+
+@media(max-width:500px){
   header{justify-content:center;text-align:center}
   nav{justify-content:center}
   .hero{padding:45px 18px 30px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card-content{padding:12px}
+  .card-content h3{font-size:15px}
+  .card-content p{font-size:12px}
+  .category{font-size:10px}
+}
+
+@media(max-width:350px){
   .gallery-grid{grid-template-columns:1fr}
 }
 </style>
@@ -189,6 +247,7 @@ footer a{color:#3730a3;text-decoration:none;font-weight:700;margin:0 8px}
     GLOBAL LEARNING HUB
     <span>Learn Without Limits</span>
   </div>
+
   <nav>
     <a href="index.html">Home</a>
     <a href="gallery.html">Gallery</a>
@@ -197,15 +256,22 @@ footer a{color:#3730a3;text-decoration:none;font-weight:700;margin:0 8px}
 </header>
 
 <section class="hero">
-  <h1>Our Gallery</h1>
+  <h1>Our Complete Gallery</h1>
   <p>
     Explore the memorable moments, achievements and learning experiences
-    of Global Learning Hub. Discover our academic activities, student
+    of Global Learning Hub. Discover academic activities, student
     achievements, workshops, projects and educational events.
   </p>
 </section>
 
 <main class="container">
+
+  <div class="gallery-toolbar">
+    <div class="gallery-count" id="galleryCount">
+      Loading gallery items...
+    </div>
+  </div>
+
   <div class="filters" id="filters">
     <button class="filter-btn active" data-category="All">All</button>
   </div>
@@ -213,8 +279,9 @@ footer a{color:#3730a3;text-decoration:none;font-weight:700;margin:0 8px}
   <div id="galleryGrid" class="gallery-grid"></div>
 
   <div id="status" class="status loading">
-    Loading gallery...
+    Loading all published gallery items...
   </div>
+
 </main>
 
 <footer>
@@ -227,6 +294,7 @@ footer a{color:#3730a3;text-decoration:none;font-weight:700;margin:0 8px}
 
 <script type="module">
 import {db} from "./firebase-config.js";
+
 import {
   collection,
   getDocs,
@@ -237,6 +305,7 @@ import {
 const galleryGrid=document.getElementById("galleryGrid");
 const statusBox=document.getElementById("status");
 const filters=document.getElementById("filters");
+const galleryCount=document.getElementById("galleryCount");
 
 let galleryItems=[];
 let selectedCategory="All";
@@ -256,14 +325,17 @@ function escapeHTML(value=""){
 function validURL(value=""){
   try{
     const url=new URL(String(value).trim());
-    return ["https:","http:"].includes(url.protocol)?url.href:"";
+
+    return ["https:","http:"].includes(url.protocol)
+      ?url.href
+      :"";
   }catch{
     return "";
   }
 }
 
-function getDriveID(url=""){
-  url=String(url).trim();
+function getDriveID(value=""){
+  const url=String(value).trim();
 
   const fileMatch=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
   if(fileMatch)return fileMatch[1];
@@ -276,21 +348,28 @@ function getDriveID(url=""){
   return "";
 }
 
-function getImageURL(url=""){
-  url=String(url).trim();
+function getMediaURL(item){
+  return item.mediaUrl ||
+         item.videoUrl ||
+         item.imageUrl ||
+         item.fileUrl ||
+         item.downloadURL ||
+         item.url ||
+         "";
+}
+
+function getImageURL(value=""){
+  const url=String(value).trim();
   if(!url)return "";
 
   const driveID=getDriveID(url);
 
   if(driveID){
-    return "https://drive.google.com/thumbnail?id="+driveID+"&sz=w1200";
+    return "https://drive.google.com/thumbnail?id="+
+           encodeURIComponent(driveID)+"&sz=w1200";
   }
 
   return validURL(url);
-}
-
-function getMediaURL(item){
-  return item.mediaUrl || item.videoUrl || item.imageUrl || "";
 }
 
 function isVideo(item){
@@ -302,11 +381,26 @@ function isVideo(item){
   return false;
 }
 
+/* Home-only items are not displayed in the full Gallery.
+   Legacy records without a display location remain visible. */
+function shouldShowInGallery(item){
+  if(item.showOnGallery===false)return false;
+
+  const location=String(item.displayLocation||"")
+    .trim()
+    .toLowerCase();
+
+  if(location==="home")return false;
+
+  return true;
+}
+
 function placeholderHTML(message="Media not available"){
   return `
     <div class="photo-placeholder">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2"/>
         <circle cx="8.5" cy="8.5" r="1.5"/>
         <path d="m21 15-5-5L5 21"/>
@@ -315,33 +409,41 @@ function placeholderHTML(message="Media not available"){
     </div>`;
 }
 
-function photoHTML(url,title){
-  const driveID=getDriveID(url);
-  const imageURL=getImageURL(url);
+function photoHTML(value,title){
+  const imageURL=getImageURL(value);
   const safeTitle=escapeHTML(title||"Gallery image");
 
   if(!imageURL){
-    return `<div class="photo-area">${placeholderHTML("Photo not available")}</div>`;
+    return `
+      <div class="photo-area">
+        ${placeholderHTML("Photo not available")}
+      </div>`;
   }
 
   return `
     <div class="photo-area">
-      <img src="${escapeHTML(imageURL)}"
-           alt="${safeTitle}"
-           loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <img
+        src="${escapeHTML(imageURL)}"
+        alt="${safeTitle}"
+        loading="lazy"
+        onerror="
+          this.style.display='none';
+          this.nextElementSibling.style.display='flex';
+        ">
       <div style="display:none;position:absolute;inset:0">
         ${placeholderHTML("Photo not available")}
       </div>
     </div>`;
 }
 
-function videoHTML(url,title){
-  const driveID=getDriveID(url);
+function videoHTML(value,title){
+  const driveID=getDriveID(value);
   const safeTitle=escapeHTML(title||"Gallery video");
 
   if(driveID){
-    const previewURL="https://drive.google.com/file/d/"+driveID+"/preview";
+    const previewURL=
+      "https://drive.google.com/file/d/"+
+      encodeURIComponent(driveID)+"/preview";
 
     return `
       <div class="photo-area">
@@ -355,10 +457,13 @@ function videoHTML(url,title){
       </div>`;
   }
 
-  const safeURL=validURL(url);
+  const safeURL=validURL(value);
 
   if(!safeURL){
-    return `<div class="photo-area">${placeholderHTML("Video not available")}</div>`;
+    return `
+      <div class="photo-area">
+        ${placeholderHTML("Video not available")}
+      </div>`;
   }
 
   return `
@@ -378,27 +483,41 @@ function mediaHTML(item){
     :photoHTML(url,item.title);
 }
 
-/* Keep old gallery records visible.
-   New records marked Home only are excluded. */
-function shouldShowInGallery(item){
-  if(item.showOnGallery===false)return false;
+function getTimestamp(item){
+  const value=item.createdAt || item.uploadedAt || item.timestamp;
 
-  const location=String(item.displayLocation||"").toLowerCase();
+  if(value && typeof value.toMillis==="function"){
+    return value.toMillis();
+  }
 
-  if(location==="home")return false;
+  if(value && typeof value.seconds==="number"){
+    return value.seconds*1000;
+  }
 
-  return true;
+  if(typeof value==="number"){
+    return value;
+  }
+
+  return 0;
 }
 
 function renderFilters(){
-  const categories=["All",...new Set(
-    galleryItems
-      .map(item=>String(item.category||"").trim())
-      .filter(Boolean)
-  )];
+  const categories=[
+    "All",
+    ...new Set(
+      galleryItems
+        .map(item=>String(item.category||"").trim())
+        .filter(Boolean)
+    )
+  ];
+
+  if(!categories.includes(selectedCategory)){
+    selectedCategory="All";
+  }
 
   filters.innerHTML=categories.map(category=>`
-    <button class="filter-btn ${category===selectedCategory?"active":""}"
+    <button
+      class="filter-btn ${category===selectedCategory?"active":""}"
       data-category="${escapeHTML(category)}">
       ${escapeHTML(category)}
     </button>
@@ -412,12 +531,17 @@ function renderGallery(){
         String(item.category||"").trim()===selectedCategory
       );
 
+  galleryCount.textContent=
+    "Showing "+items.length+" of "+galleryItems.length+" published items";
+
   if(!items.length){
     galleryGrid.innerHTML="";
     statusBox.style.display="block";
+
     statusBox.textContent=galleryItems.length
       ?"No entries found in this category."
-      :"Gallery entries will appear here soon. Please visit again.";
+      :"No published Gallery items are available yet.";
+
     return;
   }
 
@@ -426,9 +550,14 @@ function renderGallery(){
   galleryGrid.innerHTML=items.map(item=>`
     <article class="gallery-card">
       ${mediaHTML(item)}
+
       <div class="card-content">
-        <span class="category">${escapeHTML(item.category||"Gallery")}</span>
+        <span class="category">
+          ${escapeHTML(item.category||"Gallery")}
+        </span>
+
         <h3>${escapeHTML(item.title||"Gallery Entry")}</h3>
+
         <p>${escapeHTML(item.description||"")}</p>
       </div>
     </article>
@@ -440,12 +569,16 @@ filters.addEventListener("click",event=>{
   if(!button)return;
 
   selectedCategory=button.dataset.category;
+
   renderFilters();
   renderGallery();
 });
 
 async function loadGallery(){
   try{
+    statusBox.style.display="block";
+    statusBox.textContent="Loading all published gallery items...";
+
     const q=query(
       collection(db,"gallery"),
       where("published","==",true)
@@ -458,20 +591,25 @@ async function loadGallery(){
         id:doc.id,
         ...doc.data()
       }))
-      .filter(shouldShowInGallery);
+      .filter(shouldShowInGallery)
+      .sort((a,b)=>getTimestamp(b)-getTimestamp(a));
 
-    galleryItems.sort((a,b)=>
-      (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-    );
+    console.log("GLH Full Gallery:",{
+      publishedRecords:snapshot.size,
+      galleryItemsDisplayed:galleryItems.length
+    });
 
     renderFilters();
     renderGallery();
 
   }catch(error){
     console.error("Gallery loading error:",error);
+
     galleryGrid.innerHTML="";
+    galleryCount.textContent="Gallery unavailable";
     statusBox.style.display="block";
-    statusBox.textContent="Unable to load the gallery. Please try again later.";
+    statusBox.textContent=
+      "Unable to load the gallery. Please check your connection and try again.";
   }
 }
 
