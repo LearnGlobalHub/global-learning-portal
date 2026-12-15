@@ -60,7 +60,7 @@ nav a:hover{color:#9333ea}
   font-size:16px;
 }
 
-.container{width:min(1150px,92%);margin:auto;padding-bottom:60px}
+.container{width:min(1250px,94%);margin:auto;padding-bottom:60px}
 
 .filters{
   display:flex;
@@ -89,6 +89,7 @@ nav a:hover{color:#9333ea}
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
   gap:24px;
+  align-items:stretch;
 }
 
 .gallery-card{
@@ -105,7 +106,7 @@ nav a:hover{color:#9333ea}
 }
 
 .photo-area{
-  height:205px;
+  height:220px;
   background:linear-gradient(135deg,#e2e8f0,#dbeafe,#ede9fe);
   display:flex;
   justify-content:center;
@@ -113,12 +114,21 @@ nav a:hover{color:#9333ea}
   overflow:hidden;
   position:relative;
 }
-.photo-area img{
+
+.photo-area img,
+.photo-area video,
+.photo-area iframe{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
+  border:0;
 }
+
+.photo-area iframe{
+  background:#0f172a;
+}
+
 .photo-placeholder{
   display:flex;
   flex-direction:column;
@@ -126,6 +136,8 @@ nav a:hover{color:#9333ea}
   justify-content:center;
   color:#64748b;
   gap:8px;
+  width:100%;
+  height:100%;
 }
 .photo-placeholder svg{width:54px;height:54px;opacity:.7}
 .photo-placeholder span{font-size:12px}
@@ -142,7 +154,7 @@ nav a:hover{color:#9333ea}
   margin-bottom:11px;
 }
 .card-content h3{font-size:19px;margin-bottom:9px;color:#1e293b}
-.card-content p{font-size:14px;line-height:1.65;color:#64748b}
+.card-content p{font-size:14px;line-height:1.65;color:#64748b;white-space:pre-line}
 
 .status{
   text-align:center;
@@ -241,61 +253,148 @@ function escapeHTML(value=""){
   })[char]);
 }
 
+function validURL(value=""){
+  try{
+    const url=new URL(String(value).trim());
+    return ["https:","http:"].includes(url.protocol)?url.href:"";
+  }catch{
+    return "";
+  }
+}
+
+function getDriveID(url=""){
+  url=String(url).trim();
+
+  const fileMatch=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if(fileMatch)return fileMatch[1];
+
+  if(url.includes("drive.google.com")){
+    const idMatch=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if(idMatch)return idMatch[1];
+  }
+
+  return "";
+}
+
 function getImageURL(url=""){
   url=String(url).trim();
   if(!url)return "";
 
-  const match=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(match){
-    return "https://drive.google.com/thumbnail?id="+match[1]+"&sz=w1200";
+  const driveID=getDriveID(url);
+
+  if(driveID){
+    return "https://drive.google.com/thumbnail?id="+driveID+"&sz=w1200";
   }
 
-  const idMatch=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  if(idMatch && url.includes("drive.google.com")){
-    return "https://drive.google.com/thumbnail?id="+idMatch[1]+"&sz=w1200";
-  }
+  return validURL(url);
+}
 
-  return url;
+function getMediaURL(item){
+  return item.mediaUrl || item.videoUrl || item.imageUrl || "";
+}
+
+function isVideo(item){
+  const type=String(item.mediaType||"").toLowerCase();
+
+  if(type==="video")return true;
+  if(item.videoUrl)return true;
+
+  return false;
+}
+
+function placeholderHTML(message="Media not available"){
+  return `
+    <div class="photo-placeholder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+      </svg>
+      <span>${escapeHTML(message)}</span>
+    </div>`;
 }
 
 function photoHTML(url,title){
-  const safeURL=escapeHTML(getImageURL(url));
-  const safeTitle=escapeHTML(title);
+  const driveID=getDriveID(url);
+  const imageURL=getImageURL(url);
+  const safeTitle=escapeHTML(title||"Gallery image");
 
-  if(!safeURL){
-    return `
-      <div class="photo-area">
-        <div class="photo-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <path d="m21 15-5-5L5 21"/>
-          </svg>
-          <span>Photo not available</span>
-        </div>
-      </div>`;
+  if(!imageURL){
+    return `<div class="photo-area">${placeholderHTML("Photo not available")}</div>`;
   }
 
   return `
     <div class="photo-area">
-      <img src="${safeURL}" alt="${safeTitle}" loading="lazy"
+      <img src="${escapeHTML(imageURL)}"
+           alt="${safeTitle}"
+           loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="photo-placeholder" style="display:none;position:absolute;inset:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.5">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-          <path d="m21 15-5-5L5 21"/>
-        </svg>
-        <span>Photo not available</span>
+      <div style="display:none;position:absolute;inset:0">
+        ${placeholderHTML("Photo not available")}
       </div>
     </div>`;
 }
 
+function videoHTML(url,title){
+  const driveID=getDriveID(url);
+  const safeTitle=escapeHTML(title||"Gallery video");
+
+  if(driveID){
+    const previewURL="https://drive.google.com/file/d/"+driveID+"/preview";
+
+    return `
+      <div class="photo-area">
+        <iframe
+          src="${escapeHTML(previewURL)}"
+          title="${safeTitle}"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>`;
+  }
+
+  const safeURL=validURL(url);
+
+  if(!safeURL){
+    return `<div class="photo-area">${placeholderHTML("Video not available")}</div>`;
+  }
+
+  return `
+    <div class="photo-area">
+      <video controls preload="metadata" playsinline>
+        <source src="${escapeHTML(safeURL)}">
+        Your browser does not support video playback.
+      </video>
+    </div>`;
+}
+
+function mediaHTML(item){
+  const url=getMediaURL(item);
+
+  return isVideo(item)
+    ?videoHTML(url,item.title)
+    :photoHTML(url,item.title);
+}
+
+/* Keep old gallery records visible.
+   New records marked Home only are excluded. */
+function shouldShowInGallery(item){
+  if(item.showOnGallery===false)return false;
+
+  const location=String(item.displayLocation||"").toLowerCase();
+
+  if(location==="home")return false;
+
+  return true;
+}
+
 function renderFilters(){
   const categories=["All",...new Set(
-    galleryItems.map(item=>item.category).filter(Boolean)
+    galleryItems
+      .map(item=>String(item.category||"").trim())
+      .filter(Boolean)
   )];
 
   filters.innerHTML=categories.map(category=>`
@@ -309,7 +408,9 @@ function renderFilters(){
 function renderGallery(){
   const items=selectedCategory==="All"
     ?galleryItems
-    :galleryItems.filter(item=>item.category===selectedCategory);
+    :galleryItems.filter(item=>
+        String(item.category||"").trim()===selectedCategory
+      );
 
   if(!items.length){
     galleryGrid.innerHTML="";
@@ -324,7 +425,7 @@ function renderGallery(){
 
   galleryGrid.innerHTML=items.map(item=>`
     <article class="gallery-card">
-      ${photoHTML(item.imageUrl,item.title)}
+      ${mediaHTML(item)}
       <div class="card-content">
         <span class="category">${escapeHTML(item.category||"Gallery")}</span>
         <h3>${escapeHTML(item.title||"Gallery Entry")}</h3>
@@ -352,10 +453,12 @@ async function loadGallery(){
 
     const snapshot=await getDocs(q);
 
-    galleryItems=snapshot.docs.map(doc=>({
-      id:doc.id,
-      ...doc.data()
-    }));
+    galleryItems=snapshot.docs
+      .map(doc=>({
+        id:doc.id,
+        ...doc.data()
+      }))
+      .filter(shouldShowInGallery);
 
     galleryItems.sort((a,b)=>
       (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
