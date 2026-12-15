@@ -111,26 +111,29 @@ main {
   box-shadow: 0 12px 25px rgba(23,105,232,.35);
 }
 
-/* FULL SCREEN POPUP */
+/* INLINE LEARNING PORTAL: opens inside this same page */
 
-.popup {
+.portal-section {
   display: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  z-index: 99999;
+  max-width: 1200px;
+  margin: 28px auto 45px;
+  padding: 0 18px;
+  scroll-margin-top: 18px;
+}
+
+.portal-section.active {
+  display: block;
+}
+
+.portal-shell {
+  overflow: hidden;
+  border-radius: 18px;
   background: #ffffff;
+  border: 1px solid rgba(23,105,232,.18);
+  box-shadow: 0 12px 36px rgba(37,51,110,.16);
 }
 
-.popup.active {
-  display: flex;
-  flex-direction: column;
-}
-
-.popup-header {
-  flex-shrink: 0;
+.portal-header {
   min-height: 60px;
   padding: 10px 18px;
   background: linear-gradient(120deg,#101b50,#1769e8,#7042e8);
@@ -139,41 +142,53 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
-.popup-header h3 {
+.portal-header h3 {
   font-size: 18px;
 }
 
-.close-btn {
-  border: none;
-  background: rgba(255,255,255,.18);
-  color: white;
-  width: 42px;
-  height: 42px;
-  font-size: 28px;
-  border-radius: 50%;
+.portal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.portal-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 10px;
+  background: rgba(255,255,255,.16);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
   cursor: pointer;
-  line-height: 1;
 }
 
-.close-btn:hover {
-  background: rgba(255,255,255,.32);
+.portal-action:hover {
+  background: rgba(255,255,255,.30);
 }
 
-.popup-content {
-  flex: 1;
-  min-height: 0;
+.portal-content {
   position: relative;
-  background: white;
+  height: min(78vh, 850px);
+  min-height: 520px;
+  background: #ffffff;
 }
 
-.popup-content iframe {
+.portal-content iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  border: none;
-  display: block;
-  background: white;
+  border: 0;
+  background: #ffffff;
 }
 
 .loading {
@@ -182,11 +197,33 @@ main {
   display: none;
   justify-content: center;
   align-items: center;
-  background: white;
+  background: rgba(255,255,255,.96);
   color: #1769e8;
   font-size: 16px;
   z-index: 2;
   pointer-events: none;
+}
+
+@media(max-width:600px) {
+  .portal-section {
+    padding: 0 10px;
+    margin: 20px auto 30px;
+  }
+  .portal-header {
+    padding: 10px 12px;
+  }
+  .portal-header h3 {
+    font-size: 15px;
+  }
+  .portal-content {
+    height: 75vh;
+    min-height: 460px;
+  }
+  .portal-action {
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
 }
 
 footer {
@@ -194,10 +231,6 @@ footer {
   padding: 25px 15px;
   color: #64748b;
   font-size: 14px;
-}
-
-body.popup-open {
-  overflow: hidden;
 }
 
 @media(max-width:600px) {
@@ -223,14 +256,6 @@ body.popup-open {
     width: 100%;
   }
 
-  .popup-header {
-    min-height: 55px;
-    padding: 8px 12px;
-  }
-
-  .popup-header h3 {
-    font-size: 15px;
-  }
 }
 </style>
 </head>
@@ -275,88 +300,73 @@ body.popup-open {
   © 2026 Global Learning Hub. All Rights Reserved.
 </footer>
 
-<!-- FULL SCREEN PORTAL POPUP -->
+<!-- ONLINE PORTAL: EMBEDDED IN THE SAME PAGE -->
 
-<div class="popup" id="portalPopup">
-
-  <div class="popup-header">
-
-    <h3>🌐 Global Learning Hub | Online Portal</h3>
-
-    <button
-      type="button"
-      class="close-btn"
-      onclick="closePortal()"
-      aria-label="Close portal">
-      ×
-    </button>
-
-  </div>
-
-  <div class="popup-content">
-
-    <div class="loading" id="portalLoading">
-      Loading online portal...
+<section class="portal-section" id="portalSection" aria-label="Online Learning Portal">
+  <div class="portal-shell">
+    <div class="portal-header">
+      <h3>🌐 Global Learning Hub | Online Portal</h3>
+      <div class="portal-actions">
+        <a class="portal-action" href="./index.html">🏠 Home</a>
+        <button type="button" class="portal-action" onclick="refreshPortal()">↻ Refresh</button>
+        <button type="button" class="portal-action" onclick="closePortal()">✕ Close</button>
+      </div>
     </div>
 
-    <iframe
-      id="portalFrame"
-      title="Global Learning Hub Online Portal"
-      allow="clipboard-write">
-    </iframe>
-
+    <div class="portal-content">
+      <div class="loading" id="portalLoading">Loading online portal...</div>
+      <iframe
+        id="portalFrame"
+        title="Global Learning Hub Online Portal"
+        allow="clipboard-write">
+      </iframe>
+    </div>
   </div>
-
-</div>
+</section>
 
 <script>
 
 // LATEST GOOGLE APPS SCRIPT URL
-
 const portalURL =
-"https://script.google.com/macros/s/AKfycbyZ4hAzv7jVfv5rOKxZSieD2E2KOS7XH-m1aSPNiRNVWlg78LqofRq8xWe-dZCGZpU7/exec";
+  "https://script.google.com/macros/s/AKfycbyZ4hAzv7jVfv5rOKxZSieD2E2KOS7XH-m1aSPNiRNVWlg78LqofRq8xWe-dZCGZpU7/exec";
 
 function openPortal() {
-
-  const popup = document.getElementById("portalPopup");
+  const section = document.getElementById("portalSection");
   const frame = document.getElementById("portalFrame");
   const loading = document.getElementById("portalLoading");
 
-  popup.classList.add("active");
-  document.body.classList.add("popup-open");
-
+  section.classList.add("active");
   if (!frame.getAttribute("src")) {
     loading.style.display = "flex";
     frame.src = portalURL;
   }
 
+  // Keep the user on this page and bring the embedded portal into view.
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function refreshPortal() {
+  const frame = document.getElementById("portalFrame");
+  const loading = document.getElementById("portalLoading");
+
+  loading.style.display = "flex";
+  // Reassigning the URL reloads the portal inside the same-page iframe.
+  frame.src = portalURL;
 }
 
 function closePortal() {
-
-  document.getElementById("portalPopup")
-    .classList.remove("active");
-
-  document.body.classList.remove("popup-open");
-
+  const section = document.getElementById("portalSection");
+  section.classList.remove("active");
+  document.querySelector(".registration-card").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 document.getElementById("portalFrame")
   .addEventListener("load", function() {
-
-    document.getElementById("portalLoading")
-      .style.display = "none";
-
+    document.getElementById("portalLoading").style.display = "none";
   });
-
-document.addEventListener("keydown", function(event) {
-
-  if (event.key === "Escape") {
-    closePortal();
-  }
-
-});
-
 </script>
 
 
