@@ -1,523 +1,196 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14264e">
-
 <title>Gallery Management | Global Learning Hub</title>
 
 <link rel="stylesheet" href="./glh-image-manager.css">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#14264e;--navy-light:#233e78;--blue:#315efb;
+  --blue-hover:#244bd5;--blue-light:#edf3ff;
+  --text:#26334d;--muted:#718096;--border:#e3e9f2;
+  --white:#fff;--background:#f5f7fb;
+  --green:#087a55;--red:#c62845;
+  --shadow:0 5px 22px rgba(31,50,81,.045)
 }
-
-:root {
-  --navy: #14264e;
-  --navy-light: #233e78;
-  --blue: #315efb;
-  --blue-hover: #244bd5;
-  --blue-light: #edf3ff;
-  --text: #26334d;
-  --muted: #718096;
-  --border: #e3e9f2;
-  --white: #ffffff;
-  --background: #f5f7fb;
-  --green: #087a55;
-  --red: #c62845;
-  --shadow: 0 5px 22px rgba(31,50,81,.045);
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;background:var(--background);
+  color:var(--text);min-height:100vh;line-height:1.6
 }
-
-html {
-  scroll-behavior: smooth;
+header{
+  background:linear-gradient(115deg,var(--navy),var(--navy-light));
+  color:white;padding:27px 6%;
+  box-shadow:0 5px 20px rgba(20,38,78,.13)
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--background);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.6;
+header h1{font-size:27px;margin-bottom:4px}
+header p{color:#dce7ff;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
+nav a{
+  text-decoration:none;color:white;background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.2);
+  padding:9px 16px;border-radius:9px;font-size:13px;font-weight:600
 }
-
-/* HEADER */
-
-header {
-  background: linear-gradient(115deg, var(--navy), var(--navy-light));
-  color: white;
-  padding: 27px 6%;
-  box-shadow: 0 5px 20px rgba(20,38,78,.13);
+nav a:hover{background:white;color:var(--navy)}
+main{width:100%;max-width:1250px;margin:32px auto;padding:0 22px}
+#loading{text-align:center;padding:65px 15px;font-weight:600;color:var(--navy)}
+.panel{
+  background:white;padding:30px;border:1px solid var(--border);
+  border-radius:17px;box-shadow:var(--shadow);margin-bottom:27px
 }
-
-header h1 {
-  font-size: 27px;
-  font-weight: 700;
-  letter-spacing: -.4px;
-  margin-bottom: 4px;
+.panel h2{color:var(--navy);font-size:21px;margin-bottom:16px}
+.panel h3{color:var(--navy);font-size:16px;margin-bottom:10px}
+.manager-heading{
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+  padding-bottom:15px;border-bottom:1px solid var(--border);
+  margin-bottom:17px
 }
-
-header p {
-  color: #dce7ff;
-  font-size: 14px;
+.manager-heading h2{margin:0}
+.manager-intro{
+  color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 19px;
+.manager-separator{border:0;border-top:1px solid var(--border);margin:25px 0}
+.manager-note{
+  background:var(--blue-light);border:1px solid #d8e4ff;
+  border-left:4px solid var(--blue);padding:15px 17px;
+  border-radius:10px;color:#334b80;line-height:1.8;
+  margin:16px 0 20px;font-size:13px
 }
-
-nav a {
-  text-decoration: none;
-  color: white;
-  background: rgba(255,255,255,.11);
-  border: 1px solid rgba(255,255,255,.2);
-  padding: 9px 16px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: .2s ease;
+.form-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px
 }
-
-nav a:hover {
-  background: white;
-  color: var(--navy);
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+label{color:#34415b;font-weight:600;font-size:13px}
+input,select,textarea{
+  width:100%;padding:12px 14px;border:1px solid #d9e1ec;
+  border-radius:9px;background:#fff;color:var(--text);
+  font-family:inherit;font-size:14px;outline:none
 }
-
-/* MAIN CONTENT */
-
-main {
-  width: 100%;
-  max-width: 1250px;
-  margin: 32px auto;
-  padding: 0 22px;
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,94,251,.10)
 }
-
-#loading {
-  text-align: center;
-  padding: 65px 15px;
-  font-weight: 600;
-  color: var(--navy);
+input[type=file]{background:#fff;padding:12px}
+textarea{min-height:100px;resize:vertical}
+button{
+  border:0;padding:11px 17px;border-radius:9px;
+  background:var(--blue);color:white;font-weight:600;
+  font-size:13px;font-family:inherit;cursor:pointer;
+  box-shadow:0 3px 9px rgba(49,94,251,.14)
 }
-
-/* MANAGEMENT PANELS */
-
-.panel {
-  background: var(--white);
-  padding: 30px;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  box-shadow: var(--shadow);
-  margin-bottom: 27px;
+button:hover{background:var(--blue-hover)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary-btn{margin-top:20px}
+.delete-btn{background:var(--red)}
+.delete-btn:hover{background:#a71936}
+.secondary-btn{background:#64748b}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions button{font-size:12px;padding:9px 13px}
+.upload-panel{
+  background:#f7f9ff;border:1px solid #dfe7f7;
+  border-radius:12px;padding:20px
 }
-
-.panel h2 {
-  color: var(--navy);
-  font-size: 21px;
-  margin-bottom: 16px;
+.upload-panel p{
+  color:var(--muted);font-size:13px;line-height:1.8;margin:10px 0
 }
-
-.panel h3 {
-  color: var(--navy);
-  font-size: 16px;
-  margin-bottom: 10px;
+.message{
+  display:none;padding:13px 15px;margin-top:15px;
+  border-radius:9px;font-size:13px;line-height:1.6
 }
-
-.manager-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 17px;
+.success{background:#e6f7ef;color:var(--green)}
+.failure{background:#fff0f1;color:#a71936}
+.gallery-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:18px;margin-top:18px
 }
-
-.manager-heading h2 {
-  margin: 0;
+.gallery-card{
+  padding:15px;border:1px solid var(--border);border-radius:13px;
+  background:white;box-shadow:0 3px 12px rgba(31,50,81,.04);
+  overflow-wrap:anywhere
 }
-
-.manager-intro {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 20px;
+.gallery-card img,.gallery-card video,.gallery-card iframe{
+  width:100%;height:185px;object-fit:cover;border:0;
+  border-radius:9px;margin-bottom:12px;background:#f1f4f9
 }
-
-.manager-separator {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 25px 0;
+.gallery-card iframe{display:block}
+.gallery-card h3{color:var(--navy);margin-bottom:7px}
+.gallery-card p{
+  color:var(--muted);font-size:13px;line-height:1.7;margin:5px 0
 }
-
-.manager-note {
-  background: var(--blue-light);
-  border: 1px solid #d8e4ff;
-  border-left: 4px solid var(--blue);
-  padding: 15px 17px;
-  border-radius: 10px;
-  color: #334b80;
-  line-height: 1.8;
-  margin: 16px 0 20px;
-  font-size: 13px;
+.preview{
+  width:100%;max-height:260px;object-fit:contain;
+  background:#f4f6fa;border-radius:10px;display:none;margin-top:12px
 }
-
-/* FORMS */
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 19px;
+#videoPreview{
+  width:100%;max-height:280px;border-radius:10px;
+  margin-top:12px;background:#111;display:none
 }
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+.empty{
+  background:#f5f7fb;border:1px solid var(--border);
+  padding:20px;border-radius:11px;color:var(--muted)
 }
-
-.full {
-  grid-column: 1 / -1;
+.location-box{
+  border:1px solid var(--border);background:#f8faff;
+  padding:15px;border-radius:10px
 }
-
-label {
-  color: #34415b;
-  font-weight: 600;
-  font-size: 13px;
+.location-box p{font-size:13px;color:var(--muted);margin-top:5px}
+.slot-field{display:none}
+.status-label{
+  display:inline-block;padding:4px 9px;border-radius:20px;
+  font-size:11px;font-weight:700;background:#edf3ff;color:#315efb;
+  margin:3px 3px 3px 0
 }
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #d9e1ec;
-  border-radius: 9px;
-  background: #fff;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
-  transition: border-color .2s, box-shadow .2s;
+#imageManagerArea .field{margin-bottom:12px}
+#imageManagerArea .slot{
+  background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:18px;margin:14px 0;
+  box-shadow:0 2px 8px rgba(31,50,81,.035)
 }
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(49,94,251,.10);
+#imageManagerArea .preview-card{
+  background:white;border:1px solid var(--border);
+  border-radius:11px;padding:12px;overflow-wrap:anywhere
 }
-
-input[type="file"] {
-  background: #fff;
-  padding: 12px;
+#imageManagerArea .preview-card img{
+  width:100%;height:170px;object-fit:contain;background:transparent;display:block
 }
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
+#imageManagerArea .remove{
+  background:#fff0f1;color:#a71936;box-shadow:none;margin-top:10px
 }
-
-/* BUTTONS */
-
-button {
-  border: 0;
-  padding: 11px 17px;
-  border-radius: 9px;
-  background: var(--blue);
-  color: white;
-  font-weight: 600;
-  font-size: 13px;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 3px 9px rgba(49,94,251,.14);
-  transition: transform .2s, background .2s;
+#imageManagerArea .image-manager-actions{
+  display:flex;flex-wrap:wrap;gap:10px;margin:16px 0
 }
-
-button:hover {
-  background: var(--blue-hover);
-  transform: translateY(-1px);
+#imageManagerArea .image-manager-actions button{flex:1 1 190px}
+#imageManagerArea #preview{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:13px;margin-top:15px
 }
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-  transform: none;
+#imageManagerArea #slots select[multiple]{min-height:110px}
+#imageManagerArea input[type=checkbox]{width:auto;accent-color:var(--blue)}
+footer{
+  text-align:center;padding:25px 15px;color:var(--muted);
+  font-size:12px;border-top:1px solid var(--border);background:white
 }
-
-.primary-btn {
-  margin-top: 20px;
+@media(max-width:700px){
+  header{padding:22px 5%}
+  header h1{font-size:22px}
+  main{margin:20px auto;padding:0 13px}
+  .panel{padding:19px 15px;border-radius:13px}
+  .panel h2{font-size:18px}
+  .form-grid{grid-template-columns:1fr;gap:15px}
+  .full{grid-column:auto}
+  nav{gap:8px}
+  nav a{padding:9px 11px;font-size:12px}
+  #imageManagerArea .image-manager-actions button{flex-basis:100%}
+  .gallery-list{grid-template-columns:1fr}
 }
-
-.delete-btn {
-  background: var(--red);
-}
-
-.delete-btn:hover {
-  background: #a71936;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.actions button {
-  font-size: 12px;
-  padding: 9px 13px;
-}
-
-/* UPLOAD AREA */
-
-.upload-panel {
-  background: #f7f9ff;
-  border: 1px solid #dfe7f7;
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.upload-panel h3 {
-  margin-bottom: 8px;
-}
-
-.upload-panel p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 10px 0;
-}
-
-/* STATUS MESSAGES */
-
-.message {
-  display: none;
-  padding: 13px 15px;
-  margin-top: 15px;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.success {
-  background: #e6f7ef;
-  color: var(--green);
-}
-
-.failure {
-  background: #fff0f1;
-  color: #a71936;
-}
-
-/* GALLERY CARDS */
-
-.gallery-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
-  gap: 18px;
-  margin-top: 18px;
-}
-
-.gallery-card {
-  padding: 15px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: white;
-  box-shadow: 0 3px 12px rgba(31,50,81,.04);
-  overflow-wrap: anywhere;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.gallery-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(31,50,81,.08);
-}
-
-.gallery-card img {
-  width: 100%;
-  height: 185px;
-  object-fit: cover;
-  border-radius: 9px;
-  margin-bottom: 12px;
-  background: #f1f4f9;
-}
-
-.gallery-card h3 {
-  color: var(--navy);
-  margin-bottom: 7px;
-}
-
-.gallery-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 5px 0;
-}
-
-.preview {
-  width: 100%;
-  max-height: 260px;
-  object-fit: contain;
-  background: #f4f6fa;
-  border-radius: 10px;
-  display: none;
-  margin-top: 12px;
-}
-
-.empty {
-  background: #f5f7fb;
-  border: 1px solid var(--border);
-  padding: 20px;
-  border-radius: 11px;
-  color: var(--muted);
-}
-
-/* 3D IMAGE MANAGER */
-
-#imageManagerArea .field {
-  margin-bottom: 12px;
-}
-
-#imageManagerArea .slot {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  margin: 14px 0;
-  box-shadow: 0 2px 8px rgba(31,50,81,.035);
-}
-
-#imageManagerArea .preview-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 12px;
-  overflow-wrap: anywhere;
-}
-
-#imageManagerArea .preview-card img {
-  width: 100%;
-  height: 170px;
-  object-fit: contain;
-  background: transparent;
-  display: block;
-}
-
-#imageManagerArea .remove {
-  background: #fff0f1;
-  color: #a71936;
-  box-shadow: none;
-  margin-top: 10px;
-}
-
-#imageManagerArea .remove:hover {
-  background: #ffe0e5;
-}
-
-#imageManagerArea .image-manager-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0;
-}
-
-#imageManagerArea .image-manager-actions button {
-  flex: 1 1 190px;
-}
-
-#imageManagerArea #preview {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 13px;
-  margin-top: 15px;
-}
-
-#imageManagerArea #slots select[multiple] {
-  min-height: 110px;
-}
-
-#imageManagerArea input[type="checkbox"] {
-  width: auto;
-  accent-color: var(--blue);
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 25px 15px;
-  color: var(--muted);
-  font-size: 12px;
-  border-top: 1px solid var(--border);
-  background: white;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width:700px) {
-  header {
-    padding: 22px 5%;
-  }
-
-  header h1 {
-    font-size: 22px;
-  }
-
-  main {
-    margin: 20px auto;
-    padding: 0 13px;
-  }
-
-  .panel {
-    padding: 19px 15px;
-    border-radius: 13px;
-  }
-
-  .panel h2 {
-    font-size: 18px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .full {
-    grid-column: auto;
-  }
-
-  nav {
-    gap: 8px;
-  }
-
-  nav a {
-    padding: 9px 11px;
-    font-size: 12px;
-  }
-
-  #imageManagerArea .image-manager-actions button {
-    flex-basis: 100%;
-  }
-
-  .gallery-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -527,7 +200,6 @@ footer {
 <header>
   <h1>Global Learning Hub</h1>
   <p>Administrator – Gallery and 3D Image Management</p>
-
   <nav>
     <a href="admin-dashboard.html">Admin Dashboard</a>
     <a href="gallery.html">Public Gallery</a>
@@ -541,208 +213,216 @@ footer {
 
 <div id="mainContent" style="display:none">
 
-  <!-- OPTION 1: EXISTING ACHIEVEMENT GALLERY -->
+<section class="panel" id="achievementGallery">
 
-  <section class="panel" id="achievementGallery">
+  <div class="manager-heading">
+    <h2>🖼️ Achievement Gallery Management</h2>
+  </div>
 
-    <div class="manager-heading">
-      <h2>🖼️ Achievement Gallery Management</h2>
-    </div>
+  <p class="manager-intro">
+    Upload and manage images and videos. Choose whether each item
+    appears on the Home page, Public Gallery, or both.
+  </p>
 
-    <p class="manager-intro">
-      Manage student achievements, faculty achievements,
-      events, workshops and other photographs displayed
-      in the public Gallery.
-    </p>
+  <div class="manager-note">
+    <strong>Home page:</strong> You can assign one media item to each
+    of the four Home panels. Choose Panel 1, 2, 3 or 4 below.
+    <br>
+    <strong>Public Gallery:</strong> Published entries selected for
+    Gallery display will appear there after the public Gallery page
+    is updated.
+  </div>
 
-    <form id="galleryForm">
+  <form id="galleryForm">
 
-      <div class="form-grid">
-
-        <div class="field">
-          <label for="title">Achievement Title *</label>
-          <input id="title" required
-            placeholder="Example: Student Achievement">
-        </div>
-
-        <div class="field">
-          <label for="category">Category *</label>
-          <select id="category" required>
-            <option value="">Select Category</option>
-            <option>Student Achievements</option>
-            <option>Faculty Achievements</option>
-            <option>Events and Celebrations</option>
-            <option>Workshops and Seminars</option>
-            <option>Academic Activities</option>
-            <option>Competitions</option>
-            <option>Campus Activities</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div class="field full">
-          <label for="description">Description</label>
-          <textarea id="description"
-            placeholder="Enter achievement or event details"></textarea>
-        </div>
-
-        <div class="field full">
-          <div class="upload-panel">
-            <h3>☁️ Upload Photograph from Your Computer</h3>
-            <p>
-              Open the existing Google Drive Upload Centre.
-              Upload your photograph and copy its generated link.
-            </p>
-
-            <button type="button" id="openUploadBtn">
-              Open Google Drive Upload Centre
-            </button>
-
-            <p>
-              Paste the generated Google Drive link in the field below.
-              The uploaded image must be accessible to public visitors.
-            </p>
-          </div>
-        </div>
-
-        <div class="field full">
-          <label for="imageUrl">Google Drive Image Link *</label>
-          <input id="imageUrl" type="url" required
-            placeholder="Paste Google Drive image link">
-
-          <img id="imagePreview" class="preview"
-            alt="Gallery image preview">
-        </div>
-
-      </div>
-
-      <button type="submit" class="primary-btn" id="saveBtn">
-        Publish Gallery Entry
-      </button>
-
-      <button type="button" id="cancelBtn"
-        style="display:none;margin-top:20px">
-        Cancel Edit
-      </button>
-
-      <div id="formMessage" class="message"></div>
-
-    </form>
-
-    <hr class="manager-separator">
-
-    <h2>📸 Manage Gallery Entries</h2>
-
-    <div id="galleryLoading">Loading gallery entries...</div>
-    <div id="galleryList" class="gallery-list"></div>
-
-  </section>
-
-
-  <!-- OPTION 2: TRANSPARENT 3D PANEL IMAGE MANAGER -->
-
-  <section class="panel" id="imageManagerArea">
-
-    <div class="manager-heading">
-      <h2>🎨 Transparent 3D Panel Images</h2>
-    </div>
-
-    <p class="manager-intro">
-      Upload and assign transparent educational illustrations
-      to individual portals, pages and panels. This manager is
-      separate from the public Achievement Gallery.
-    </p>
-
-    <div class="manager-note">
-      <strong>Two display modes:</strong><br>
-      Manual Selection – choose the image to display.<br>
-      Automatic Rotation – change images at the selected interval.<br>
-      Previous and Next controls can be enabled for visitors.
-    </div>
-
-    <div class="upload-panel">
-
-      <h3>1. Upload Transparent Images</h3>
-
-      <p>
-        Select PNG, WebP or JPEG images from your computer.
-        Transparent PNG and WebP images are recommended for
-        realistic 3D educational illustrations.
-      </p>
+    <div class="form-grid">
 
       <div class="field">
-        <label for="imageFiles">Choose Image Files</label>
-        <input
-          type="file"
-          id="imageFiles"
-          accept="image/png,image/webp,image/jpeg"
-          multiple
-        >
+        <label for="title">Media Title *</label>
+        <input id="title" required placeholder="Enter title">
       </div>
 
-      <p id="uploadStatus" aria-live="polite">
-        No images selected.
-      </p>
+      <div class="field">
+        <label for="category">Category *</label>
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option>Student Achievements</option>
+          <option>Faculty Achievements</option>
+          <option>Events and Celebrations</option>
+          <option>Workshops and Seminars</option>
+          <option>Academic Activities</option>
+          <option>Competitions</option>
+          <option>Campus Activities</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="description">Description</label>
+        <textarea id="description"
+          placeholder="Enter details about this media"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="mediaType">Media Type *</label>
+        <select id="mediaType" required>
+          <option value="image">Image / Photograph</option>
+          <option value="video">Video</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="displayLocation">Display Location *</label>
+        <select id="displayLocation" required>
+          <option value="gallery">Public Gallery Only</option>
+          <option value="home">Home Page Only</option>
+          <option value="both">Home Page and Public Gallery</option>
+        </select>
+      </div>
+
+      <div class="field slot-field full" id="homeSlotField">
+        <label for="homeSlot">Choose Home Panel *</label>
+        <select id="homeSlot">
+          <option value="">Select Home Panel</option>
+          <option value="1">Home Panel 1</option>
+          <option value="2">Home Panel 2</option>
+          <option value="3">Home Panel 3</option>
+          <option value="4">Home Panel 4</option>
+        </select>
+        <p style="font-size:12px;color:#718096">
+          Each Home panel should have its own media item.
+        </p>
+      </div>
+
+      <div class="field full">
+        <div class="upload-panel">
+          <h3>☁️ Upload Media from Your Computer</h3>
+          <p>
+            Open your existing Google Drive Upload Centre.
+            Upload the image or video and copy the generated link.
+          </p>
+          <button type="button" id="openUploadBtn">
+            Open Google Drive Upload Centre
+          </button>
+          <p>
+            After uploading, paste the generated Google Drive link below.
+            Make sure the uploaded file can be viewed by your website visitors.
+          </p>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label for="mediaUrl">Uploaded Image / Video Link *</label>
+        <input id="mediaUrl" type="url" required
+          placeholder="Paste the generated Google Drive link">
+
+        <img id="imagePreview" class="preview" alt="Image preview">
+        <iframe id="videoPreview" title="Video preview"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
 
     </div>
 
-    <hr class="manager-separator">
+    <button type="submit" class="primary-btn" id="saveBtn">
+      Publish Media
+    </button>
 
-    <h3>2. Assign Images to Portals and Panels</h3>
+    <button type="button" id="cancelBtn"
+      class="secondary-btn" style="display:none;margin-top:20px">
+      Cancel Edit
+    </button>
 
-    <p class="manager-intro">
-      Select a portal, page, panel name and one or more images.
-      You can create different assignments for different pages.
+    <div id="formMessage" class="message" aria-live="polite"></div>
+
+  </form>
+
+  <hr class="manager-separator">
+
+  <h2>📸 Manage Media Entries</h2>
+  <div id="galleryLoading">Loading media entries...</div>
+  <div id="galleryList" class="gallery-list"></div>
+
+</section>
+
+
+<!-- EXISTING TRANSPARENT 3D PANEL IMAGE MANAGER -->
+
+<section class="panel" id="imageManagerArea">
+
+  <div class="manager-heading">
+    <h2>🎨 Transparent 3D Panel Images</h2>
+  </div>
+
+  <p class="manager-intro">
+    Upload and assign transparent educational illustrations
+    to individual portals, pages and panels. This manager is
+    separate from the public Achievement Gallery.
+  </p>
+
+  <div class="manager-note">
+    <strong>Two display modes:</strong><br>
+    Manual Selection – choose the image to display.<br>
+    Automatic Rotation – change images at the selected interval.<br>
+    Previous and Next controls can be enabled for visitors.
+  </div>
+
+  <div class="upload-panel">
+    <h3>1. Upload Transparent Images</h3>
+    <p>
+      Select PNG, WebP or JPEG images from your computer.
+      Transparent PNG and WebP images are recommended.
     </p>
-
-    <div id="slots"></div>
-
-    <div class="image-manager-actions">
-      <button type="button" id="addSlot">
-        + Add Panel
-      </button>
+    <div class="field">
+      <label for="imageFiles">Choose Image Files</label>
+      <input type="file" id="imageFiles"
+        accept="image/png,image/webp,image/jpeg" multiple>
     </div>
+    <p id="uploadStatus" aria-live="polite">No images selected.</p>
+  </div>
 
-    <hr class="manager-separator">
+  <hr class="manager-separator">
 
-    <h3>3. Image Preview</h3>
+  <h3>2. Assign Images to Portals and Panels</h3>
+  <p class="manager-intro">
+    Select a portal, page, panel name and one or more images.
+  </p>
+  <div id="slots"></div>
 
-    <div id="preview">
-      <p>Assign images to a panel to see previews.</p>
-    </div>
+  <div class="image-manager-actions">
+    <button type="button" id="addSlot">+ Add Panel</button>
+  </div>
 
-    <hr class="manager-separator">
+  <hr class="manager-separator">
 
-    <h3>4. Publish Image Configuration to GitHub</h3>
+  <h3>3. Image Preview</h3>
+  <div id="preview">
+    <p>Assign images to a panel to see previews.</p>
+  </div>
 
-    <div class="manager-note">
-      Your website uses GitHub Pages. This manager prepares
-      the image files and configuration as a ZIP package.
-      After downloading, extract the ZIP and upload its
-      folders to your GitHub repository.
-    </div>
+  <hr class="manager-separator">
 
-    <div class="image-manager-actions">
-      <button type="button" id="exportPackage">
-        Download Complete GitHub ZIP
-      </button>
+  <h3>4. Publish Image Configuration to GitHub</h3>
+  <div class="manager-note">
+    This manager prepares the image files and configuration as a ZIP.
+    Download the ZIP, extract it and upload its folders to your GitHub repository.
+  </div>
 
-      <button type="button" id="exportJson">
-        Download JSON Only
-      </button>
+  <div class="image-manager-actions">
+    <button type="button" id="exportPackage">
+      Download Complete GitHub ZIP
+    </button>
+    <button type="button" id="exportJson">
+      Download JSON Only
+    </button>
+    <button type="button" id="reset">Clear Current Selection</button>
+  </div>
 
-      <button type="button" id="reset">
-        Clear Current Selection
-      </button>
-    </div>
+  <div id="exportStatus" class="message" aria-live="polite"></div>
 
-    <div id="exportStatus" class="message"
-      aria-live="polite"></div>
-
-  </section>
+</section>
 
 </div>
-
 </main>
 
 <footer>
@@ -759,13 +439,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-  collection,
-  getDocs,
-  addDoc,
-  doc,
-  updateDoc,
-  deleteDoc,
-  serverTimestamp
+  collection,getDocs,addDoc,doc,updateDoc,deleteDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 
@@ -775,452 +449,469 @@ const ADMIN_EMAIL = "jeeclassroom@gmail.com";
 const UPLOAD_URL =
 "https://script.google.com/macros/s/AKfycbwpmQiqpVQweAsXb4XBq9A5QzcusZW5fE9yepp9ZkNzyoY-4oktSOSU-1icHNf_hbn0bA/exec";
 
-
 const loading = document.getElementById("loading");
 const mainContent = document.getElementById("mainContent");
-
 const form = document.getElementById("galleryForm");
 const saveBtn = document.getElementById("saveBtn");
 const galleryList = document.getElementById("galleryList");
 const galleryLoading = document.getElementById("galleryLoading");
 const formMessage = document.getElementById("formMessage");
 
-const imageInput = document.getElementById("imageUrl");
+const mediaUrlInput = document.getElementById("mediaUrl");
+const mediaTypeInput = document.getElementById("mediaType");
+const locationInput = document.getElementById("displayLocation");
+const homeSlotInput = document.getElementById("homeSlot");
+const homeSlotField = document.getElementById("homeSlotField");
+
 const imagePreview = document.getElementById("imagePreview");
+const videoPreview = document.getElementById("videoPreview");
+
+const galleryRef = collection(db,"gallery");
 
 let currentEditId = null;
 let imageManagerLoaded = false;
 
-const galleryRef = collection(db,"gallery");
 
-
-function showMessage(text,type){
-  formMessage.textContent = text;
+function showMessage(message,type){
+  formMessage.textContent = message;
   formMessage.className = "message " + type;
   formMessage.style.display = "block";
 }
 
 
-function resetForm(){
+function getDriveId(url){
+  try{
+    const parsed = new URL(url);
 
-  form.reset();
-
-  currentEditId = null;
-
-  saveBtn.textContent = "Publish Gallery Entry";
-
-  document.getElementById("cancelBtn").style.display = "none";
-
-  imagePreview.style.display = "none";
-  imagePreview.removeAttribute("src");
+    if(parsed.hostname === "drive.google.com"){
+      return parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
+        || parsed.searchParams.get("id");
+    }
+  }catch(error){}
+  return null;
 }
 
 
 function getImageDisplayUrl(url){
+  const id = getDriveId(url);
+  if(id){
+    return "https://drive.google.com/thumbnail?id="
+      + encodeURIComponent(id) + "&sz=w1200";
+  }
+  return url;
+}
 
-  try{
 
-    const parsed = new URL(url);
+function getVideoDisplayUrl(url){
+  const id = getDriveId(url);
 
-    if(parsed.hostname === "drive.google.com"){
+  if(id){
+    return "https://drive.google.com/file/d/"
+      + encodeURIComponent(id) + "/preview";
+  }
 
-      const id =
-        parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1]
-        || parsed.searchParams.get("id");
+  return url;
+}
 
-      if(id){
 
-        return "https://drive.google.com/thumbnail?id="
-          + encodeURIComponent(id)
-          + "&sz=w1200";
+function hidePreviews(){
+  imagePreview.style.display = "none";
+  imagePreview.removeAttribute("src");
 
-      }
-    }
+  videoPreview.style.display = "none";
+  videoPreview.removeAttribute("src");
+}
 
-    return url;
 
-  }catch{
+function updatePlacementFields(){
+  const isHome = ["home","both"].includes(locationInput.value);
 
-    return "";
+  homeSlotField.style.display = isHome ? "flex" : "none";
+  homeSlotInput.required = isHome;
 
+  if(!isHome) homeSlotInput.value = "";
+}
+
+
+function updatePreview(){
+  hidePreviews();
+
+  const url = mediaUrlInput.value.trim();
+  if(!url) return;
+
+  if(mediaTypeInput.value === "image"){
+    imagePreview.onload = () => {
+      imagePreview.style.display = "block";
+    };
+
+    imagePreview.onerror = () => {
+      imagePreview.style.display = "none";
+    };
+
+    imagePreview.src = getImageDisplayUrl(url);
+
+  }else{
+    videoPreview.src = getVideoDisplayUrl(url);
+    videoPreview.style.display = "block";
   }
 }
 
 
-imageInput.addEventListener("input",()=>{
+mediaUrlInput.addEventListener("input",updatePreview);
+mediaTypeInput.addEventListener("change",updatePreview);
+locationInput.addEventListener("change",updatePlacementFields);
 
-  const url = imageInput.value.trim();
 
-  const displayUrl = getImageDisplayUrl(url);
+document.getElementById("openUploadBtn").addEventListener("click",()=>{
+  window.open(UPLOAD_URL,"_blank","noopener");
+});
 
-  if(!displayUrl){
 
-    imagePreview.style.display = "none";
-    return;
+function resetForm(){
+  form.reset();
+  currentEditId = null;
 
+  saveBtn.textContent = "Publish Media";
+  document.getElementById("cancelBtn").style.display = "none";
+
+  hidePreviews();
+  updatePlacementFields();
+
+  formMessage.style.display = "none";
+}
+
+
+function createMediaPreview(data){
+  const type = data.mediaType || "image";
+  const url = data.mediaUrl || data.videoUrl || data.imageUrl || "";
+
+  if(!url) return null;
+
+  if(type === "video"){
+    const iframe = document.createElement("iframe");
+    iframe.src = getVideoDisplayUrl(url);
+    iframe.title = data.title || "Gallery video";
+    iframe.loading = "lazy";
+    iframe.allowFullscreen = true;
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+    return iframe;
   }
 
-  imagePreview.onload = () => {
-    imagePreview.style.display = "block";
-  };
-
-  imagePreview.onerror = () => {
-    imagePreview.style.display = "none";
-  };
-
-  imagePreview.src = displayUrl;
-
-});
-
-
-document.getElementById("openUploadBtn")
-.addEventListener("click",()=>{
-
-  window.open(UPLOAD_URL,"_blank","noopener");
-
-});
-
-
-function makeImage(url,alt){
-
   const img = document.createElement("img");
-
   img.src = getImageDisplayUrl(url);
-  img.alt = alt;
+  img.alt = data.title || "Gallery image";
   img.loading = "lazy";
 
   img.onerror = () => {
-
-    img.alt =
-      "Image preview unavailable – check Drive sharing permissions";
-
+    img.alt = "Image preview unavailable. Check Drive sharing permissions.";
     img.style.display = "none";
-
   };
 
   return img;
+}
 
+
+function getPlacementLabel(data){
+  const showHome = data.showOnHome === true;
+  const showGallery = data.showOnGallery !== false;
+
+  if(showHome && showGallery) return "Home + Gallery";
+  if(showHome) return "Home Only";
+  return "Gallery Only";
+}
+
+
+function editEntry(id,data){
+  currentEditId = id;
+
+  document.getElementById("title").value = data.title || "";
+  document.getElementById("category").value = data.category || "";
+  document.getElementById("description").value = data.description || "";
+
+  mediaTypeInput.value = data.mediaType || "image";
+
+  locationInput.value =
+    data.showOnHome === true && data.showOnGallery !== false ? "both" :
+    data.showOnHome === true ? "home" : "gallery";
+
+  homeSlotInput.value = data.homeSlot ? String(data.homeSlot) : "";
+
+  mediaUrlInput.value =
+    data.mediaUrl || data.videoUrl || data.imageUrl || "";
+
+  updatePlacementFields();
+  updatePreview();
+
+  saveBtn.textContent = "Update Media Entry";
+  document.getElementById("cancelBtn").style.display = "inline-block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 
 async function loadGallery(){
-
   galleryList.innerHTML = "";
-
-  galleryLoading.textContent = "Loading gallery entries...";
+  galleryLoading.textContent = "Loading media entries...";
 
   try{
-
     const snapshot = await getDocs(galleryRef);
 
     if(snapshot.empty){
-
-      galleryLoading.textContent =
-        "No gallery entries have been added yet.";
-
+      galleryLoading.textContent = "No media entries have been added yet.";
       return;
-
     }
 
     galleryLoading.textContent = "";
 
-    snapshot.forEach(item=>{
+    const entries = snapshot.docs.map(item=>({
+      id:item.id,
+      data:item.data()
+    }));
 
-      const data = item.data();
+    entries.sort((a,b)=>{
+      const aTime = a.data.createdAt?.seconds || 0;
+      const bTime = b.data.createdAt?.seconds || 0;
+      return bTime-aTime;
+    });
 
+    entries.forEach(({id,data})=>{
       const card = document.createElement("article");
       card.className = "gallery-card";
 
-      if(data.imageUrl){
-
-        card.appendChild(
-          makeImage(data.imageUrl,data.title || "Gallery image")
-        );
-
-      }
+      const preview = createMediaPreview(data);
+      if(preview) card.appendChild(preview);
 
       const heading = document.createElement("h3");
       heading.textContent = data.title || "Untitled";
 
       const category = document.createElement("p");
-      category.textContent =
-        "Category: " + (data.category || "Other");
+      category.textContent = "Category: " + (data.category || "Other");
 
       const description = document.createElement("p");
       description.textContent = data.description || "";
 
+      const mediaType = document.createElement("p");
+      mediaType.textContent = "Media: " + (data.mediaType || "image");
+
+      const placement = document.createElement("p");
+      placement.textContent = "Display: " + getPlacementLabel(data);
+
+      if(data.showOnHome === true){
+        const slot = document.createElement("p");
+        slot.textContent = "Home position: Panel " + (data.homeSlot || "Not selected");
+        card.appendChild(slot);
+      }
+
       const status = document.createElement("p");
-      status.textContent =
-        "Status: " + (data.published ? "Published" : "Unpublished");
+      status.textContent = "Status: " + (data.published ? "Published" : "Unpublished");
 
       const actions = document.createElement("div");
       actions.className = "actions";
 
       const edit = document.createElement("button");
       edit.textContent = "Edit";
-      edit.addEventListener("click",()=>{
-        editEntry(item.id,data);
-      });
+      edit.addEventListener("click",()=>editEntry(id,data));
 
       const toggle = document.createElement("button");
       toggle.textContent = data.published ? "Unpublish" : "Publish";
-
-      toggle.addEventListener("click",()=>{
-        toggleEntry(item.id,data.published);
-      });
+      toggle.addEventListener("click",()=>toggleEntry(id,data.published));
 
       const remove = document.createElement("button");
       remove.textContent = "Delete";
       remove.className = "delete-btn";
-
-      remove.addEventListener("click",()=>{
-        deleteEntry(item.id);
-      });
+      remove.addEventListener("click",()=>deleteEntry(id));
 
       actions.append(edit,toggle,remove);
 
-      card.append(
-        heading,
-        category,
-        description,
-        status,
-        actions
-      );
-
+      card.append(heading,category,description,mediaType,placement,status,actions);
       galleryList.appendChild(card);
-
     });
 
   }catch(error){
-
     console.error(error);
-
     galleryLoading.textContent =
-      "Unable to load gallery. Check Firebase permissions.";
-
+      "Unable to load media. Check Firebase permissions.";
   }
-
 }
 
 
-function editEntry(id,data){
+async function checkHomeSlotAvailable(slot){
+  const snapshot = await getDocs(galleryRef);
 
-  currentEditId = id;
+  return !snapshot.docs.some(item=>{
+    if(item.id === currentEditId) return false;
 
-  document.getElementById("title").value = data.title || "";
-  document.getElementById("category").value = data.category || "";
+    const data = item.data();
 
-  document.getElementById("description").value =
-    data.description || "";
-
-  imageInput.value = data.imageUrl || "";
-
-  if(data.imageUrl){
-
-    imagePreview.src = getImageDisplayUrl(data.imageUrl);
-    imagePreview.style.display = "block";
-
-  }
-
-  saveBtn.textContent = "Update Gallery Entry";
-
-  document.getElementById("cancelBtn").style.display =
-    "inline-block";
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
+    return data.published === true
+      && data.showOnHome === true
+      && Number(data.homeSlot) === Number(slot);
   });
-
 }
 
 
 async function toggleEntry(id,isPublished){
-
   try{
-
     await updateDoc(doc(db,"gallery",id),{
-
       published:!isPublished,
       updatedAt:serverTimestamp()
-
     });
 
     await loadGallery();
-
-    alert("Gallery status updated.");
+    alert("Media status updated.");
 
   }catch(error){
-
     console.error(error);
-
     alert("Unable to update status. Check Firebase rules.");
-
   }
-
 }
 
 
 async function deleteEntry(id){
-
-  if(!confirm("Are you sure you want to delete this gallery entry?")){
-    return;
-  }
+  if(!confirm("Are you sure you want to delete this media entry?")) return;
 
   try{
-
     await deleteDoc(doc(db,"gallery",id));
-
     await loadGallery();
-
-    alert("Gallery entry deleted.");
+    alert("Media entry deleted from the gallery database.");
 
   }catch(error){
-
     console.error(error);
-
     alert("Unable to delete entry. Check Firebase rules.");
-
   }
-
 }
 
 
-document.getElementById("cancelBtn")
-.addEventListener("click",resetForm);
+document.getElementById("cancelBtn").addEventListener("click",resetForm);
 
 
 form.addEventListener("submit",async(event)=>{
-
   event.preventDefault();
 
   const title = document.getElementById("title").value.trim();
-
   const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value.trim();
 
-  const description =
-    document.getElementById("description").value.trim();
+  const mediaType = mediaTypeInput.value;
+  const mediaUrl = mediaUrlInput.value.trim();
+  const placement = locationInput.value;
 
-  const imageUrl = imageInput.value.trim();
+  const showOnHome = placement === "home" || placement === "both";
+  const showOnGallery = placement === "gallery" || placement === "both";
 
-  try{
+  const homeSlot = showOnHome ? Number(homeSlotInput.value) : null;
 
-    const parsed = new URL(imageUrl);
-
-    if(!["https:","http:"].includes(parsed.protocol)){
-      throw new Error();
-    }
-
-  }catch{
-
-    showMessage("Please enter a valid image link.","failure");
-    return;
-
-  }
-
-  if(!title || !category || !imageUrl){
-
+  if(!title || !category || !mediaUrl){
     showMessage("Please complete all required fields.","failure");
     return;
-
   }
 
-  const data = {
+  try{
+    const parsed = new URL(mediaUrl);
 
-    title,
-    category,
-    description,
-    imageUrl,
-    published:true,
-    updatedAt:serverTimestamp()
+    if(!["https:","http:"].includes(parsed.protocol)){
+      throw new Error("Invalid URL");
+    }
+  }catch(error){
+    showMessage("Please enter a valid media link.","failure");
+    return;
+  }
 
-  };
+  if(showOnHome && ![1,2,3,4].includes(homeSlot)){
+    showMessage("Please select Home Panel 1, 2, 3 or 4.","failure");
+    return;
+  }
 
   saveBtn.disabled = true;
-  saveBtn.textContent = "Saving...";
+  saveBtn.textContent = "Checking and Saving...";
 
   try{
 
-    if(currentEditId){
+    if(showOnHome){
+      const available = await checkHomeSlotAvailable(homeSlot);
 
+      if(!available){
+        showMessage(
+          "Home Panel " + homeSlot +
+          " is already assigned to another published entry. " +
+          "Unpublish or change that entry's Home position first.",
+          "failure"
+        );
+        return;
+      }
+    }
+
+    const data = {
+      title,
+      category,
+      description,
+
+      mediaType,
+      mediaUrl,
+
+      // Keep old image field for compatibility with existing image records.
+      imageUrl: mediaType === "image" ? mediaUrl : "",
+
+      // Separate video field for future/public page use.
+      videoUrl: mediaType === "video" ? mediaUrl : "",
+
+      showOnHome,
+      showOnGallery,
+      homeSlot,
+
+      published:true,
+      updatedAt:serverTimestamp()
+    };
+
+    if(currentEditId){
       await updateDoc(doc(db,"gallery",currentEditId),data);
 
-      showMessage(
-        "Gallery entry updated successfully.",
-        "success"
-      );
+      showMessage("Media entry updated successfully.","success");
 
     }else{
-
       await addDoc(galleryRef,{
-
         ...data,
         createdAt:serverTimestamp(),
         createdBy:auth.currentUser.uid
-
       });
 
-      showMessage(
-        "Gallery entry published successfully.",
-        "success"
-      );
-
+      showMessage("Media entry published successfully.","success");
     }
 
     resetForm();
-
     await loadGallery();
 
   }catch(error){
-
     console.error(error);
-
     showMessage(
-      error.message ||
-      "Unable to save. Check Firebase security rules.",
+      error.message || "Unable to save. Check Firebase security rules.",
       "failure"
     );
 
   }finally{
-
     saveBtn.disabled = false;
 
     if(!currentEditId){
-      saveBtn.textContent = "Publish Gallery Entry";
+      saveBtn.textContent = "Publish Media";
     }
-
   }
-
 });
 
 
-/*
- LOAD IMAGE MANAGER ONLY AFTER ADMIN AUTHENTICATION
-*/
+/* LOAD THE EXISTING 3D IMAGE MANAGER AFTER ADMIN VERIFICATION */
 
 function loadScript(src){
-
   return new Promise((resolve,reject)=>{
-
     const script = document.createElement("script");
-
     script.src = src;
-
     script.onload = resolve;
-
-    script.onerror = () => {
-      reject(new Error("Unable to load " + src));
-    };
-
+    script.onerror = ()=>reject(new Error("Unable to load " + src));
     document.body.appendChild(script);
-
   });
-
 }
 
 
 async function initializeImageManager(){
-
   if(imageManagerLoaded) return;
 
   imageManagerLoaded = true;
@@ -1228,19 +919,14 @@ async function initializeImageManager(){
   const status = document.getElementById("exportStatus");
 
   try{
-
-    // Load ZIP library first.
     await loadScript(
       "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
     );
 
-    // Load the manager only after administrator verification.
     await loadScript("./glh-image-manager.js");
 
   }catch(error){
-
     console.error(error);
-
     imageManagerLoaded = false;
 
     status.textContent =
@@ -1248,55 +934,41 @@ async function initializeImageManager(){
 
     status.className = "message failure";
     status.style.display = "block";
-
   }
-
 }
 
 
-/*
- FIREBASE ADMIN AUTHENTICATION
-*/
+/* FIREBASE ADMIN AUTHENTICATION */
 
 onAuthStateChanged(auth,async(user)=>{
 
   if(!user){
-
     window.location.replace("admin-login.html");
     return;
-
   }
 
   if(
     user.uid !== ADMIN_UID ||
     user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()
   ){
-
     loading.textContent =
       "Access denied. Administrator account required.";
-
     return;
-
   }
 
   try{
-
     await loadGallery();
 
     loading.style.display = "none";
-
     mainContent.style.display = "block";
 
-    // Start the separate image manager after admin access is verified.
+    updatePlacementFields();
+
     await initializeImageManager();
 
   }catch(error){
-
     console.error(error);
-
-    loading.textContent =
-      "Unable to load Gallery. Please refresh.";
-
+    loading.textContent = "Unable to load Gallery. Please refresh.";
   }
 
 });
