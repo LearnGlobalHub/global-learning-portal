@@ -415,16 +415,61 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 </div>
 </section>
 
-<!-- ADMIN CONTROLLED HOME MEDIA GALLERY -->
-<section class="home-media-section" id="homeMediaSection" hidden>
-  <div class="container">
-    <div class="section-heading">
-      <h2>Highlights of Global Learning Hub</h2>
-      <p>Explore our activities, achievements and learning experiences.</p>
-    </div>
-    <div class="home-media-grid" id="homeMediaGrid"></div>
-  </div>
-</section>
+
+/* GALLERY GLIMPSE */
+.gallery-glimpse-section{
+  padding:35px 0 45px;
+}
+.gallery-glimpse-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:14px;
+}
+.gallery-glimpse-card{
+  overflow:hidden;
+  min-width:0;
+  border-radius:15px;
+  background:#fff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 7px 20px #17255418;
+  transition:transform .3s,box-shadow .3s;
+}
+.gallery-glimpse-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 13px 25px #17255430;
+}
+.gallery-glimpse-card img{
+  width:100%;
+  height:115px;
+  display:block;
+  object-fit:cover;
+}
+.gallery-glimpse-caption{
+  padding:9px;
+  font-size:12px;
+  font-weight:800;
+  color:#172554;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.gallery-glimpse-button{
+  display:table;
+  margin:24px auto 0;
+  padding:12px 23px;
+  background:linear-gradient(120deg,#2563eb,#7c3aed);
+  color:white!important;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:900;
+}
+@media(max-width:900px){
+  .gallery-glimpse-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .gallery-glimpse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-glimpse-card img{height:125px}
+}
+
 
 <!-- PLATFORM HIGHLIGHTS -->
 <section>
