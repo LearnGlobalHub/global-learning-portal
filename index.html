@@ -153,6 +153,24 @@ header{
 .hero-feature strong{display:block;margin-bottom:4px;color:#172554}
 .hero-feature small{color:#475569;line-height:1.5}
 
+/* GALLERY GLIMPSE */
+.gallery-glimpse-section{padding:35px 0 45px}
+.gallery-glimpse-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.gallery-glimpse-card{
+  overflow:hidden;min-width:0;border-radius:15px;background:#fff;
+  border:1px solid #e2e8f0;box-shadow:0 7px 20px #17255418;
+  transition:transform .3s,box-shadow .3s;
+}
+.gallery-glimpse-card:hover{transform:translateY(-5px);box-shadow:0 13px 25px #17255430}
+.gallery-glimpse-card img{width:100%;height:115px;display:block;object-fit:cover}
+.gallery-glimpse-caption{padding:9px;font-size:12px;font-weight:800;color:#172554;text-align:center;overflow-wrap:anywhere}
+.gallery-glimpse-button{
+  display:table;margin:24px auto 0;padding:12px 23px;
+  background:linear-gradient(120deg,#2563eb,#7c3aed);
+  color:white!important;border-radius:10px;font-size:13px;font-weight:900;
+}
+.gallery-glimpse-empty{grid-column:1/-1;text-align:center;color:#64748b;padding:20px}
+
 /* ADMIN CONTROLLED HOME MEDIA PANELS */
 .home-media-section{padding:38px 0}
 .home-media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
@@ -170,8 +188,6 @@ header{
 .home-media-content{padding:14px 16px 17px}
 .home-media-content h3{font-size:16px;color:#172554;margin-bottom:7px}
 .home-media-content p{font-size:12px;line-height:1.6;color:#64748b;white-space:pre-line}
-@media(max-width:950px){.home-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.home-media-grid{grid-template-columns:1fr}.home-media-display{height:200px}}
 
 /* STATS */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -247,6 +263,10 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 
 /* TABLET */
 @media(max-width:1050px){.nav-links{gap:9px}.nav-links a{font-size:11px}.login-main-btn,.signup-btn{padding:10px 12px}}
+@media(max-width:950px){
+  .home-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-glimpse-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 
 /* MOBILE MENU */
 .menu-toggle{display:none}
@@ -288,6 +308,10 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
   .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
   .quote-box{padding:28px 18px}
   .cta-box{padding:32px 18px}
+  .home-media-grid{grid-template-columns:1fr}
+  .home-media-display{height:200px}
+  .gallery-glimpse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-glimpse-card img{height:125px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -415,61 +439,28 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 </div>
 </section>
 
+<!-- GALLERY GLIMPSE: SMALL PHOTOGRAPH PANELS -->
+<section class="gallery-glimpse-section" id="galleryGlimpseSection" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <h2>Gallery Glimpse</h2>
+      <p>A glimpse of our learning activities, events and achievements.</p>
+    </div>
+    <div class="gallery-glimpse-grid" id="galleryGlimpseGrid"></div>
+    <a href="gallery.html" class="gallery-glimpse-button">Explore Full Gallery →</a>
+  </div>
+</section>
 
-/* GALLERY GLIMPSE */
-.gallery-glimpse-section{
-  padding:35px 0 45px;
-}
-.gallery-glimpse-grid{
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:14px;
-}
-.gallery-glimpse-card{
-  overflow:hidden;
-  min-width:0;
-  border-radius:15px;
-  background:#fff;
-  border:1px solid #e2e8f0;
-  box-shadow:0 7px 20px #17255418;
-  transition:transform .3s,box-shadow .3s;
-}
-.gallery-glimpse-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 13px 25px #17255430;
-}
-.gallery-glimpse-card img{
-  width:100%;
-  height:115px;
-  display:block;
-  object-fit:cover;
-}
-.gallery-glimpse-caption{
-  padding:9px;
-  font-size:12px;
-  font-weight:800;
-  color:#172554;
-  text-align:center;
-  overflow-wrap:anywhere;
-}
-.gallery-glimpse-button{
-  display:table;
-  margin:24px auto 0;
-  padding:12px 23px;
-  background:linear-gradient(120deg,#2563eb,#7c3aed);
-  color:white!important;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:900;
-}
-@media(max-width:900px){
-  .gallery-glimpse-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:560px){
-  .gallery-glimpse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gallery-glimpse-card img{height:125px}
-}
-
+<!-- ADMIN CONTROLLED HOME MEDIA -->
+<section class="home-media-section" id="homeMediaSection" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <h2>Learning Hub Highlights</h2>
+      <p>Explore the latest updates and featured activities from Global Learning Hub.</p>
+    </div>
+    <div class="home-media-grid" id="homeMediaGrid"></div>
+  </div>
+</section>
 
 <!-- PLATFORM HIGHLIGHTS -->
 <section>
@@ -591,6 +582,8 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 </footer>
 
 <script>
+"use strict";
+
 /* MOBILE MENU */
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
@@ -598,6 +591,8 @@ const navLinks=document.getElementById("navLinks");
 menuToggle.addEventListener("click",()=>{
   navLinks.classList.toggle("show");
   menuToggle.textContent=navLinks.classList.contains("show")?"✕":"☰";
+  closeLoginPopup();
+  closeSignupPopup();
 });
 
 document.querySelectorAll(".nav-links a").forEach(link=>{
@@ -619,7 +614,6 @@ function closeLoginPopup(){
   loginPopup.classList.remove("show");
   loginToggle.setAttribute("aria-expanded","false");
 }
-
 function closeSignupPopup(){
   signupPopup.classList.remove("show");
   signupToggle.setAttribute("aria-expanded","false");
@@ -656,11 +650,6 @@ document.querySelectorAll(".login-panel").forEach(link=>{
     closeLoginPopup();
     closeSignupPopup();
   });
-});
-
-menuToggle.addEventListener("click",()=>{
-  closeLoginPopup();
-  closeSignupPopup();
 });
 
 /* FOOTER YEAR */
@@ -707,21 +696,17 @@ function updateDailyMessage(){
   const start=new Date(now.getFullYear(),0,0);
   const day=Math.floor((now-start)/86400000);
   const message="✨ "+dailyMessages[day%dailyMessages.length]+" ✨";
-
   document.getElementById("dailyMessage").textContent=message;
   document.getElementById("dailyMessageClone").textContent=message;
 }
-
 updateDailyMessage();
 
 /* FIREBASE ANNOUNCEMENTS */
 function showAnnouncements(messages){
   const fallback="Welcome to Global Learning Hub. Important announcements and notices will appear here.";
   const message=messages.length?messages.join("     ✦     "):fallback;
-
   const first=document.getElementById("announcementContent");
   const second=document.getElementById("announcementContentClone");
-
   if(first)first.textContent="📢 "+message+"     ✦     ";
   if(second)second.textContent="📢 "+message+"     ✦     ";
 }
@@ -729,16 +714,13 @@ function showAnnouncements(messages){
 async function loadAnnouncements(){
   try{
     const {db}=await import("./firebase-config.js");
-
     const {collection,getDocs,query,where}=await import(
       "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
     );
-
     const announcementsQuery=query(
       collection(db,"announcements"),
       where("status","==","published")
     );
-
     const snapshot=await getDocs(announcementsQuery);
     const announcements=snapshot.docs.map(doc=>doc.data());
 
@@ -753,45 +735,47 @@ async function loadAnnouncements(){
       const body=data.message||data.announcement||data.content||data.text||"";
       return title+(body?" — "+body:"");
     });
-
     showAnnouncements(messages);
-
   }catch(error){
     console.error("Announcement loading error:",error);
     showAnnouncements(["Unable to load announcements. Please visit the Announcements page."]);
   }
 }
-
 loadAnnouncements();
 setInterval(loadAnnouncements,60000);
 
-/* =====================================================
-   ADMIN CONTROLLED HOME MEDIA - UPDATED VERSION
-   Maximum 4 panels | Images and videos | Firebase
-===================================================== */
+/* SHARED FIREBASE MODULE */
+let glhFirebasePromise=null;
+let glhFirestorePromise=null;
 
+async function glhGetFirebase(){
+  if(!glhFirebasePromise){
+    glhFirebasePromise=import("./firebase-config.js");
+  }
+  return glhFirebasePromise;
+}
+async function glhGetFirestore(){
+  if(!glhFirestorePromise){
+    glhFirestorePromise=import(
+      "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+    );
+  }
+  return glhFirestorePromise;
+}
+
+/* COMMON HELPERS */
 function glhEscapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
 
 function glhSafeMediaURL(value){
   if(typeof value!=="string"||!value.trim())return "";
-
   try{
     const url=new URL(value,window.location.href);
-
-    if(url.protocol!=="https:"&&url.protocol!=="http:"){
-      return "";
-    }
-
+    if(url.protocol!=="https:"&&url.protocol!=="http:")return "";
     return url.href;
-
   }catch(error){
     return "";
   }
@@ -799,107 +783,168 @@ function glhSafeMediaURL(value){
 
 function glhDriveFileId(value){
   if(!value)return "";
-
   const text=String(value);
-
   const match=
     text.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||
     text.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-
   return match?match[1]:"";
 }
 
 function glhMediaDate(item){
   const value=item.updatedAt||item.createdAt;
-
-  if(value&&typeof value.toMillis==="function"){
-    return value.toMillis();
-  }
-
-  if(value&&typeof value.seconds==="number"){
-    return value.seconds*1000;
-  }
-
-  if(typeof value==="number"){
-    return value;
-  }
-
+  if(value&&typeof value.toMillis==="function")return value.toMillis();
+  if(value&&typeof value.seconds==="number")return value.seconds*1000;
+  if(typeof value==="number")return value;
   const parsed=Date.parse(value||"");
-
   return Number.isNaN(parsed)?0:parsed;
 }
 
+function glhIsPublished(item){
+  return item.published===true||
+    String(item.published).toLowerCase()==="true"||
+    String(item.status).toLowerCase()==="published";
+}
+
+function glhGetMediaURL(item){
+  return item.mediaUrl||item.imageUrl||item.videoUrl||
+    item.fileUrl||item.downloadURL||item.url||"";
+}
+
+/* =====================================================
+   GALLERY GLIMPSE
+   Up to six published photographs from the Gallery.
+   Gallery-only records are included.
+   Home-only records are excluded.
+===================================================== */
+
+function glhGalleryImageURL(item){
+  const rawURL=glhGetMediaURL(item);
+  const driveId=glhDriveFileId(rawURL);
+
+  if(driveId){
+    return "https://drive.google.com/thumbnail?id="+
+      encodeURIComponent(driveId)+"&sz=w800";
+  }
+  return glhSafeMediaURL(rawURL);
+}
+
+async function loadGalleryGlimpse(){
+  const section=document.getElementById("galleryGlimpseSection");
+  const grid=document.getElementById("galleryGlimpseGrid");
+
+  if(!section||!grid){
+    console.error("GLH Gallery Glimpse: section or grid not found.");
+    return;
+  }
+
+  section.hidden=true;
+  grid.innerHTML="";
+
+  try{
+    const [{db},{collection,getDocs,query,where}]=await Promise.all([
+      glhGetFirebase(),
+      glhGetFirestore()
+    ]);
+
+    /* Same published-record query used by the Gallery page. */
+    const galleryQuery=query(
+      collection(db,"gallery"),
+      where("published","==",true)
+    );
+
+    const snapshot=await getDocs(galleryQuery);
+
+    const photographs=snapshot.docs
+      .map(doc=>({id:doc.id,...doc.data()}))
+      .filter(item=>{
+        const location=String(item.displayLocation||"").toLowerCase().trim();
+        const isImage=String(item.mediaType||"image").toLowerCase()!=="video";
+        const visibleOnGallery=item.showOnGallery!==false;
+        const notHomeOnly=location!=="home";
+        return isImage&&visibleOnGallery&&notHomeOnly;
+      })
+      .map(item=>({
+        item,
+        imageURL:glhGalleryImageURL(item)
+      }))
+      .filter(entry=>entry.imageURL)
+      .sort((a,b)=>glhMediaDate(b.item)-glhMediaDate(a.item))
+      .slice(0,6);
+
+    if(!photographs.length){
+      console.info("GLH Gallery Glimpse: no published photographs available.",{
+        publishedRecords:snapshot.size
+      });
+      return;
+    }
+
+    grid.innerHTML=photographs.map(({item,imageURL})=>{
+      const title=glhEscapeHTML(
+        item.title||item.name||item.caption||"Global Learning Hub"
+      );
+
+      return `
+        <a class="gallery-glimpse-card" href="gallery.html"
+           aria-label="View full Gallery: ${title}">
+          <img src="${glhEscapeHTML(imageURL)}"
+               alt="${title}"
+               loading="lazy"
+               onerror="this.closest('.gallery-glimpse-card').style.display='none'">
+          <div class="gallery-glimpse-caption">${title}</div>
+        </a>
+      `;
+    }).join("");
+
+    section.hidden=false;
+
+    console.log("GLH GALLERY GLIMPSE RESULT:",{
+      publishedRecords:snapshot.size,
+      photographsDisplayed:photographs.length
+    });
+
+  }catch(error){
+    console.error("GLH Gallery Glimpse loading error:",error);
+    section.hidden=true;
+  }
+}
+
+/* =====================================================
+   ADMIN CONTROLLED HOME MEDIA
+   Maximum four panels.
+   Images and videos.
+   Uses published Gallery records.
+===================================================== */
+
 function glhRenderHomeMedia(item){
-
-  const title=glhEscapeHTML(
-    item.title||item.name||"Global Learning Hub"
-  );
-
-  const description=glhEscapeHTML(
-    item.description||item.caption||""
-  );
-
+  const title=glhEscapeHTML(item.title||item.name||"Global Learning Hub");
+  const description=glhEscapeHTML(item.description||item.caption||"");
   const mediaType=String(item.mediaType||"image").toLowerCase();
-
-  const rawURL=
-    item.mediaUrl||
-    item.imageUrl||
-    item.videoUrl||
-    item.fileUrl||
-    item.downloadURL||
-    item.url||
-    "";
-
+  const rawURL=glhGetMediaURL(item);
   const safeURL=glhSafeMediaURL(rawURL);
   const driveId=glhDriveFileId(rawURL);
 
   let mediaHTML="";
 
-  /* VIDEO */
   if(mediaType==="video"||item.videoUrl){
-
     if(driveId){
-
-      const previewURL=
-        "https://drive.google.com/file/d/"+
+      const previewURL="https://drive.google.com/file/d/"+
         encodeURIComponent(driveId)+"/preview";
-
-      mediaHTML=
-        '<iframe src="'+previewURL+
-        '" title="'+title+
+      mediaHTML='<iframe src="'+previewURL+'" title="'+title+
         '" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-
     }else if(safeURL){
-
-      mediaHTML=
-        '<video controls playsinline preload="metadata" src="'+
+      mediaHTML='<video controls playsinline preload="metadata" src="'+
         glhEscapeHTML(safeURL)+'"></video>';
     }
-  }
-
-  /* GOOGLE DRIVE IMAGE */
-  else if(driveId){
-
-    const imageURL=
-      "https://drive.google.com/thumbnail?id="+
+  }else if(driveId){
+    const imageURL="https://drive.google.com/thumbnail?id="+
       encodeURIComponent(driveId)+"&sz=w1200";
-
-    const fallbackURL=
-      "https://drive.google.com/uc?export=view&id="+
+    const fallbackURL="https://drive.google.com/uc?export=view&id="+
       encodeURIComponent(driveId);
-
-    mediaHTML=
-      '<img src="'+imageURL+
-      '" alt="'+title+
+    mediaHTML='<img src="'+imageURL+'" alt="'+title+
       '" loading="lazy" onerror="this.onerror=null;this.src=\''+
       fallbackURL+'\'">';
-  }
-
-  /* NORMAL IMAGE */
-  else if(safeURL){
-
-    mediaHTML=
-      '<img src="'+glhEscapeHTML(safeURL)+
+  }else if(safeURL){
+    mediaHTML='<img src="'+glhEscapeHTML(safeURL)+
       '" alt="'+title+'" loading="lazy">';
   }
 
@@ -910,9 +955,7 @@ function glhRenderHomeMedia(item){
 
   return `
     <article class="home-media-card tilt-panel">
-      <div class="home-media-display">
-        ${mediaHTML}
-      </div>
+      <div class="home-media-display">${mediaHTML}</div>
       <div class="home-media-content">
         <h3>${title}</h3>
         ${description?`<p>${description}</p>`:""}
@@ -921,10 +964,7 @@ function glhRenderHomeMedia(item){
   `;
 }
 
-/* LOAD HOME MEDIA FROM FIREBASE */
-
 async function loadHomeMedia(){
-
   const section=document.getElementById("homeMediaSection");
   const grid=document.getElementById("homeMediaGrid");
 
@@ -937,43 +977,23 @@ async function loadHomeMedia(){
   grid.innerHTML="";
 
   try{
+    const [{db},{collection,getDocs,query,where}]=await Promise.all([
+      glhGetFirebase(),
+      glhGetFirestore()
+    ]);
 
-    const {db}=await import("./firebase-config.js");
-
-    const {collection,getDocs}=await import(
-      "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+    /* Use the published query to match the public Gallery access rules. */
+    const publishedQuery=query(
+      collection(db,"gallery"),
+      where("published","==",true)
     );
 
-    /*
-      Read all gallery records and filter locally.
-      This avoids missing records because of strict query conditions.
-    */
-
-    const snapshot=await getDocs(
-      collection(db,"gallery")
-    );
-
-    console.log(
-      "GLH Home Media: Firebase records found:",
-      snapshot.size
-    );
+    const snapshot=await getDocs(publishedQuery);
 
     const eligible=snapshot.docs
-      .map(doc=>({
-        id:doc.id,
-        ...doc.data()
-      }))
+      .map(doc=>({id:doc.id,...doc.data()}))
       .filter(item=>{
-
-        const published=
-          item.published===true||
-          String(item.published).toLowerCase()==="true"||
-          String(item.status).toLowerCase()==="published";
-
-        const location=String(
-          item.displayLocation||""
-        ).toLowerCase().trim();
-
+        const location=String(item.displayLocation||"").toLowerCase().trim();
         const slot=Number(item.homeSlot);
 
         const assignedToHome=
@@ -982,52 +1002,31 @@ async function loadHomeMedia(){
           location==="home"||
           location==="both"||
           (
-            Number.isInteger(slot)&&
-            slot>=1&&
-            slot<=4&&
+            Number.isInteger(slot)&&slot>=1&&slot<=4&&
             location!=="gallery"
           );
 
         const galleryOnly=location==="gallery";
-
-        return published&&assignedToHome&&!galleryOnly;
+        return glhIsPublished(item)&&assignedToHome&&!galleryOnly;
       })
       .sort((a,b)=>glhMediaDate(b)-glhMediaDate(a));
 
-    /*
-      Select latest media for each slot.
-      Fill remaining slots with other eligible Home media.
-      Maximum four panels.
-    */
-
+    /* Keep the newest item assigned to each numbered slot. */
     const slots=new Map();
     const unassigned=[];
 
     eligible.forEach(item=>{
-
       const slot=Number(item.homeSlot);
-
-      if(
-        Number.isInteger(slot)&&
-        slot>=1&&
-        slot<=4
-      ){
-
-        if(!slots.has(slot)){
-          slots.set(slot,item);
-        }
-
+      if(Number.isInteger(slot)&&slot>=1&&slot<=4){
+        if(!slots.has(slot))slots.set(slot,item);
       }else{
-
         unassigned.push(item);
-
       }
     });
 
+    /* Fill empty slots with other eligible Home items. */
     unassigned.forEach(item=>{
-
       for(let slot=1;slot<=4;slot++){
-
         if(!slots.has(slot)){
           slots.set(slot,item);
           break;
@@ -1039,68 +1038,48 @@ async function loadHomeMedia(){
       .sort((a,b)=>a[0]-b[0])
       .map(entry=>entry[1]);
 
-    const cards=selected
-      .map(glhRenderHomeMedia)
-      .filter(Boolean);
-
+    const cards=selected.map(glhRenderHomeMedia).filter(Boolean);
     grid.innerHTML=cards.join("");
-
     section.hidden=cards.length===0;
 
     console.log("GLH HOME MEDIA RESULT:",{
-      totalFirebaseRecords:snapshot.size,
+      totalPublishedRecords:snapshot.size,
       eligibleHomeMedia:eligible.length,
       displayedPanels:cards.length,
       maximumPanels:4
     });
 
   }catch(error){
-
-    console.error(
-      "GLH Home Media loading error:",
-      error
-    );
-
+    console.error("GLH Home Media loading error:",error);
     grid.innerHTML="";
     section.hidden=true;
   }
 }
 
-/* START HOME MEDIA */
+/* START BOTH MEDIA SECTIONS */
+loadGalleryGlimpse();
 loadHomeMedia();
-
-/* =====================================================
-   END ADMIN CONTROLLED HOME MEDIA
-===================================================== */
 
 /* 3D TILT EFFECT */
 if(
   window.matchMedia("(hover:hover) and (pointer:fine)").matches&&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ){
-
   function attachTilt(panel){
-
     if(panel.dataset.glhTiltAttached==="true")return;
-
     panel.dataset.glhTiltAttached="true";
 
     panel.addEventListener("pointermove",event=>{
       const rect=panel.getBoundingClientRect();
-
       const x=(event.clientX-rect.left)/rect.width;
       const y=(event.clientY-rect.top)/rect.height;
-
       const rotateY=(x-.5)*30;
       const rotateX=(.5-y)*26;
       const rotateZ=(x-.5)*3;
 
       panel.style.transition="transform 100ms ease-out,box-shadow 200ms ease";
-
-      panel.style.transform=
-        "perspective(900px) rotateX("+rotateX+
-        "deg) rotateY("+rotateY+
-        "deg) rotateZ("+rotateZ+
+      panel.style.transform="perspective(900px) rotateX("+rotateX+
+        "deg) rotateY("+rotateY+"deg) rotateZ("+rotateZ+
         "deg) scale(.90) translateZ(-20px)";
     });
 
@@ -1112,15 +1091,11 @@ if(
 
   document.querySelectorAll(".tilt-panel").forEach(attachTilt);
 
-  /* Attach tilt effect to dynamically loaded media */
   const mediaGrid=document.getElementById("homeMediaGrid");
-
   if(mediaGrid){
-
     const mediaObserver=new MutationObserver(()=>{
       mediaGrid.querySelectorAll(".home-media-card").forEach(attachTilt);
     });
-
     mediaObserver.observe(mediaGrid,{childList:true});
   }
 }
@@ -1180,12 +1155,10 @@ const gradients=[
 
 function shuffle(array){
   const copy=array.slice();
-
   for(let i=copy.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [copy[i],copy[j]]=[copy[j],copy[i]];
   }
-
   return copy;
 }
 
@@ -1206,25 +1179,17 @@ function nextColour(){
     colourPool=shuffle(gradients);
     colourIndex=0;
   }
-
   return colourPool[colourIndex++];
 }
 
 function applyColours(root){
   if(!root||!root.querySelectorAll)return;
-
   const elements=[];
 
-  if(root.matches&&root.matches(panelSelector)){
-    elements.push(root);
-  }
-
-  root.querySelectorAll(panelSelector).forEach(element=>{
-    elements.push(element);
-  });
+  if(root.matches&&root.matches(panelSelector))elements.push(root);
+  root.querySelectorAll(panelSelector).forEach(element=>elements.push(element));
 
   elements.forEach(panel=>{
-
     if(assigned.has(panel))return;
 
     if(
@@ -1235,7 +1200,6 @@ function applyColours(root){
     )return;
 
     assigned.add(panel);
-
     const colour=nextColour();
 
     panel.classList.add("glh-random-panel");
@@ -1247,23 +1211,15 @@ function applyColours(root){
 }
 
 function startTheme(){
-
   applyColours(document.body);
-
   const observer=new MutationObserver(records=>{
-
     records.forEach(record=>{
       record.addedNodes.forEach(node=>{
         if(node.nodeType===1)applyColours(node);
       });
     });
-
   });
-
-  observer.observe(document.body,{
-    childList:true,
-    subtree:true
-  });
+  observer.observe(document.body,{childList:true,subtree:true});
 }
 
 if(document.readyState==="loading"){
@@ -1271,7 +1227,6 @@ if(document.readyState==="loading"){
 }else{
   startTheme();
 }
-
 })();
 </script>
 
@@ -1282,13 +1237,10 @@ if(document.readyState==="loading"){
 <script>
 (function(){
 "use strict";
-
 if(!("serviceWorker" in navigator))return;
 
 window.addEventListener("load",function(){
-
   if(window.__GLH_SERVICE_WORKER_STARTED)return;
-
   window.__GLH_SERVICE_WORKER_STARTED=true;
 
   navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
@@ -1302,9 +1254,7 @@ window.addEventListener("load",function(){
       console.error("Global Learning Hub PWA registration failed:",error);
       window.__GLH_SERVICE_WORKER_STARTED=false;
     });
-
 },{once:true});
-
 })();
 </script>
 
