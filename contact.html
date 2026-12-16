@@ -1,55 +1,97 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
+ <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Contact Global Learning Hub for courses, tutoring, examinations and teaching opportunities.">
 <title>Contact Us | Global Learning Hub</title>
-
-<style>
+<style data-stitch-css-vh="55b8fa5d8c57561a===
 :root{
   --navy:#101b50;
   --blue:#1769e8;
   --purple:#7042e8;
   --cyan:#13b8d5;
   --text:#26324a;
-  --muted:#68748a;
-  --light:#f7f8ff;
+  --muted:#4e5a72;
+  --light:transparent;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
-
+html{
+  background:transparent !important;
+  min-height:100%;
+}
 body{
   font-family:Arial,sans-serif;
-  background:var(--light);
+  background:transparent !important;
   color:var(--text);
   line-height:1.7;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
 }
-
+/* FULL-PAGE TRANSPARENT 3D FLIPPING VIDEO BACKGROUND */
+.glh-video-bg-wrap{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  overflow:hidden;
+  pointer-events:none;
+  perspective:1400px;
+  -webkit-perspective:1400px;
+  background:linear-gradient(135deg,#f8fbff,#eef2ff);
+}
+.glh-video-bg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  opacity:0.92;
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  animation:glhBgVideoFlip 10s ease-in-out infinite;
+}
+@keyframes glhBgVideoFlip{
+  0%{transform:perspective(1400px) rotateY(0deg) scale(1)}
+  20%{transform:perspective(1400px) rotateY(0deg) scale(1.04)}
+  45%{transform:perspective(1400px) rotateY(180deg) scale(1.08)}
+  70%{transform:perspective(1400px) rotateY(180deg) scale(1.04)}
+  95%{transform:perspective(1400px) rotateY(360deg) scale(1)}
+  100%{transform:perspective(1400px) rotateY(360deg) scale(1)}
+}
+.glh-video-veil{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:rgba(255,255,255,0.22);
+}
 header{
-  background:linear-gradient(110deg,var(--navy),var(--purple),var(--cyan));
+  background:linear-gradient(110deg,rgba(16,27,80,0.92),rgba(76,43,182,0.90),rgba(14,116,144,0.90));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   color:white;
   padding:24px 6%;
   text-align:center;
 }
-
 header h1{font-size:30px}
-header p{color:#e5eaff;margin-top:5px}
-
+header p{color:#ffffff;margin-top:5px}
 nav{
-  background:white;
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
   padding:14px 5%;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:20px;
   flex-wrap:wrap;
-  box-shadow:0 3px 18px #152b5010;
+  box-shadow:0 3px 18px #152b5014;
   position:relative;
   z-index:10;
 }
-
 nav a{
   color:#24345f;
   text-decoration:none;
@@ -57,9 +99,7 @@ nav a{
   font-size:13px;
   padding:7px 2px;
 }
-
-nav a:hover,nav a.active{color:var(--blue)}
-
+nav a:hover,nav a.active{color:#124bb5}
 .menu-toggle{
   display:none;
   border:0;
@@ -71,114 +111,102 @@ nav a:hover,nav a.active{color:var(--blue)}
   font-weight:bold;
   cursor:pointer;
 }
-
 .hero{
   text-align:center;
   padding:70px 20px 60px;
-  background:linear-gradient(120deg,#e9edff,#e4f8ff);
+  background:linear-gradient(120deg,rgba(233,237,255,0.68),rgba(228,248,255,0.68));
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
 }
-
 .hero h2{
   font-size:38px;
-  color:#263d83;
+  color:#1c3170;
   margin-bottom:12px;
 }
-
 .hero p{
-  color:#596781;
+  color:#2d3a55;
   max-width:780px;
   margin:auto;
   font-size:16px;
 }
-
 .container{
   max-width:1120px;
   margin:50px auto;
   padding:0 22px;
+  background:transparent;
 }
-
 .layout{
   display:grid;
   grid-template-columns:1fr 1.35fr;
   gap:25px;
   align-items:start;
 }
-
 .panel{
-  background:white;
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
   padding:30px;
-  border:1px solid #e8ebf4;
+  border:1px solid rgba(255,255,255,0.75);
   border-radius:19px;
-  box-shadow:0 8px 25px #20345c0b;
+  box-shadow:0 8px 25px #20345c14;
 }
-
 .panel h2{
-  color:#263d83;
+  color:#1c3170;
   font-size:23px;
   margin-bottom:20px;
 }
-
 .contact-item{
   padding:17px 0;
-  border-bottom:1px solid #edf0f7;
+  border-bottom:1px solid rgba(38,61,131,0.12);
 }
-
 .contact-item:last-child{border:0}
-
 .contact-icon{
   width:39px;
   height:39px;
   display:grid;
   place-items:center;
   border-radius:12px;
-  background:#edf1ff;
-  color:#4357d8;
+  background:rgba(237,241,255,0.92);
+  color:#3146c9;
   font-size:19px;
   font-weight:bold;
   margin-bottom:9px;
 }
-
 .contact-item h3{
   font-size:16px;
-  color:#354d9b;
+  color:#233980;
   margin-bottom:4px;
 }
-
 .contact-item p{
   font-size:14px;
-  color:var(--muted);
+  color:#38445c;
 }
-
 form label{
   display:block;
   font-weight:bold;
   font-size:14px;
   margin:15px 0 6px;
-  color:#35415f;
+  color:#202a46;
 }
-
 input,select,textarea{
   width:100%;
   padding:13px;
-  border:1px solid #dce2ef;
+  border:1px solid #c9b8e9;
   border-radius:10px;
   font:inherit;
   font-size:14px;
   outline:none;
-  background:white;
+  background:rgba(255,255,255,0.88);
   color:var(--text);
 }
-
 input:focus,select:focus,textarea:focus{
   border-color:var(--blue);
-  box-shadow:0 0 0 3px #1769e815;
+  box-shadow:0 0 0 3px #1769e822;
 }
-
 textarea{
   min-height:135px;
   resize:vertical;
 }
-
 .submit-button{
   margin-top:20px;
   border:0;
@@ -191,27 +219,23 @@ textarea{
   cursor:pointer;
   transition:.2s;
 }
-
 .submit-button:hover{
   opacity:.9;
   transform:translateY(-2px);
 }
-
 .submit-button:disabled{
   opacity:.6;
   cursor:not-allowed;
   transform:none;
 }
-
 .note{
   font-size:12px;
-  color:#7a849a;
+  color:#38445c;
   margin-top:14px;
-  background:#f5f7ff;
+  background:rgba(245,247,255,0.84);
   border-radius:9px;
   padding:12px;
 }
-
 .form-message{
   display:none;
   margin-top:18px;
@@ -220,47 +244,48 @@ textarea{
   font-size:14px;
   font-weight:bold;
 }
-
 .form-message.success{
   display:block;
   color:#17633b;
   background:#e9f9ef;
   border:1px solid #b8e8c9;
 }
-
 .form-message.error{
   display:block;
   color:#a32626;
   background:#fff0f0;
   border:1px solid #f2c4c4;
 }
-
 .info{
   text-align:center;
-  padding:42px 20px;
-  color:#66718a;
+  padding:42px 24px;
+  margin-top:30px;
+  color:#2d3a55;
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.7);
 }
-
 .info h2{
-  color:#263d83;
+  color:#1c3170;
   font-size:25px;
   margin-bottom:10px;
 }
-
 .info p{
   max-width:780px;
   margin:auto;
 }
-
 footer{
   text-align:center;
-  background:#14234d;
+  background:rgba(20,35,77,0.88);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   color:white;
   padding:30px 15px;
   margin-top:30px;
   font-size:14px;
 }
-
 .footer-links{
   display:flex;
   justify-content:center;
@@ -268,71 +293,475 @@ footer{
   gap:18px;
   margin:15px 0;
 }
-
 .footer-links a{
   color:#dce6ff;
   text-decoration:none;
   font-size:13px;
 }
-
 .footer-links a:hover{color:white}
-
 @media(max-width:850px){
   nav{
     justify-content:flex-end;
     padding:12px 5%;
   }
-
   .menu-toggle{display:block}
-
   .nav-links{
     display:none;
     position:absolute;
     top:100%;
     left:0;
     width:100%;
-    background:white;
+    background:rgba(255,255,255,0.94);
     padding:15px 20px;
     box-shadow:0 8px 15px #152b5015;
     flex-direction:column;
     gap:5px;
   }
-
   .nav-links.show{display:flex}
-
   .nav-links a{
     display:block;
     padding:10px;
     border-bottom:1px solid #edf0f7;
   }
+  .glh-video-bg-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .glh-video-bg{
+    width:min(74vw,270px);
+    height:auto;
+    max-height:55vh;
+    object-fit:contain;
+    border-radius:24px;
+    opacity:0.96;
+    animation:glhBgVideoFlipMobile 9s ease-in-out infinite;
+  }
+  .glh-video-veil{
+    background:rgba(255,255,255,0.08);
+  }
+  .hero{
+    background:linear-gradient(120deg,rgba(233,237,255,0.58),rgba(228,248,255,0.58));
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+  }
+  .panel,.glh-random-panel{
+    backdrop-filter:blur(3px) !important;
+    -webkit-backdrop-filter:blur(3px) !important;
+  }
+  .info{
+    background:rgba(255,255,255,0.62);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+  }
 }
-
+@keyframes glhBgVideoFlipMobile{
+  0%{transform:perspective(1000px) rotateY(0deg) scale(0.94)}
+  25%{transform:perspective(1000px) rotateY(90deg) scale(1.04)}
+  50%{transform:perspective(1000px) rotateY(180deg) scale(1.06)}
+  75%{transform:perspective(1000px) rotateY(270deg) scale(1.04)}
+  100%{transform:perspective(1000px) rotateY(360deg) scale(0.94)}
+}
 @media(max-width:750px){
   .layout{grid-template-columns:1fr}
 }
-
 @media(max-width:600px){
   header h1{font-size:25px}
-  .hero{padding:52px 18px 45px}
+  .hero{padding:46px 18px 40px}
   .hero h2{font-size:29px}
   .hero p{font-size:14px}
-  .container{margin:35px auto}
+  .container{margin:32px auto}
+  .panel{padding:23px 19px}
+  .info h2{font-size:22px}
+}
+">
+:root{
+  --navy:#101b50;
+  --blue:#1769e8;
+  --purple:#7042e8;
+  --cyan:#13b8d5;
+  --text:#26324a;
+  --muted:#4e5a72;
+  --light:transparent;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{
+  background:transparent !important;
+  min-height:100%;
+}
+body{
+  font-family:Arial,sans-serif;
+  background:transparent !important;
+  color:var(--text);
+  line-height:1.7;
+  min-height:1024px;
+  position:relative;
+  overflow-x:hidden;
+}
+/* FULL-PAGE TRANSPARENT 3D FLIPPING VIDEO BACKGROUND */
+.glh-video-bg-wrap{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  overflow:hidden;
+  pointer-events:none;
+  perspective:1400px;
+  -webkit-perspective:1400px;
+  background:linear-gradient(135deg,#f8fbff,#eef2ff);
+}
+.glh-video-bg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  opacity:0.92;
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  animation:glhBgVideoFlip 10s ease-in-out infinite;
+}
+@keyframes glhBgVideoFlip{
+  0%{transform:perspective(1400px) rotateY(0deg) scale(1)}
+  20%{transform:perspective(1400px) rotateY(0deg) scale(1.04)}
+  45%{transform:perspective(1400px) rotateY(180deg) scale(1.08)}
+  70%{transform:perspective(1400px) rotateY(180deg) scale(1.04)}
+  95%{transform:perspective(1400px) rotateY(360deg) scale(1)}
+  100%{transform:perspective(1400px) rotateY(360deg) scale(1)}
+}
+.glh-video-veil{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:rgba(255,255,255,0.22);
+}
+header{
+  background:linear-gradient(110deg,rgba(16,27,80,0.92),rgba(76,43,182,0.90),rgba(14,116,144,0.90));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:white;
+  padding:24px 6%;
+  text-align:center;
+}
+header h1{font-size:30px}
+header p{color:#ffffff;margin-top:5px}
+nav{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  padding:14px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  box-shadow:0 3px 18px #152b5014;
+  position:relative;
+  z-index:10;
+}
+nav a{
+  color:#24345f;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
+  padding:7px 2px;
+}
+nav a:hover,nav a.active{color:#124bb5}
+.menu-toggle{
+  display:none;
+  border:0;
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  color:white;
+  padding:9px 15px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero{
+  text-align:center;
+  padding:70px 20px 60px;
+  background:linear-gradient(120deg,rgba(233,237,255,0.68),rgba(228,248,255,0.68));
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.hero h2{
+  font-size:38px;
+  color:#1c3170;
+  margin-bottom:12px;
+}
+.hero p{
+  color:#2d3a55;
+  max-width:780px;
+  margin:auto;
+  font-size:16px;
+}
+.container{
+  max-width:1120px;
+  margin:50px auto;
+  padding:0 22px;
+  background:transparent;
+}
+.layout{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:25px;
+  align-items:start;
+}
+.panel{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  padding:30px;
+  border:1px solid rgba(255,255,255,0.75);
+  border-radius:19px;
+  box-shadow:0 8px 25px #20345c14;
+}
+.panel h2{
+  color:#1c3170;
+  font-size:23px;
+  margin-bottom:20px;
+}
+.contact-item{
+  padding:17px 0;
+  border-bottom:1px solid rgba(38,61,131,0.12);
+}
+.contact-item:last-child{border:0}
+.contact-icon{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(237,241,255,0.92);
+  color:#3146c9;
+  font-size:19px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+.contact-item h3{
+  font-size:16px;
+  color:#233980;
+  margin-bottom:4px;
+}
+.contact-item p{
+  font-size:14px;
+  color:#38445c;
+}
+form label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin:15px 0 6px;
+  color:#202a46;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #c9b8e9;
+  border-radius:10px;
+  font:inherit;
+  font-size:14px;
+  outline:none;
+  background:rgba(255,255,255,0.88);
+  color:var(--text);
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #1769e822;
+}
+textarea{
+  min-height:135px;
+  resize:vertical;
+}
+.submit-button{
+  margin-top:20px;
+  border:0;
+  border-radius:25px;
+  padding:13px 25px;
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.submit-button:hover{
+  opacity:.9;
+  transform:translateY(-2px);
+}
+.submit-button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+.note{
+  font-size:12px;
+  color:#38445c;
+  margin-top:14px;
+  background:rgba(245,247,255,0.84);
+  border-radius:9px;
+  padding:12px;
+}
+.form-message{
+  display:none;
+  margin-top:18px;
+  padding:16px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:bold;
+}
+.form-message.success{
+  display:block;
+  color:#17633b;
+  background:#e9f9ef;
+  border:1px solid #b8e8c9;
+}
+.form-message.error{
+  display:block;
+  color:#a32626;
+  background:#fff0f0;
+  border:1px solid #f2c4c4;
+}
+.info{
+  text-align:center;
+  padding:42px 24px;
+  margin-top:30px;
+  color:#2d3a55;
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.7);
+}
+.info h2{
+  color:#1c3170;
+  font-size:25px;
+  margin-bottom:10px;
+}
+.info p{
+  max-width:780px;
+  margin:auto;
+}
+footer{
+  text-align:center;
+  background:rgba(20,35,77,0.88);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:white;
+  padding:30px 15px;
+  margin-top:30px;
+  font-size:14px;
+}
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:15px 0;
+}
+.footer-links a{
+  color:#dce6ff;
+  text-decoration:none;
+  font-size:13px;
+}
+.footer-links a:hover{color:white}
+@media(max-width:850px){
+  nav{
+    justify-content:flex-end;
+    padding:12px 5%;
+  }
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.94);
+    padding:15px 20px;
+    box-shadow:0 8px 15px #152b5015;
+    flex-direction:column;
+    gap:5px;
+  }
+  .nav-links.show{display:flex}
+  .nav-links a{
+    display:block;
+    padding:10px;
+    border-bottom:1px solid #edf0f7;
+  }
+  .glh-video-bg-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .glh-video-bg{
+    width:min(74vw,270px);
+    height:auto;
+    max-height:563px;
+    object-fit:contain;
+    border-radius:24px;
+    opacity:0.96;
+    animation:glhBgVideoFlipMobile 9s ease-in-out infinite;
+  }
+  .glh-video-veil{
+    background:rgba(255,255,255,0.08);
+  }
+  .hero{
+    background:linear-gradient(120deg,rgba(233,237,255,0.58),rgba(228,248,255,0.58));
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+  }
+  .panel,.glh-random-panel{
+    backdrop-filter:blur(3px) !important;
+    -webkit-backdrop-filter:blur(3px) !important;
+  }
+  .info{
+    background:rgba(255,255,255,0.62);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+  }
+}
+@keyframes glhBgVideoFlipMobile{
+  0%{transform:perspective(1000px) rotateY(0deg) scale(0.94)}
+  25%{transform:perspective(1000px) rotateY(90deg) scale(1.04)}
+  50%{transform:perspective(1000px) rotateY(180deg) scale(1.06)}
+  75%{transform:perspective(1000px) rotateY(270deg) scale(1.04)}
+  100%{transform:perspective(1000px) rotateY(360deg) scale(0.94)}
+}
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header h1{font-size:25px}
+  .hero{padding:46px 18px 40px}
+  .hero h2{font-size:29px}
+  .hero p{font-size:14px}
+  .container{margin:32px auto}
   .panel{padding:23px 19px}
   .info h2{font-size:22px}
 }
 </style>
 </head>
-
 <body>
+<!-- ENTIRE PAGE TRANSPARENT 3D FLIPPING VIDEO BACKGROUND -->
+<div class="glh-video-bg-wrap" aria-hidden="true">
+  <video class="glh-video-bg" autoplay loop muted playsinline preload="auto" poster="https://lh3.googleusercontent.com/aida/ALJJyrCI8u8zBJOLAWXu9B-GutbtZ0ItjG3fUsWfOUI4N-ZLZ3URawp54lmmaap0TLtsqzMFUPDfC6AlacM3eGhY5RYdRp-2uOJrxIUUBzEdtYUmmie8qDwQ_bzJtinvbL1iOr20VVpXs00rqoHibKf0lktzBxSz3MTIREFB3NyfFMOKOEjKQdtIvU7YykXlYVA3xh2RIDKv7par79uYlWccGOuA4BxiKPXbxXY0zvEOKlA-VcWvjxTp1qhhng" data-stitch-original-poster="e8d1c896fe0ac341===../../uploads/971356208_1797424750230741-jpg-534054.jpg">
+    <source src="../../uploads/22595427_1797425422024380-42fc1e.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="glh-video-veil" aria-hidden="true"></div>
 
 <header>
   <h1>Global Learning Hub</h1>
   <p>Learn Today. Lead Tomorrow.</p>
 </header>
-
 <nav>
   <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation menu">☰ Menu</button>
-
   <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -345,7 +774,6 @@ footer{
     <a href="contact.html" class="active">Contact</a>
   </div>
 </nav>
-
 <section class="hero">
   <h2>We Are Here to Help You</h2>
   <p>
@@ -353,72 +781,53 @@ footer{
     opportunities? Send us your enquiry. We look forward to hearing from you.
   </p>
 </section>
-
 <main class="container">
-
   <div class="layout">
-
     <section class="panel">
       <h2>Get in Touch</h2>
-
       <div class="contact-item">
         <div class="contact-icon">S</div>
         <h3>Student Enquiries</h3>
         <p>Get information about courses, learning resources and academic support.</p>
       </div>
-
       <div class="contact-item">
         <div class="contact-icon">T</div>
         <h3>Tutor Enquiries</h3>
         <p>Express your interest in joining our teaching community.</p>
       </div>
-
       <div class="contact-item">
         <div class="contact-icon">E</div>
         <h3>Course &amp; Examination Support</h3>
         <p>Ask questions about courses, assessments and learning activities.</p>
       </div>
-
       <div class="contact-item">
         <div class="contact-icon">G</div>
         <h3>General Enquiries</h3>
         <p>Share your suggestions, feedback and other questions.</p>
       </div>
     </section>
-
     <section class="panel">
       <h2>Send Your Enquiry</h2>
-
       <form id="contactForm">
-
         <input type="hidden" name="_subject" value="New Enquiry - Global Learning Hub">
         <input type="hidden" name="_template" value="table">
-
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
         <label for="name">Full Name</label>
-        <input id="name" name="name" type="text"
-          placeholder="Enter your full name"
-          autocomplete="name" maxlength="100" required>
-
+        <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
         <label for="email">Email Address</label>
-        <input id="email" name="email" type="email"
-          placeholder="Enter your email address"
-          autocomplete="email" required>
-
+        <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
         <label for="role">I am a</label>
         <select id="role" name="role" required>
-          <option value="">Select your category</option>
+          <option value>Select your category</option>
           <option>Student</option>
           <option>Parent</option>
           <option>Teacher / Tutor</option>
           <option>Institution</option>
           <option>Other</option>
         </select>
-
         <label for="subject">Enquiry Subject</label>
         <select id="subject" name="subject" required>
-          <option value="">Select enquiry type</option>
+          <option value>Select enquiry type</option>
           <option>Course Information</option>
           <option>Online Tutoring</option>
           <option>Offline Tutoring</option>
@@ -427,28 +836,19 @@ footer{
           <option>Technical Support</option>
           <option>General Enquiry</option>
         </select>
-
         <label for="message">Your Message</label>
-        <textarea id="message" name="message"
-          placeholder="Write your enquiry here..."
-          maxlength="5000" required></textarea>
-
+        <textarea id="message" name="message" placeholder="Write your enquiry here..." maxlength="5000" required></textarea>
         <button class="submit-button" id="submitButton" type="submit">
           Send Your Enquiry
         </button>
-
         <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
-
         <p class="note">
           Your enquiry will be sent to the Global Learning Hub support email.
           Please do not include passwords or sensitive personal information.
         </p>
-
       </form>
     </section>
-
   </div>
-
   <section class="info">
     <h2>Every Great Learning Journey Starts with a Question.</h2>
     <p>
@@ -456,12 +856,9 @@ footer{
       power of knowledge and lifelong learning.
     </p>
   </section>
-
 </main>
-
 <footer>
   <p>© 2026 Global Learning Hub. All Rights Reserved.</p>
-
   <div class="footer-links">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -470,35 +867,27 @@ footer{
     <a href="terms.html">Terms &amp; Conditions</a>
     <a href="contact.html">Contact</a>
   </div>
-
   <p>Learn Today. Lead Tomorrow.</p>
 </footer>
-
 <script>
 function toggleMenu(){
   document.getElementById("navLinks").classList.toggle("show");
 }
-
 document.querySelectorAll(".nav-links a").forEach(function(link){
   link.addEventListener("click",function(){
     document.getElementById("navLinks").classList.remove("show");
   });
 });
-
 const contactForm = document.getElementById("contactForm");
 const submitButton = document.getElementById("submitButton");
 const formMessage = document.getElementById("formMessage");
-
 contactForm.addEventListener("submit", async function(event){
   event.preventDefault();
-
   if(!contactForm.reportValidity()) return;
-
   submitButton.disabled = true;
   submitButton.textContent = "Sending...";
   formMessage.className = "form-message";
   formMessage.textContent = "";
-
   try{
     const response = await fetch(
       "https://formsubmit.co/ajax/92f5526047c172e045652fc65a4f2d0c",
@@ -510,24 +899,19 @@ contactForm.addEventListener("submit", async function(event){
         }
       }
     );
-
     const result = await response.json();
-
     if(response.ok && result.success){
       formMessage.className = "form-message success";
       formMessage.textContent =
         "Thank you for contacting Global Learning Hub! Your enquiry has been submitted successfully. We will get back to you soon.";
-
       contactForm.reset();
     }else{
       throw new Error(result.message || "Unable to submit your enquiry.");
     }
-
   }catch(error){
     formMessage.className = "form-message error";
     formMessage.textContent =
       "Sorry, your enquiry could not be submitted. Please try again later.";
-
   }finally{
     submitButton.disabled = false;
     submitButton.textContent = "Send Your Enquiry";
@@ -535,56 +919,41 @@ contactForm.addEventListener("submit", async function(event){
 });
 </script>
 
-
-  
 <!-- =====================================================
  GLOBAL LEARNING HUB
- RANDOM MULTICOLOUR 3D MASTER THEME
- Paste before </body> in remaining HTML pages only.
+ RANDOM MULTICOLOUR 3D MASTER THEME (TRANSPARENT VIDEO-READY)
 ===================================================== -->
-
 <style id="GLH_RANDOM_3D_THEME">
-
 :root {
   --glh-text: #202044;
 }
-
-/* PAGE BACKGROUND */
-body {
-  background: linear-gradient(
-    135deg,
-    #fffdf2,
-    #edf1ff,
-    #fff0e8,
-    #f5edff
-  ) !important;
+/* TRANSPARENT PAGE BACKGROUND FOR FULL-PAGE VIDEO */
+html, body {
+  background: transparent !important;
   color: var(--glh-text);
 }
-
-/* INDIVIDUAL 3D PANELS */
+/* INDIVIDUAL 3D TRANSLUCENT PANELS */
 .glh-random-panel {
   color: #202044 !important;
-  border: 1px solid rgba(70,60,110,.25) !important;
+  border: 1px solid rgba(255,255,255,.65) !important;
   border-radius: 17px !important;
-
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   box-shadow:
-    0 6px 0 rgba(50,50,100,.14),
-    0 11px 22px rgba(30,40,90,.15),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-
+    0 6px 0 rgba(50,50,100,.12),
+    0 11px 22px rgba(30,40,90,.14),
+    inset 0 2px 6px rgba(255,255,255,.78) !important;
   transition:
     transform .25s ease,
     box-shadow .25s ease !important;
 }
-
 .glh-random-panel:hover {
   transform: translateY(-4px);
   box-shadow:
     0 10px 0 rgba(50,50,100,.10),
-    0 16px 26px rgba(30,40,90,.20),
+    0 16px 26px rgba(30,40,90,.18),
     inset 0 2px 6px rgba(255,255,255,.85) !important;
 }
-
 /* 3D BUTTONS */
 body button,
 body input[type="button"],
@@ -599,19 +968,15 @@ body .button {
     #352080,
     #173b91
   ) !important;
-
   color: #ffffff !important;
   border: 1px solid #e5d5ff !important;
   border-radius: 11px !important;
-
   box-shadow:
     0 5px 0 #25164f,
     0 8px 15px rgba(30,30,90,.22) !important;
-
   transition: all .2s ease !important;
   cursor: pointer;
 }
-
 body button:hover,
 body input[type="button"]:hover,
 body input[type="submit"]:hover,
@@ -620,30 +985,22 @@ body a.btn:hover {
   transform: translateY(-3px);
   filter: brightness(1.15);
 }
-
 body button:active,
 body input[type="submit"]:active,
 body .btn:active {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #25164f !important;
 }
-
 /* FORM FIELDS */
 body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 body select,
 body textarea {
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #f2edff
-  ) !important;
-
+  background: rgba(255,255,255,0.88) !important;
   color: #202044 !important;
   border: 1px solid #c9b8e9 !important;
   border-radius: 9px !important;
   max-width: 100%;
 }
-
 /* TABLES */
 body table {
   max-width: 100%;
@@ -651,34 +1008,28 @@ body table {
   border-radius: 12px;
   overflow: hidden;
 }
-
 body th {
   background: linear-gradient(
     135deg,
     #512080,
     #243b91
   ) !important;
-
   color: #ffffff !important;
   padding: 12px !important;
 }
-
 body td {
   color: #202044 !important;
   padding: 10px !important;
   border-bottom: 1px solid #ddd6ef !important;
 }
-
 body tr:nth-child(even) {
-  background: #f0edff !important;
+  background: rgba(240,237,255,0.78) !important;
 }
-
 /* RESPONSIVE IMAGES */
 body img,
 body video {
   max-width: 100%;
 }
-
 /* MOBILE TABLE SUPPORT */
 @media(max-width:600px) {
   body table {
@@ -686,65 +1037,32 @@ body video {
     overflow-x: auto;
   }
 }
-
 </style>
-
 <script id="GLH_RANDOM_PANEL_ENGINE">
 (function () {
   "use strict";
-
-  /* DIFFERENT GRADIENT COLOURS */
+  /* TRANSLUCENT GRADIENT COLOURS SO BACKGROUND VIDEO SHINES THROUGH */
   const gradients = [
-    "linear-gradient(135deg,#d9edff,#80bfff)",
-    "linear-gradient(135deg,#ddffe5,#83dda0)",
-    "linear-gradient(135deg,#f1e0ff,#c39af2)",
-    "linear-gradient(135deg,#fff0ce,#ffbd62)",
-    "linear-gradient(135deg,#d8fbff,#70dce9)",
-    "linear-gradient(135deg,#ffe0f0,#f39ac6)",
-    "linear-gradient(135deg,#fff5c9,#f2d65e)",
-    "linear-gradient(135deg,#e0e4ff,#9daeff)",
-    "linear-gradient(135deg,#ffe4d9,#ffad91)",
-    "linear-gradient(135deg,#dcf5ed,#8bd6c0)",
-    "linear-gradient(135deg,#fce1ff,#e1a3ed)",
-    "linear-gradient(135deg,#e5f0d2,#b7d47b)",
-    "linear-gradient(135deg,#d8e8ff,#8b9eff)",
-    "linear-gradient(135deg,#ffe8bd,#f6b45b)",
-    "linear-gradient(135deg,#e0fff5,#77d8b8)",
-    "linear-gradient(135deg,#f8dfff,#d28de8)",
-    "linear-gradient(135deg,#ffe1e1,#f28d9d)",
-    "linear-gradient(135deg,#e1f6ff,#80cde5)",
-    "linear-gradient(135deg,#f4f0c9,#d5d878)",
-    "linear-gradient(135deg,#e9e0ff,#a99af5)",
-    "linear-gradient(135deg,#ffe9d5,#f5a77c)",
-    "linear-gradient(135deg,#e2ffe0,#a4df7a)",
-    "linear-gradient(135deg,#ffe2f4,#e99acb)",
-    "linear-gradient(135deg,#d9f3f0,#78c9c1)",
-    "linear-gradient(135deg,#fce7ce,#edc078)",
-    "linear-gradient(135deg,#e4e8ff,#9ba7e8)",
-    "linear-gradient(135deg,#f8e2ff,#c69ce8)",
-    "linear-gradient(135deg,#e4ffed,#91d9b0)",
-    "linear-gradient(135deg,#fff0df,#edbd92)",
-    "linear-gradient(135deg,#dceaff,#a1c7f0)"
+    "linear-gradient(135deg,rgba(217,237,255,0.76),rgba(128,191,255,0.72))",
+    "linear-gradient(135deg,rgba(221,255,229,0.76),rgba(131,221,160,0.72))",
+    "linear-gradient(135deg,rgba(241,224,255,0.76),rgba(195,154,242,0.72))",
+    "linear-gradient(135deg,rgba(255,240,206,0.76),rgba(255,189,98,0.72))",
+    "linear-gradient(135deg,rgba(216,251,255,0.76),rgba(112,220,233,0.72))",
+    "linear-gradient(135deg,rgba(255,224,240,0.76),rgba(243,154,198,0.72))",
+    "linear-gradient(135deg,rgba(224,228,255,0.76),rgba(157,174,255,0.72))",
+    "linear-gradient(135deg,rgba(220,245,237,0.76),rgba(139,214,192,0.72))"
   ];
-
-  /* SHUFFLE COLOURS RANDOMLY */
   function shuffle(array) {
     const copy = array.slice();
-
     for (let i = copy.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
-
     return copy;
   }
-
   let colourPool = shuffle(gradients);
   let colourIndex = 0;
-
   const assigned = new WeakSet();
-
-  /* COMMON PANEL SELECTORS */
   const panelSelector = [
     ".card",
     ".panel",
@@ -771,80 +1089,45 @@ body video {
     "[class*='widget']",
     "[class*='tile']"
   ].join(",");
-
   function nextColour() {
     if (colourIndex >= colourPool.length) {
       colourPool = shuffle(gradients);
       colourIndex = 0;
     }
-
     return colourPool[colourIndex++];
   }
-
   function applyColours(root) {
     if (!root || !root.querySelectorAll) return;
-
     const elements = [];
-
     if (root.matches && root.matches(panelSelector)) {
       elements.push(root);
     }
-
     root.querySelectorAll(panelSelector).forEach(element => {
       elements.push(element);
     });
-
     elements.forEach(panel => {
-
       if (assigned.has(panel)) return;
-
-      /* PROTECT IMPORTANT WEBSITE ELEMENTS */
       if (
         panel.closest("nav, header, footer") ||
-        panel.matches(
-          "button,a,input,select,textarea,form,table,tr,td,th"
-        ) ||
+        panel.matches("button,a,input,select,textarea,form,table,tr,td,th") ||
         panel.classList.contains("no-glh-theme") ||
         panel.closest(".no-glh-theme")
       ) return;
-
       assigned.add(panel);
-
       const colour = nextColour();
-
       panel.classList.add("glh-random-panel");
-
-      panel.style.setProperty(
-        "background",
-        colour,
-        "important"
-      );
-
-      panel.style.setProperty(
-        "color",
-        "#202044",
-        "important"
-      );
-
-      panel.style.setProperty(
-        "border-radius",
-        "17px",
-        "important"
-      );
-
+      panel.style.setProperty("background", colour, "important");
+      panel.style.setProperty("color", "#202044", "important");
+      panel.style.setProperty("border-radius", "17px", "important");
       panel.style.setProperty(
         "box-shadow",
-        "0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)",
+        "0 6px 0 rgba(50,50,100,.12),0 11px 22px rgba(30,40,90,.14),inset 0 2px 6px rgba(255,255,255,.78)",
         "important"
       );
-
     });
   }
-
   function startTheme() {
     applyColours(document.body);
-
-    /* SUPPORT PANELS ADDED LATER BY FIREBASE */
     const observer = new MutationObserver(records => {
       records.forEach(record => {
         record.addedNodes.forEach(node => {
@@ -854,368 +1137,16 @@ body video {
         });
       });
     });
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
+    observer.observe(document.body, { childList: true, subtree: true });
   }
-
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      startTheme,
-      { once: true }
-    );
+    document.addEventListener("DOMContentLoaded", startTheme, { once: true });
   } else {
     startTheme();
   }
-
 })();
 </script>
-
 <!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
 
 
-
-<!-- =====================================================
- GLOBAL LEARNING HUB
- RANDOM MULTICOLOUR 3D MASTER THEME
- Paste before </body> in remaining HTML pages only.
-===================================================== -->
-
-<style id="GLH_RANDOM_3D_THEME">
-
-:root {
-  --glh-text: #202044;
-}
-
-/* PAGE BACKGROUND */
-body {
-  background: linear-gradient(
-    135deg,
-    #fffdf2,
-    #edf1ff,
-    #fff0e8,
-    #f5edff
-  ) !important;
-  color: var(--glh-text);
-}
-
-/* INDIVIDUAL 3D PANELS */
-.glh-random-panel {
-  color: #202044 !important;
-  border: 1px solid rgba(70,60,110,.25) !important;
-  border-radius: 17px !important;
-
-  box-shadow:
-    0 6px 0 rgba(50,50,100,.14),
-    0 11px 22px rgba(30,40,90,.15),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease !important;
-}
-
-.glh-random-panel:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 10px 0 rgba(50,50,100,.10),
-    0 16px 26px rgba(30,40,90,.20),
-    inset 0 2px 6px rgba(255,255,255,.85) !important;
-}
-
-/* 3D BUTTONS */
-body button,
-body input[type="button"],
-body input[type="submit"],
-body input[type="reset"],
-body .btn,
-body a.btn,
-body .button {
-  background: linear-gradient(
-    135deg,
-    #70234d,
-    #352080,
-    #173b91
-  ) !important;
-
-  color: #ffffff !important;
-  border: 1px solid #e5d5ff !important;
-  border-radius: 11px !important;
-
-  box-shadow:
-    0 5px 0 #25164f,
-    0 8px 15px rgba(30,30,90,.22) !important;
-
-  transition: all .2s ease !important;
-  cursor: pointer;
-}
-
-body button:hover,
-body input[type="button"]:hover,
-body input[type="submit"]:hover,
-body .btn:hover,
-body a.btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.15);
-}
-
-body button:active,
-body input[type="submit"]:active,
-body .btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #25164f !important;
-}
-
-/* FORM FIELDS */
-body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-body select,
-body textarea {
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #f2edff
-  ) !important;
-
-  color: #202044 !important;
-  border: 1px solid #c9b8e9 !important;
-  border-radius: 9px !important;
-  max-width: 100%;
-}
-
-/* TABLES */
-body table {
-  max-width: 100%;
-  border-collapse: collapse;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-body th {
-  background: linear-gradient(
-    135deg,
-    #512080,
-    #243b91
-  ) !important;
-
-  color: #ffffff !important;
-  padding: 12px !important;
-}
-
-body td {
-  color: #202044 !important;
-  padding: 10px !important;
-  border-bottom: 1px solid #ddd6ef !important;
-}
-
-body tr:nth-child(even) {
-  background: #f0edff !important;
-}
-
-/* RESPONSIVE IMAGES */
-body img,
-body video {
-  max-width: 100%;
-}
-
-/* MOBILE TABLE SUPPORT */
-@media(max-width:600px) {
-  body table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
-</style>
-
-<script id="GLH_RANDOM_PANEL_ENGINE">
-(function () {
-  "use strict";
-
-  /* DIFFERENT GRADIENT COLOURS */
-  const gradients = [
-    "linear-gradient(135deg,#d9edff,#80bfff)",
-    "linear-gradient(135deg,#ddffe5,#83dda0)",
-    "linear-gradient(135deg,#f1e0ff,#c39af2)",
-    "linear-gradient(135deg,#fff0ce,#ffbd62)",
-    "linear-gradient(135deg,#d8fbff,#70dce9)",
-    "linear-gradient(135deg,#ffe0f0,#f39ac6)",
-    "linear-gradient(135deg,#fff5c9,#f2d65e)",
-    "linear-gradient(135deg,#e0e4ff,#9daeff)",
-    "linear-gradient(135deg,#ffe4d9,#ffad91)",
-    "linear-gradient(135deg,#dcf5ed,#8bd6c0)",
-    "linear-gradient(135deg,#fce1ff,#e1a3ed)",
-    "linear-gradient(135deg,#e5f0d2,#b7d47b)",
-    "linear-gradient(135deg,#d8e8ff,#8b9eff)",
-    "linear-gradient(135deg,#ffe8bd,#f6b45b)",
-    "linear-gradient(135deg,#e0fff5,#77d8b8)",
-    "linear-gradient(135deg,#f8dfff,#d28de8)",
-    "linear-gradient(135deg,#ffe1e1,#f28d9d)",
-    "linear-gradient(135deg,#e1f6ff,#80cde5)",
-    "linear-gradient(135deg,#f4f0c9,#d5d878)",
-    "linear-gradient(135deg,#e9e0ff,#a99af5)",
-    "linear-gradient(135deg,#ffe9d5,#f5a77c)",
-    "linear-gradient(135deg,#e2ffe0,#a4df7a)",
-    "linear-gradient(135deg,#ffe2f4,#e99acb)",
-    "linear-gradient(135deg,#d9f3f0,#78c9c1)",
-    "linear-gradient(135deg,#fce7ce,#edc078)",
-    "linear-gradient(135deg,#e4e8ff,#9ba7e8)",
-    "linear-gradient(135deg,#f8e2ff,#c69ce8)",
-    "linear-gradient(135deg,#e4ffed,#91d9b0)",
-    "linear-gradient(135deg,#fff0df,#edbd92)",
-    "linear-gradient(135deg,#dceaff,#a1c7f0)"
-  ];
-
-  /* SHUFFLE COLOURS RANDOMLY */
-  function shuffle(array) {
-    const copy = array.slice();
-
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-
-    return copy;
-  }
-
-  let colourPool = shuffle(gradients);
-  let colourIndex = 0;
-
-  const assigned = new WeakSet();
-
-  /* COMMON PANEL SELECTORS */
-  const panelSelector = [
-    ".card",
-    ".panel",
-    ".box",
-    ".course-card",
-    ".dashboard-card",
-    ".stat-card",
-    ".content-card",
-    ".info-card",
-    ".section-card",
-    ".main-panel",
-    ".inner-panel",
-    ".dashboard-section",
-    ".announcement-card",
-    ".exam-card",
-    ".tutor-card",
-    ".profile-card",
-    ".feature-card",
-    ".widget",
-    ".modal-content",
-    ".form-container",
-    "[class*='card']",
-    "[class*='panel']",
-    "[class*='widget']",
-    "[class*='tile']"
-  ].join(",");
-
-  function nextColour() {
-    if (colourIndex >= colourPool.length) {
-      colourPool = shuffle(gradients);
-      colourIndex = 0;
-    }
-
-    return colourPool[colourIndex++];
-  }
-
-  function applyColours(root) {
-    if (!root || !root.querySelectorAll) return;
-
-    const elements = [];
-
-    if (root.matches && root.matches(panelSelector)) {
-      elements.push(root);
-    }
-
-    root.querySelectorAll(panelSelector).forEach(element => {
-      elements.push(element);
-    });
-
-    elements.forEach(panel => {
-
-      if (assigned.has(panel)) return;
-
-      /* PROTECT IMPORTANT WEBSITE ELEMENTS */
-      if (
-        panel.closest("nav, header, footer") ||
-        panel.matches(
-          "button,a,input,select,textarea,form,table,tr,td,th"
-        ) ||
-        panel.classList.contains("no-glh-theme") ||
-        panel.closest(".no-glh-theme")
-      ) return;
-
-      assigned.add(panel);
-
-      const colour = nextColour();
-
-      panel.classList.add("glh-random-panel");
-
-      panel.style.setProperty(
-        "background",
-        colour,
-        "important"
-      );
-
-      panel.style.setProperty(
-        "color",
-        "#202044",
-        "important"
-      );
-
-      panel.style.setProperty(
-        "border-radius",
-        "17px",
-        "important"
-      );
-
-      panel.style.setProperty(
-        "box-shadow",
-        "0 6px 0 rgba(50,50,100,.14),0 11px 22px rgba(30,40,90,.15),inset 0 2px 6px rgba(255,255,255,.85)",
-        "important"
-      );
-
-    });
-  }
-
-  function startTheme() {
-    applyColours(document.body);
-
-    /* SUPPORT PANELS ADDED LATER BY FIREBASE */
-    const observer = new MutationObserver(records => {
-      records.forEach(record => {
-        record.addedNodes.forEach(node => {
-          if (node.nodeType === 1) {
-            applyColours(node);
-          }
-        });
-      });
-    });
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      startTheme,
-      { once: true }
-    );
-  } else {
-    startTheme();
-  }
-
-})();
-</script>
-
-<!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
-
-</body>
-</html>
+</body></html>
