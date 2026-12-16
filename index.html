@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+ <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="./manifest.json">
@@ -130,11 +128,27 @@ header{
 .small-3d{transition:transform .5s,filter .5s;transform-style:preserve-3d}
 .small-3d:hover{transform:perspective(700px) rotateX(8deg) rotateY(-9deg) scale(.94);filter:saturate(1.2)}
 /* HERO */
-.hero{padding:75px 0;background:linear-gradient(135deg,#eff6ff,#f5f3ff,#fdf2f8)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.hero{padding:75px 0;background:linear-gradient(135deg,#eff6ff,#f5f3ff,#fdf2f8);position:relative;overflow:hidden}
+.hero-bg-marquee{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.hero-bg-marquee::after{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(135deg,rgba(239,246,255,.76),rgba(245,243,255,.64),rgba(253,242,248,.74));
+}
+.hero-bg-slide{
+  position:absolute;inset:0;z-index:1;opacity:0;
+  transform:translate3d(5%,0,0) scale(1.06);
+  transition:opacity 1s ease,transform 4.2s ease-out;
+  mix-blend-mode:multiply;will-change:opacity,transform;
+}
+.hero-bg-slide.active{opacity:.48;transform:translate3d(-4%,0,0) scale(1.06)}
+.hero-bg-slide.exit{opacity:0;transform:translate3d(-8%,0,0) scale(1.06)}
+.hero-bg-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
 .hero-content h1{font-size:clamp(37px,5.5vw,62px);line-height:1.12;font-weight:1000;color:#172554;margin-bottom:22px}
 .hero-content h1 span{background:linear-gradient(90deg,#2563eb,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-content p{font-size:17px;line-height:1.8;color:#475569;margin-bottom:27px}
+.hero-content p{font-size:17px;line-height:1.8;color:#334155;margin-bottom:27px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
 .btn{display:inline-block;padding:14px 22px;border-radius:13px;font-weight:900;font-size:14px;color:#172033;box-shadow:0 9px 20px #17255425;transition:.4s;border:1px solid #fff;text-align:center}
 .btn-primary{background:linear-gradient(135deg,#bfdbfe,#a5b4fc,#c4b5fd)}
@@ -422,6 +436,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
   .scroll-text{font-size:12px;padding:12px 22px}
   .view-all{padding:12px 9px;font-size:9px}
   .hero{padding:48px 0}
+  .hero-bg-slide.active{opacity:.36}
   .hero-card{padding:22px}
   .hero-actions .btn{width:100%}
   .learning-grid,.opportunity-grid,.why-grid{grid-template-columns:1fr}
@@ -447,8 +462,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 <div class="navbar">
   <a href="index.html" class="logo">
     <span class="logo-image-wrap">
-      <img src="./images/logo.png" alt="Global Learning Hub Educational Logo" class="logo-image"
-      onerror="this.style.display='none';this.parentElement.innerHTML='🎓';">
+      <img src="./images/logo.png" alt="Global Learning Hub Educational Logo" class="logo-image" onerror="this.style.display=&#39;none&#39;;this.parentElement.innerHTML=&#39;🎓&#39;;">
     </span>
     <span class="logo-title">GLOBAL LEARNING HUB</span>
   </a>
@@ -518,7 +532,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
     </div>
   </div>
   <div class="scroll-panel announcement-panel tilt-panel">
-    <div class="scroll-label">📢 ANNOUNCEMENTS & NOTICES</div>
+    <div class="scroll-label">📢 ANNOUNCEMENTS &amp; NOTICES</div>
     <div class="scroll-window">
       <div class="scroll-track" id="announcementTrack">
         <span class="scroll-text" id="announcementContent">Welcome to Global Learning Hub. Important announcements and notices will appear here.</span>
@@ -530,6 +544,43 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
 </div>
 <!-- HERO -->
 <section class="hero">
+<div class="hero-bg-marquee" id="heroBgMarquee" aria-hidden="true">
+  <div class="hero-bg-slide active"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDqzHPpZKkFXjoqsMyUh6hSQaeu2lmR4ApAFPkqpoIUhQQM68stkhRCJrsYAIKT0L0ifZ5UQW8ACPXzKcMlj7APJWdOASwM0KsImCNAoC37NK29VW14IPBsqH91XIzVRgobxNwDWfct2u3qcXzKp_YntjoRhu1q8eIdk8ljbzqVjGk056jYk9f1QFiJvjIUdWt5AXbnZHxmAIcNlPKIMsRbSW0Rizz2kJfWqKOY60hWwESr06s" alt data-stitch-original-src="77f61453205d3d0a===../../images/hero_panel_1.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCLpTFd-7JB1FV81MttHudOCRLaf2TsroVkvy7MDKKB8Ta5bo3HdaArsg2tINiOyuXvb-I98qTG6E_ZCslmx_gb8mNAFPtueSzlVSlx6L4-F8T67Qw-cTS1LFh0-DE8z_kQvbX9J3Nof2btVnj9tLWpi2WGfUHPom3w783gSnNgwpQA53t4q58LOsrxLn71gh74lKOYH49e30wGsD5vrsz851xdbsbmtDd8-5Wzw7W7L3zJReA" alt data-stitch-original-src="08e440fba1ba8760===../../images/hero_panel_2.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDsL4EQUzEI9pwklzJ6i8ONw7JcmMARXmMw8RYk3FCVCrCLzywOJv0n_qrfAbswGtM7MMiN-TiEEK6H0eQZ77Ju_ts3sOeKdhfOzy9sTrrXkr9qkI7Do15tcSZa8YYEQwAPwU3TqqgOQLVGHQDdv6S0Xn5A66H1J5VmH8WHo-6FlulBeTvh2vDzErNbgLlnRjGUtRldvewTjQ3y2PM0OZQk4IJdNEDVSuODyUUb_3zqtqIFDBQ" alt data-stitch-original-src="12719ec7bbee5c66===../../images/hero_panel_3.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA3nCezD0NgsxxeaXc_KDpRtD0nub4zmf4We0k-BQCVnE5JmmL928agy8Ifmu-jK6jNFkyjlPAxGMVzLz19qDJn47bEOQCRgtxMqMYfc8CQLDJM1gYSbSN2YgNcHuS-fmzcGDhrLVTzmcu-tROzNZ8RixEhVSQHGc2BnOvpXwVrGItsZKyAGZEgnpot9mDRikMklHO5jxpBtik_y4Jy-laZIrtaX8zZXBg5FCi3psldVAIYmds" alt data-stitch-original-src="43362e7c445e240e===../../images/hero_panel_4.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCkn84Q6JZZ3hFfL3bCv3DVngfWV3PVjJJKn34JWEikaLqR0cu991TUiowvhGpHO-mHHs6v25SCy1hFE6I2FE4HfRMNC_ErFO8Xh08TWUP02VfYix2jzsA8rK-SzmCvo_QjK6v8gW4eSccEcLuKdkPXwCxBKOLkzTSsnyLFgdlevbby_8TtRqGmYsGiveixTDtcnaLqc-8M_c_Eefb-H-3LleJ7TOlSkpze8hsV63zIytDkGg" alt data-stitch-original-src="e99cd61601cd6c0d===../../images/hero_panel_5.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA6Boc-QIQbwk34NrRyXApyg_zNJ_yd7yZJevQWSLuuJPPC98JsOTS4rL_N__8RaKybOpeBfkRX60jtWLt9vEA8ApvuHN80_ea0SSWJNVv8hWTWzbHrnGwVXS58sGXuCIwvnupqwUzPRdobQc4yQgs9wuziX5y_TtymHm2AY_iujqAlhjyG_ql1u0znUxSa26P3ww5ASt7wUy2VPApcwXut9VqkPhDsc2oz_kR81QiqHygHIPc" alt data-stitch-original-src="5c5e4efe6546535c===../../images/hero_panel_6.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC6PG7HRPfhaO3E-Lo8w7HVVnhsgsgeZMIhr6xc1fwXUML-w4Ctagq0ykEwNOfh8_3-7A7l4LBYLZcEo1LgzeI4cmykH1PvhAkmgJNg2iE9IHRIacx4euW71DEZwrkSB-h7GkzBpbDQwnbZLGh5ADZlICX_ESRYp8VhOZAOvM0BDd4kGg-NBa_pSKwXU2uPkca-GidgfnWi4D-45LJcWmdY9JL1plEZXeQCEV6ZloMbuLkERc8" alt data-stitch-original-src="5ae5e3e4cd0a24a6===../../images/hero_panel_7.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBLQYVp4RUpZhc0BMLP0t4spL5WNs20-SF7t3gy8FuSxUnoKJfnD7su1u795lqyIT1kngwHdq2e48r57ww88N7ABDN0RTS1p9Mqhqr26co0go_rz9sKIKXcKRXmv2zHj9F4YFeG687hJMeGGgtI6GWxomR4pHJHyTsq2J6rEnL0BFcffO6HHYuo12b_2sXOTaTjXIIGBc_HhHsqEtT4MCxZ7uhKrNK94CRlyCH53JZ1TOPj2Sk" alt data-stitch-original-src="43fbdf4f394dc634===../../images/hero_panel_8.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCJybjdaNzpRnnpA1tFM0Pi7ip3U4A2r6cenfF1DJEXx0Kt9UM6I0zZ0rIEloaFsOzfxbZkkHV2bQt8Ue4MJNNu0FDp8euWSEt10Ko1oey1cJW5ov2uB01u_8V2WT5JDAYSRdEFujU_HEeXR57KJBr7xj_zwzL6AdNj3lPkCWGIKvkr6Cace8fFl8GYYph8eyKWxujO5oZqAkqPL8FeSVykOXIHsZrIuDceTnW6rQnQv_xacy4" alt data-stitch-original-src="fd1f7d06276d29ec===../../images/hero_panel_9.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAZOSRG6dVU9cYvffHgqUdD_gVNeBJfUAqEz8dkESDce1ywOSAmFf2lwyzPPmfErFQktj9oMoaTR_a4ctpe2i7Jk-lSiDFOGHpMSwElLxW4kCxujKjzd-MQ2hwtQlsYYniUI0CdVLd_Y7EEUFWhy8sCCG-e7xggP3qIu7kwb0O6DKNUGiEGoH26Cyrpld8cEH3syO6VHpU2dVl7cNvlYnpIPlCiqgNW6JWJBuTe1QlQnrNaZNE" alt data-stitch-original-src="2ab3cee6b83d8d10===../../images/hero_panel_10.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCiI1Iycp5y_RnKQQQTHHoLrCqH9is-jbFbv-DHMzqZT1Bs9y3IUvXq9GJcOb3HObBPCnN4BZmaeWHGJjUIwytx9TPOzQB8INKHiK0rmFXlFxytMD0cJaqsBMd3dvtyUp56UKL5lfjMYLzA_x8wDHrfHuJUfMhUSCGQWoZqDtGWS77wxV_eCoIXgAMCNQYVAlsYu55hLSPkX0ieezQco-qXQcWzNuiMgV3OcJN7QV2ndBNUMJMg" alt data-stitch-original-src="90f5bf7c7e39fb19===../../images/hero_panel_11.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBeSIKla2j_p0p5b-eklCX5uQ-Tm3wD3gvUqs4qgCwbFhs8feEgJP6ii6ZfZ-bVQU1SQiTWmQAk5cGyw0ORIRVqKin-oDD15QVC1LgwlaLhqV9MaJVQZxWXaM8grUF5K4pk4Otg6vY8j4YtI_7xgz67CbEu8aBQAH2Z2g15_6qnU98XL84YFoPRitkzCSnCXt1I1F-vyoNoBQOn2CJ7kHK4oMf1JcMrlN7p92t5ZwT-32X2387I" alt data-stitch-original-src="a8ad68e641ba7e33===../../images/hero_panel_12.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDM59Aiop27M-viCiry1B9Avh0cT5-SYAkXaFK8scbSq0IrQSPbh6pbMYJo4p7bBl0G0UnKZZX2rolM1aoLa-ElJT8qhAOI9AvuKjXgRos-4VUiMkQ5vdNOjK9HWT30BCsNgVj2JL-hBsYakA_Cbl7yMtIt5VSP2gzm9FKQfYBWTv_5eSWoEghl101VAJ00t-PFwu5ak5daV8MIT4P5mBYtn-OQWeDyWxalUW9Gk6u-YbO1o0VQ" alt data-stitch-original-src="a3a98de458780629===../../images/hero_panel_13.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBBm-KkV-Rtas7BynKthlJXB6VCaBWpYP5vHHG7KJVDmm7Vr3f8eHp3M9aawKygpyrTb4plHyn-JdiueYIDF1BQ7t3n3xxyO7WC8Cf8vJe5tPpn4VCzOm19AcLH995Wj8XfZ-cRv7Jalm6-uuuapRLXBxTFYFPtvFz8BQuhVXSpJRtspSgRfhG3y_GNZeCLA_xaSC5NulN61jsTMTl_rGOY8OhVeqZTxIWfWRIAKoNJTBRhoFrx" alt data-stitch-original-src="fb002fe16afdc6fa===../../images/hero_panel_14.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAIQS3nT-XwLsEs1DrvCHN5ByRFhhItEV9H-wCHw7cYWo_XT8CCOReKHE8gU-Q05d4hqLxwWAOCtIGgPgBhRPdE49o5XLocc8SJPJT8M6GbWvV8fX58UCvvrmMoV_GYxMAi9bauZgckLKYakR3w293-SEYjP1nPhXeM06R550_iROvEx4v_B1My-mzNkIdzjBKxEYLZK4gE17BpQn3eNezEps0cdxltbCiIWY3TH9eQZfuCSCcb" alt data-stitch-original-src="28ce9132efaaab67===../../images/hero_panel_15.jpg"></div>
+</div>
+<script>(function(){
+  var slides=document.querySelectorAll("#heroBgMarquee .hero-bg-slide");
+  if(!slides.length)return;
+  var idx=0,lastScrollStep=0;
+  function go(next){
+    var prev=idx;
+    idx=(next+slides.length)%slides.length;
+    if(prev===idx)return;
+    slides[prev].classList.remove("active");
+    slides[prev].classList.add("exit");
+    slides[idx].classList.remove("exit");
+    slides[idx].classList.add("active");
+    setTimeout(function(){slides[prev].classList.remove("exit");},1100);
+  }
+  setInterval(function(){go(idx+1);},3000);
+  window.addEventListener("scroll",function(){
+    var step=Math.floor(window.scrollY/180);
+    if(step!==lastScrollStep){lastScrollStep=step;go(idx+1);}
+  },{passive:true});
+})();</script>
 <div class="container hero-grid">
   <div class="hero-content animate-in">
     <h1>Learn Without Limits. <span>Achieve Beyond.</span></h1>
@@ -777,7 +828,7 @@ footer{background:linear-gradient(120deg,#dbeafe,#e9d5ff,#fce7f3);color:#172033;
       <a href="student-register.html">Student Sign Up</a><a href="external-registration.html">e-Register ↗</a>
       <a href="student-login.html">Student Login</a><a href="admin-login.html">Admin Login</a>
       <a href="student-dashboard.html">Student Dashboard</a><a href="study-materials.html">Study Materials</a>
-      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a>
     </div>
   </div>
   <div class="copyright">
@@ -1504,5 +1555,6 @@ window.addEventListener("load",function(){
 <link rel="stylesheet" href="./glh-dynamic-images.css">
 <script src="./glh-dynamic-images.js"></script>
 <!-- END DYNAMIC IMAGE SYSTEM -->
-</body>
-</html>
+
+
+</body></html>
