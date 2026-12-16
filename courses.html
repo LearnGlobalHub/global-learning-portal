@@ -1,196 +1,409 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+ <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Explore academic courses, technology, competitive examinations and skill development at Global Learning Hub.">
 <title>Courses | Global Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy:#101b50;
-  --blue:#1769e8;
-  --purple:#7046e8;
-  --cyan:#08b8cf;
-  --green:#16a779;
-  --light:#f5f8ff;
-  --dark:#17213c;
-  --muted:#65718a;
+  --navy:#172554;
+  --blue:#1d4ed8;
+  --purple:#6d28d9;
+  --cyan:#0e7490;
+  --green:#047857;
+  --light:#f4f7fe;
+  --dark:#0f172a;
+  --muted:#475569;
+  --border:#dbeafe;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:white;color:var(--dark);line-height:1.6}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background-color:#f4f7fe;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 8% 12%,rgba(56,189,248,0.10),transparent),
+    radial-gradient(ellipse 65% 45% at 92% 38%,rgba(99,102,241,0.09),transparent),
+    radial-gradient(ellipse 70% 40% at 50% 85%,rgba(14,165,233,0.07),transparent);
+  color:var(--dark);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.logo{
+  font-family:'Outfit',system-ui,-apple-system,sans-serif;
+  letter-spacing:-0.02em;
+}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
-.container{width:min(1160px,92%);margin:auto}
+.container{width:min(1200px,92%);margin:auto}
+
+/* HEADER */
 header{
-  background:white;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   position:sticky;
   top:0;
   z-index:100;
-  box-shadow:0 3px 18px rgba(20,35,80,.08);
+  border-bottom:1px solid #e2e8f0;
+  box-shadow:0 4px 20px rgba(23,37,84,.06);
 }
 .navbar{
-  min-height:76px;
+  min-height:74px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:16px;
 }
-.logo{font-size:22px;font-weight:800;color:var(--navy);white-space:nowrap}
+.logo{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap;flex-shrink:0}
 .logo span{color:var(--blue)}
-.nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.nav-links a{font-size:13px;font-weight:600;color:#34415d}
-.nav-links a:hover{color:var(--blue)}
-.nav-actions{display:flex;gap:10px}
-.btn{
-  display:inline-block;
-  padding:11px 18px;
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.nav-links a{
+  font-size:13px;
+  font-weight:600;
+  color:#334155;
+  padding:7px 10px;
   border-radius:9px;
-  font-weight:700;
-  font-size:14px;
-  border:0;
+  transition:background .2s ease,color .2s ease;
 }
-.btn-primary{color:white;background:linear-gradient(110deg,var(--blue),var(--purple))}
-.btn-outline{border:1px solid #cbd5ed;color:var(--navy)}
+.nav-links a:hover{background:#eff6ff;color:var(--blue)}
+.nav-links a[href="courses.html"]{
+  background:#1e3a8a;
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(30,58,138,0.22);
+}
+.nav-actions{display:flex;gap:8px;flex-shrink:0}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 18px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:13px;
+  border:0;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.btn-primary{
+  color:#ffffff !important;
+  background:linear-gradient(135deg,#1d4ed8,#4338ca) !important;
+  box-shadow:0 8px 18px rgba(29,78,216,0.25) !important;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(29,78,216,0.34) !important}
+.btn-outline{
+  background:#ffffff !important;
+  border:1.5px solid #cbd5e1 !important;
+  color:#1e3a8a !important;
+  box-shadow:0 4px 12px rgba(30,58,138,0.06) !important;
+}
+.btn-outline:hover{background:#eff6ff !important;border-color:#93c5fd !important}
 .menu-toggle{
   display:none;
-  border:0;
-  background:#eef3ff;
-  color:var(--navy);
-  padding:9px 12px;
-  border-radius:8px;
-  font-size:22px;
+  border:1px solid #bfdbfe !important;
+  background:#1e3a8a !important;
+  color:#ffffff !important;
+  padding:8px 14px;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:700;
   cursor:pointer;
 }
+
+/* MODERN LIGHT LUMINOUS HERO */
 .hero{
-  padding:85px 20px;
+  padding:64px 20px 68px;
   text-align:center;
-  color:white;
-  background:
-    radial-gradient(circle at 85% 15%,rgba(9,205,211,.23),transparent 30%),
-    linear-gradient(125deg,#101b50,#1b4eb1 60%,#4939a9);
+  color:var(--navy);
+  background-color:#ffffff;
+  background-image:
+    radial-gradient(circle at 12% 20%,rgba(59,130,246,0.12),transparent 42%),
+    radial-gradient(circle at 88% 18%,rgba(124,58,237,0.11),transparent 42%),
+    linear-gradient(to right,rgba(30,58,138,0.035) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(30,58,138,0.035) 1px,transparent 1px),
+    linear-gradient(135deg,#ffffff 0%,#eff6ff 55%,#f5f3ff 100%);
+  background-size:auto,auto,36px 36px,36px 36px,auto;
+  border-bottom:1px solid #dbeafe;
 }
 .hero-tag{
-  display:inline-block;
-  padding:7px 15px;
-  border-radius:30px;
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.25);
-  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 16px;
+  border-radius:999px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  color:#1e3a8a;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
   margin-bottom:18px;
 }
-.hero h1{font-size:clamp(35px,5vw,55px);line-height:1.2;margin-bottom:15px}
-.hero p{max-width:760px;margin:auto;font-size:18px;color:#e4eaff}
-.section{padding:65px 0}
-.soft{background:var(--light)}
-.section-heading{text-align:center;margin-bottom:30px}
-.section-heading span{
-  color:var(--blue);
-  font-size:12px;
+.hero h1{
+  font-size:clamp(34px,4.8vw,54px);
+  line-height:1.10;
   font-weight:800;
-  letter-spacing:2px;
+  color:#172554;
+  margin-bottom:16px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,#1d4ed8,#7c3aed);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{
+  max-width:680px;
+  margin:0 auto 28px;
+  font-size:17px;
+  color:#334155;
+  line-height:1.7;
+}
+.hero-stats{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+  max-width:780px;
+  margin:0 auto;
+}
+.hero-stat-pill{
+  background:#ffffff;
+  border:1.5px solid #dbeafe;
+  border-radius:16px;
+  padding:12px 20px;
+  box-shadow:0 10px 24px rgba(30,58,138,0.08),0 4px 0 rgba(191,219,254,0.75);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.hero-stat-pill strong{
+  font-family:'Outfit',sans-serif;
+  font-size:18px;
+  color:#1d4ed8;
+}
+.hero-stat-pill span{
+  font-size:13px;
+  font-weight:600;
+  color:#334155;
+}
+
+/* SECTION & SEARCH */
+.section{padding:60px 0}
+.section-heading{text-align:center;margin-bottom:28px}
+.section-heading span{
+  display:inline-block;
+  color:#1e3a8a;
+  background:#dbeafe;
+  padding:5px 14px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.6px;
   text-transform:uppercase;
 }
 .section-heading h2{
-  font-size:clamp(27px,4vw,37px);
+  font-size:clamp(28px,4vw,40px);
   color:var(--navy);
-  margin:8px 0;
+  margin:12px 0 10px;
+  line-height:1.15;
 }
-.section-heading p{color:var(--muted);max-width:720px;margin:auto}
-.search-area{max-width:650px;margin:0 auto 25px}
+.section-heading p{color:var(--muted);max-width:660px;margin:auto;font-size:16px}
+.search-area{max-width:620px;margin:0 auto 22px}
 .search-area input{
   width:100%;
-  padding:15px 20px;
-  border:1px solid #d9e1f0;
-  border-radius:12px;
+  padding:15px 22px;
+  border:2px solid #dbeafe !important;
+  border-radius:16px !important;
   outline:none;
   font-size:15px;
-  background:white;
-  box-shadow:0 5px 18px rgba(25,45,90,.04);
+  background:#ffffff !important;
+  color:#0f172a !important;
+  box-shadow:0 12px 28px rgba(30,58,138,0.08),0 4px 0 rgba(191,219,254,0.65);
+  transition:border-color .2s ease,box-shadow .2s ease;
 }
-.search-area input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e81c}
+.search-area input:focus{
+  border-color:#2563eb !important;
+  box-shadow:0 0 0 4px rgba(37,99,235,0.14),0 12px 28px rgba(30,58,138,0.10);
+}
 .filters{
   display:flex;
   gap:10px;
   justify-content:center;
   flex-wrap:wrap;
-  margin-bottom:35px;
+  margin-bottom:28px;
 }
 .filters button{
-  border:1px solid #dfe5f4;
-  padding:10px 18px;
-  border-radius:25px;
-  background:white;
-  color:#4934b5;
+  border:1.5px solid #cbd5e1 !important;
+  padding:9px 18px;
+  border-radius:999px !important;
+  background:#ffffff !important;
+  color:#1e293b !important;
   cursor:pointer;
   font-weight:700;
   font-size:13px;
-  transition:.2s;
+  box-shadow:0 4px 10px rgba(30,58,138,0.06) !important;
+  transition:all .2s ease !important;
 }
-.filters button.active,.filters button:hover{
-  background:linear-gradient(110deg,var(--blue),var(--purple));
-  border-color:transparent;
-  color:white;
+.filters button:hover{
+  border-color:#1e3a8a !important;
+  color:#1e3a8a !important;
+  background:#eff6ff !important;
 }
+.filters button.active{
+  background:linear-gradient(135deg,#1d4ed8,#4338ca) !important;
+  border-color:transparent !important;
+  color:#ffffff !important;
+  box-shadow:0 8px 20px rgba(29,78,216,0.24) !important;
+}
+.result-count{
+  text-align:center;
+  color:#475569;
+  font-size:13px;
+  font-weight:600;
+  margin:-8px 0 24px;
+}
+
+/* ULTRA-MODERN 3D COURSE CARDS WITH RELEVANT COURSE IMAGES */
 .grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
 }
 .card{
-  background:white;
-  border:1px solid #e7ecf6;
-  border-radius:17px;
+  background:#ffffff;
+  border:2px solid #dbeafe;
+  border-radius:24px;
   overflow:hidden;
-  box-shadow:0 8px 25px rgba(25,45,90,.05);
-  transition:.25s;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 18px 36px rgba(30,58,138,0.10),0 6px 0 rgba(191,219,254,0.85);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
 }
 .card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 15px 32px rgba(25,45,90,.11);
+  transform:translateY(-6px);
+  box-shadow:0 24px 44px rgba(30,58,138,0.18),0 6px 0 rgba(147,197,253,0.95);
+  border-color:#93c5fd;
+}
+.card-media{
+  position:relative;
+  width:100%;
+  height:176px;
+  overflow:hidden;
+  background:#eff6ff;
+  border-bottom:1px solid #e2e8f0;
+  flex-shrink:0;
+}
+.card-media img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 25%;
+  transition:transform .45s ease;
+}
+.card:hover .card-media img{
+  transform:scale(1.05);
+}
+.card-cat-badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  font-family:'Outfit',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  color:#1e3a8a;
+  background:rgba(255,255,255,0.94);
+  border:1px solid #bfdbfe;
+  padding:4px 11px;
+  border-radius:999px;
+  box-shadow:0 4px 12px rgba(23,37,84,0.12);
+}
+.card-content{
+  padding:20px 22px 22px;
+  display:flex;
+  flex-direction:column;
+  flex-grow:1;
+  background:#ffffff;
+}
+.card-icon-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:-40px;
+  margin-bottom:12px;
+  position:relative;
+  z-index:2;
 }
 .card-top{
-  padding:22px 25px;
-  color:white;
-  font-size:40px;
-  background:linear-gradient(120deg,#1769e8,#7046e8);
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  background:linear-gradient(135deg,#1d4ed8,#4338ca);
+  color:#ffffff;
+  border:3px solid #ffffff;
+  box-shadow:0 8px 18px rgba(30,58,138,0.24);
+  padding:0;
 }
-.card:nth-child(3n+2) .card-top{background:linear-gradient(120deg,#008caa,#16a779)}
-.card:nth-child(3n) .card-top{background:linear-gradient(120deg,#d94d83,#ed9653)}
-.card-content{padding:23px}
-.card h3{color:var(--navy);font-size:19px;margin-bottom:9px}
-.card p{font-size:14px;color:var(--muted);margin-bottom:17px}
+.card:nth-child(3n+2) .card-top{background:linear-gradient(135deg,#0f766e,#0e7490)}
+.card:nth-child(3n) .card-top{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.card h3{color:#172554;font-size:20px;margin-bottom:8px;line-height:1.25}
+.card p{font-size:14px;color:#334155;line-height:1.62;margin-bottom:18px;flex-grow:1}
 .card a{
-  display:inline-block;
-  background:#eeeaff;
-  color:#5037c3;
-  padding:9px 17px;
-  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  background:linear-gradient(135deg,#1d4ed8,#4338ca);
+  color:#ffffff;
+  padding:11px 17px;
+  border-radius:12px;
   font-weight:700;
   font-size:13px;
+  box-shadow:0 6px 16px rgba(29,78,216,0.22);
+  transition:transform .2s ease,box-shadow .2s ease;
 }
-.card a:hover{background:#5037c3;color:white}
+.card a:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px rgba(29,78,216,0.32);
+}
 .empty{
   display:none;
   text-align:center;
-  padding:30px;
+  padding:32px;
   color:var(--muted);
-  background:white;
-  border-radius:14px;
+  background:#ffffff;
+  border:2px solid #dbeafe;
+  border-radius:18px;
+  margin-top:20px;
 }
-.result-count{text-align:center;color:var(--muted);font-size:13px;margin:-12px 0 22px}
+
+/* MODERN LIGHT CTA BANNER */
 .cta{
-  text-align:center;
-  padding:60px 20px;
-  background:linear-gradient(115deg,#17265e,#5844c6);
-  color:white;
+  padding:30px 0 10px;
 }
-.cta h2{font-size:clamp(27px,4vw,36px);margin-bottom:10px}
-.cta p{color:#e5eaff;margin-bottom:22px}
-.cta .btn-primary{background:linear-gradient(110deg,#12c5d3,#2786f4)}
-.cta .btn-outline{color:white;border-color:rgba(255,255,255,.5)}
+.cta-box{
+  text-align:center;
+  padding:46px 28px;
+  background:linear-gradient(135deg,#ffffff 0%,#eff6ff 55%,#f5f3ff 100%);
+  border:2px solid #bfdbfe;
+  border-radius:26px;
+  color:var(--navy);
+  box-shadow:0 20px 42px rgba(30,58,138,0.10),0 6px 0 rgba(191,219,254,0.85);
+}
+.cta-box h2{font-size:clamp(26px,3.6vw,36px);color:#172554;margin-bottom:10px}
+.cta-box p{color:#334155;font-size:16px;margin-bottom:24px}
+.cta-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
 /* ENGINEERING WOMEN STUDENTS 3D AUTO-FLIPPING SHOWCASE */
-.student-showcase-section{padding:45px 0 35px}
+.student-showcase-section{padding:45px 0 40px}
 .student-flip-grid{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
@@ -298,10 +511,54 @@ header{
   background:#4338ca;
   transform:scale(1.25);
 }
+
+/* MODERN LIGHT FOOTER */
+footer{
+  background:linear-gradient(135deg,#eff6ff 0%,#eef2ff 50%,#f5f3ff 100%);
+  color:#1e293b;
+  border-top:1px solid #cbd5e1;
+  padding:48px 0 24px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:28px;
+  margin-bottom:28px;
+}
+footer h3{margin-bottom:12px;color:#172554;font-size:17px}
+footer p,footer a{font-size:14px;color:#475569}
+footer a{display:block;margin:8px 0;font-weight:600}
+footer a:hover{color:#1d4ed8}
+.footer-bottom{
+  border-top:1px solid #cbd5e1;
+  padding-top:18px;
+  text-align:center;
+  color:#475569;
+  font-size:13px;
+}
+
 @media(max-width:1050px){
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:74px;
+    left:0;
+    right:0;
+    background:#ffffff;
+    padding:18px 5%;
+    border-bottom:1px solid #e2e8f0;
+    box-shadow:0 14px 28px rgba(15,23,42,.10);
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-links.open{display:flex}
+  .nav-actions{margin-left:auto}
   .student-flip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:1fr 1fr}
   .student-flip-stage{
     transform-style:flat;
     -webkit-transform-style:flat;
@@ -324,6 +581,12 @@ header{
   }
 }
 @media(max-width:560px){
+  .logo{font-size:17px}
+  .nav-actions .btn-outline{display:none}
+  .grid,.footer-grid{grid-template-columns:1fr}
+  .hero{padding:48px 16px 52px}
+  .hero p{font-size:15px}
+  .section{padding:44px 0}
   .student-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .student-flip-card:nth-child(5){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
   .student-flip-stage{height:210px;min-height:210px}
@@ -331,66 +594,9 @@ header{
   .student-flip-tag{font-size:8px;padding:2px 6px}
   .student-flip-caption{font-size:10.5px}
 }
-footer{background:#101a3f;color:white;padding:50px 0 20px}
-.footer-grid{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:28px;
-  margin-bottom:30px;
-}
-footer h3{margin-bottom:13px}
-footer p,footer a{font-size:14px;color:#c5cde2}
-footer a{display:block;margin:8px 0}
-footer a:hover{color:#62e5ed}
-.footer-bottom{
-  border-top:1px solid #344064;
-  padding-top:18px;
-  text-align:center;
-  color:#b8c3df;
-  font-size:13px;
-}
-@media(max-width:1050px){
-  .menu-toggle{display:block}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:76px;
-    left:0;
-    right:0;
-    background:white;
-    padding:20px 5%;
-    box-shadow:0 10px 15px rgba(0,0,0,.08);
-    flex-direction:column;
-    align-items:flex-start;
-  }
-  .nav-links.open{display:flex}
-  .nav-actions{margin-left:auto}
-}
-@media(max-width:750px){
-  .grid{grid-template-columns:1fr 1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .section{padding:50px 0}
-  .hero{padding:65px 18px}
-}
-@media(max-width:480px){
-  .logo{font-size:18px}
-  .nav-actions .btn-outline{display:none}
-  .grid,.footer-grid{grid-template-columns:1fr}
-  .hero p{font-size:16px}
-}
-  body {
-  background:
-    linear-gradient(
-      rgba(248,251,255,0.91),
-      rgba(238,242,255,0.94)
-    ),
-    url("./images/backgrounds/courses-bg.jpg")
-    center/cover fixed no-repeat;
-}
 </style>
-  <link rel="stylesheet" href="glh-theme.css">
 </head>
-<body class="glh-theme">
+<body>
 <header>
 <div class="container navbar">
   <a class="logo" href="index.html">Global <span>Learning Hub</span></a>
@@ -415,8 +621,13 @@ footer a:hover{color:#62e5ed}
 <main>
 <section class="hero">
   <div class="hero-tag">📚 Discover Your Potential</div>
-  <h1>Explore Your Learning Journey</h1>
+  <h1>Explore Your <span>Learning Journey</span></h1>
   <p>Discover courses, develop valuable skills and move confidently towards your academic and professional goals.</p>
+  <div class="hero-stats">
+    <div class="hero-stat-pill"><strong>12</strong><span>Curated Tracks</span></div>
+    <div class="hero-stat-pill"><strong>5</strong><span>Learning Pathways</span></div>
+    <div class="hero-stat-pill"><strong>100%</strong><span>Guided Support</span></div>
+  </div>
 </section>
 <section class="section">
 <div class="container">
@@ -438,97 +649,169 @@ footer a:hover{color:#62e5ed}
   </div>
   <div class="result-count" id="resultCount" aria-live="polite"></div>
   <div class="grid" id="courseGrid">
-    <div class="card" data-category="school">
-      <div class="card-top">📘</div>
+    <div class="card no-glh-theme" data-category="school">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGyN0BciqQckxZNzRWk-fc8tacG9gt2hTfCaJL-lO-Eefx-nu2mdYrbgOAVs4Zw5yVrp0Il84t4LXwU_6N-cKca-Nw6KWot-hkTnLkLg5PHon2WzObepZ51pM10HnC9_CpR1ptwJIxCwKw_9jsgY6N2dHY5M59LibjsgOiYvrkbezy8DwsGfXFtCxMiZBtmBh50KJ8XGaESi5qJ7IQm95kBzqUs0Cqplx6MDLlhRxyD5YRBaUpgzOf" alt="School Education" loading="eager" data-stitch-original-src="865d3eb22878d8b7===../../images/course_1_school.jpg">
+        <span class="card-cat-badge">School</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">📘</div>
+        </div>
         <h3>School Education</h3>
         <p>Explore mathematics, science, languages and other foundational subjects for school learners.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="higher">
-      <div class="card-top">🎓</div>
+    <div class="card no-glh-theme" data-category="higher">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuSc-JMTZIvD6EbQ6jdDFJs1trbZSpX5AikqCxcSDBF2_3Wa2fqxT6C5Tf809TnfrD-ZPU6Sw7vXzc0oNuHR8c3UxuoVvvB_t5qJQGH28ZCkongQRKfn366Hr5gp9v7h7lMGZWUGQm-KEk3fHJD9U-UTVW8tcE6A6WF7QrhopHRsWKyfvLSbZPAWaqR3itGzUMxjOiZb-65gFV2Pnh9ibF6pLAhMCUrOwrrOKlyyq4jnmvyBMntQ" alt="Intermediate Education" loading="eager" data-stitch-original-src="e7102045945e9eca===../../images/course_2_inter.jpg">
+        <span class="card-cat-badge">Higher Ed</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">🎓</div>
+        </div>
         <h3>Intermediate Education</h3>
         <p>Strengthen subject knowledge and prepare for higher education through structured learning.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="higher">
-      <div class="card-top">🔬</div>
+    <div class="card no-glh-theme" data-category="higher">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqcOqQ-RHLRfDcCGiYmZd1ZephcuLJiOdI_jkeAV5gJkLrGOSPDBJWRA1Akc5lkRuCBXLp3eYU6GvfhJCuQlcMmbJPbSRGZoA0UVpV4GYRlASwByndR4DFqwuLiLTEXMON8Qt0mm5Ie6cia1YAS1rwrXf-TFsUNN_J4ECsBxgXEv-uSwN4670HAdf0mLm72_j2G7qw4p7rxrTUaYW_nly3bCkxGOpQ6cSGY2nt48qyP9_LbbQpISQJMg" alt="Science &amp; Mathematics" loading="eager" data-stitch-original-src="d30b2ea16248671f===../../images/course_3_scimath.jpg">
+        <span class="card-cat-badge">Higher Ed</span>
+      </div>
       <div class="card-content">
-        <h3>Science & Mathematics</h3>
+        <div class="card-icon-row">
+          <div class="card-top">🔬</div>
+        </div>
+        <h3>Science &amp; Mathematics</h3>
         <p>Learn physics, chemistry, biology, mathematics and related scientific subjects.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="higher">
-      <div class="card-top">⚙️</div>
+    <div class="card no-glh-theme" data-category="higher">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvo0O5BV_sopwZbR0kSjl5wkUsyOHbyDXgyaybRZ2_uXp0spLSfwM3Toa7SRAMzywIH0Mhl0p6Ozz4cakAWJkqzAJ4QXGfQgfVl0w0N3Q4tZvCcKZTE06P3Crup-t1MqFBNB_38tYj5478dLhq3HKjAdUo4dCHJNOl70KMPAZoYQKywGd7GkfvFqGzgW46U_KI3QWu6nmg9XEqyt5__IHjw_UjzW2BKCtAj7g0DOe-DsS2q5j7tT7PBg" alt="Engineering &amp; Technology" loading="eager" data-stitch-original-src="0986ce47308f1eef===../../images/course_4_engtech.jpg">
+        <span class="card-cat-badge">Higher Ed</span>
+      </div>
       <div class="card-content">
-        <h3>Engineering & Technology</h3>
+        <div class="card-icon-row">
+          <div class="card-top">⚙️</div>
+        </div>
+        <h3>Engineering &amp; Technology</h3>
         <p>Explore engineering fundamentals, technical subjects and emerging technologies.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="higher">
-      <div class="card-top">📖</div>
+    <div class="card no-glh-theme" data-category="higher">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD66rrCpbTvpywsJu19jhSxWRndk9otwf33e1utiRyhVhrPbphyoOobTUTqkKRL35AmOupfcHkOMmO3UC70t61figfH-vbJBgc-EzLBpbbNKp0nCmDd0NhsxHlzZiBminSTjjNKsu6F33KlBFk7lqFPZFnLAFwhUBCe3liUJAyy65GqDoOiJxSACX2x8awdQy2XEQLK14TtzX0V8AlmJ_xUlfDXfRD6xY2fGEJUfDCfqxpi" alt="Undergraduate Studies" loading="eager" data-stitch-original-src="8c05284c89aabe61===../../images/course_5_ug.jpg">
+        <span class="card-cat-badge">Higher Ed</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">📖</div>
+        </div>
         <h3>Undergraduate Studies</h3>
         <p>Academic support for undergraduate programmes across different disciplines.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="higher">
-      <div class="card-top">🏛️</div>
+    <div class="card no-glh-theme" data-category="higher">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDShXV_PSVT8tByqrjeJOl3ASJ_DEGtsGm4PJQCq19fd6q4TwQckSNh3tynEK_fLpMHorXhZwhtfM6hUYuUJKlsq6AL5HnpBqQc9dlsss0dJ5c8jVi77CqIgShk9rx18y2aFQw26R91kUzvrHWB1FDv78SGWT7j8GZ2gvC7Ox1uSsKdxg6PGylzcP1ttc7ycW_TfABeRh2-l6hprN509bd-yp8ckbkmXBw-vs0y-n-CxCZX" alt="Postgraduate Studies" loading="eager" data-stitch-original-src="081ee7756abd4a7d===../../images/course_6_pg.jpg">
+        <span class="card-cat-badge">Higher Ed</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">🏛️</div>
+        </div>
         <h3>Postgraduate Studies</h3>
         <p>Advanced academic learning, subject guidance and postgraduate support.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="competitive">
-      <div class="card-top">🏆</div>
+    <div class="card no-glh-theme" data-category="competitive">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrALN0ok9F9PPCWNCGOg5msppcB922Zv2wWirYHL7OMzkmoBmFm33lpu1ktZVLKB4wisqtLzH0nEiLRjQDL0eo9X-RC3IxWE1J4Az54pfNctHPm0LAAktBi36Sd61uuKNbagvNziH2GrIGJoQ4ksR6XZORuhHDScpgXVkfDMeZ5NM6CDaVI7kR6-5UnUACySrL0rplDMIVs8wp57WEaQ5R4spPhpZWbX5_WfUsjvkSRTJg_VkBlz-unVKzc" alt="Competitive Examinations" loading="eager" data-stitch-original-src="62a59dd86cbf23e3===../../images/course_7_compexam.jpg">
+        <span class="card-cat-badge">Competitive</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">🏆</div>
+        </div>
         <h3>Competitive Examinations</h3>
         <p>Prepare for entrance examinations, government examinations and other competitive tests.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="technology">
-      <div class="card-top">💻</div>
+    <div class="card no-glh-theme" data-category="technology">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjix2j109dq4DyYnadThrK--v2d9hIpWen2BbC316jebSC6flAWMp7YFaNPpDpqdWqCPQZva1bq4uIsIboygimdMWIXjF7V5OnmoEJci9kv_UwipTUUFuMlq-adHEDNQOtiHF2fnbjKvKw30_QsMRlByYd902M_0WZS3GqTEVuEZ5eqqVOivi_WF3qioBq5w8bGVs2Zugw9_SCluxZy_hlSkVF5Nk8y4dHHi019dxI23CF" alt="Computer Science" loading="eager" data-stitch-original-src="5c2bb2183ac858ca===../../images/course_8_cs.jpg">
+        <span class="card-cat-badge">Technology</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">💻</div>
+        </div>
         <h3>Computer Science</h3>
         <p>Develop knowledge in programming, computer fundamentals, software and digital technologies.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="skills">
-      <div class="card-top">📊</div>
+    <div class="card no-glh-theme" data-category="skills">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQssxStFfHz_Nwp5EPgB4_GsUIMi593438CQVVHyvUBvLCLOOUlXM5-mvbkmVOfTzEguS91gwKszToCHN3FxEwteWgVgTC5m_4SSY9avic5K1WX9E3i0xkaC4QmFp7Kyhd2gGXVXyCwmjNip596coyOnQY23DFRO7Tz8kLqYORT0ImFY3ALJ4N_SPct5lMj9zBXpM2nmIJdWhtNTUpa2ZjnGSIjWps4tgIaVMstbg6MGSn63XIqhrr-66f" alt="Professional Skills" loading="eager" data-stitch-original-src="c7fff17e61774a8d===../../images/course_9_profskills.jpg">
+        <span class="card-cat-badge">Skills</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">📊</div>
+        </div>
         <h3>Professional Skills</h3>
         <p>Improve communication, presentation, problem-solving and professional abilities.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="technology">
-      <div class="card-top">🤖</div>
+    <div class="card no-glh-theme" data-category="technology">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCisvgMQtAs1tPShWw8YJt2IufJ0RkkAAFpCVXFtuLeL6A7ubpxNO7cQH_War6rmX6yxVWENjSv0FrFNW8zAFFEiEHq3wXmxIL2w1ehWwLPgWN_T9tomvJY024o7B2GESsotUk-WJJOqjse-c_hoGFwCzZpD_tW8LGhYTTTAhcK9FybmjGMM_v-E6dofVCi9YZrmo_ih3gH0cp9I35fNK7lyI4ZslJtsKU6UV8vNMePM3OjVIc" alt="Artificial Intelligence" loading="eager" data-stitch-original-src="a57224732f517c12===../../images/course_10_ai.jpg">
+        <span class="card-cat-badge">Technology</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">🤖</div>
+        </div>
         <h3>Artificial Intelligence</h3>
         <p>Explore AI concepts, machine learning fundamentals and modern digital applications.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="skills">
-      <div class="card-top">🌱</div>
+    <div class="card no-glh-theme" data-category="skills">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCE8jEyXo23LdSb8B0oUnL8npnWmmVLdJwoNGmHSyTmv0w00BykGu5o4GXsIgvjFF07SRLPdfBayYTlCCIpz8ipzsNKQ7w4bwus1O48i0ezNwNaL85ArvdA3EifUgDKWq8_3ZorqX27mrD0dwSgYcjHQF5NUqKCfn4PsCjU9y0C2B-NE5ih7cOj9KcWBAVmB1WlEu-vJbN-kxyxjP5mCZqSh-wJqF343HTOwTTsnJMZ0LYpNsCRP9ofJ90g" alt="Personal Development" loading="eager" data-stitch-original-src="b7a4ec2e9cf83839===../../images/course_11_personal.jpg">
+        <span class="card-cat-badge">Skills</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">🌱</div>
+        </div>
         <h3>Personal Development</h3>
         <p>Build confidence, creativity, critical thinking and lifelong learning habits.</p>
         <a href="contact.html">Enquire Now →</a>
       </div>
     </div>
-    <div class="card" data-category="skills">
-      <div class="card-top">🌍</div>
+    <div class="card no-glh-theme" data-category="skills">
+      <div class="card-media">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIaGkw4c1PLZOYQOjgLx7xoUjUH7DwJfyYA8YoZgZ_dyS4jKfgmDZ0yxrWcTrn4ZIsDYlfnC3ubiyUiVnvM-oFJnN4mekwarCWth_6QWH_IR7RMz_X7j5o9PPPnGY3Xizhn5c2jRLf7Z5tYTJVAPu5iw40toO0cAiEiK2LAnu92K6kvk9HxM0AhGzsszbvfOtq5yMG7bu0EGEaroA67hktIDxyIbs8jPFXDKk8oYjmzfuA1BBI" alt="Language Learning" loading="eager" data-stitch-original-src="ebefbdc0be965391===../../images/course_12_lang.jpg">
+        <span class="card-cat-badge">Skills</span>
+      </div>
       <div class="card-content">
+        <div class="card-icon-row">
+          <div class="card-top">🌍</div>
+        </div>
         <h3>Language Learning</h3>
         <p>Improve language proficiency, reading, writing, speaking and communication skills.</p>
         <a href="contact.html">Enquire Now →</a>
@@ -540,10 +823,14 @@ footer a:hover{color:#62e5ed}
 </section>
 <section class="cta">
   <div class="container">
-    <h2>Your Future Starts With Learning</h2>
-    <p>Discover opportunities and take the next step in your education.</p>
-    <a class="btn btn-primary" href="contact.html">Get in Touch →</a>
-    <a class="btn btn-outline" href="about.html">About Our Platform</a>
+    <div class="cta-box no-glh-theme">
+      <h2>Your Future Starts With Learning</h2>
+      <p>Discover opportunities and take the next step in your education.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="contact.html">Get in Touch →</a>
+        <a class="btn btn-outline" href="about.html">About Our Platform</a>
+      </div>
+    </div>
   </div>
 </section>
 <!-- ENGINEERING STUDENTS 3D AUTO-FLIPPING PHOTO PANELS ABOVE FOOTER -->
@@ -687,7 +974,7 @@ function filterCourses(){
     const matchesSearch =
       card.innerText.toLowerCase().includes(search);
     const show = matchesCategory && matchesSearch;
-    card.style.display = show ? "block" : "none";
+    card.style.display = show ? "flex" : "none";
     if(show) visible++;
   });
   emptyMessage.style.display = visible ? "none" : "block";
@@ -1092,5 +1379,6 @@ body video {
 })();
 </script>
 <!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
-</body>
-</html>
+
+
+</body></html>
