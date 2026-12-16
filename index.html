@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#172554">
 <title>Global Learning Hub | Learn Without Limits</title>
 <script src="./global.js" defer></script>
-<style data-stitch-css-vh="59d06f444e637eb2===
+<style data-stitch-css-vh="1b92ce49ab7f849f===
 :root{
   --ink:#172033;--muted:#475569;--blue:#2563eb;
   --purple:#7c3aed;--pink:#db2777;--cyan:#0891b2;
@@ -44,23 +44,29 @@ header{
 }
 .logo{display:flex;align-items:center;gap:11px;color:#172554;font-size:19px;font-weight:900;white-space:nowrap}
 .logo-image-wrap{
-  position:relative;width:64px;height:64px;min-width:64px;border-radius:50%;padding:5px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-  perspective:600px;-webkit-perspective:600px;
-  background:conic-gradient(from 0deg,#2563eb,#7c3aed,#db2777,#f59e0b,#06b6d4,#2563eb);
-  box-shadow:0 0 18px rgba(124,58,237,.38),0 6px 15px #17255435,inset 0 0 0 2px rgba(255,255,255,.88);
-  transition:transform .4s ease,box-shadow .4s ease;
+  position:relative;width:64px;height:64px;min-width:64px;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;overflow:visible;
+  perspective:800px;-webkit-perspective:800px;
+  background:transparent;box-shadow:none;border:none;
+  transition:transform .4s ease;
 }
 .logo-image{
   position:relative;z-index:1;width:100%;height:100%;display:block;
   object-fit:cover;object-position:center;border-radius:50%;
-  border:2px solid rgba(255,255,255,.92);background:#fff;
+  border:none;background:transparent;
+  filter:drop-shadow(0 6px 14px rgba(23,37,84,.24));
   backface-visibility:visible;-webkit-backface-visibility:visible;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
-  animation:glhLogoFlip3D 5s linear infinite;
+  animation:glhLogoFlip3D 4.2s ease-in-out infinite;
 }
-.logo:hover .logo-image-wrap{transform:scale(1.06);box-shadow:0 0 24px rgba(124,58,237,.55),0 10px 25px #7c3aed55}
-@keyframes glhLogoFlip3D{from{transform:perspective(500px) rotateY(0deg)}to{transform:perspective(500px) rotateY(360deg)}}
+.logo:hover .logo-image-wrap{transform:scale(1.08)}
+@keyframes glhLogoFlip3D{
+  0%{transform:perspective(750px) rotateY(0deg) scale(0.92)}
+  25%{transform:perspective(750px) rotateY(90deg) scale(1.14)}
+  50%{transform:perspective(750px) rotateY(180deg) scale(1.22)}
+  75%{transform:perspective(750px) rotateY(270deg) scale(1.14)}
+  100%{transform:perspective(750px) rotateY(360deg) scale(0.92)}
+}
 .logo-title{color:#172554;font-size:19px;font-weight:900}
 .nav-links{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
 .nav-links a{color:#172554;font-size:12px;font-weight:800;transition:.3s}
@@ -485,13 +491,14 @@ footer{
 }
 .footer-banner-logo{
   width:34px;height:34px;min-width:34px;border-radius:50%;
-  object-fit:cover;padding:2px;
-  background:conic-gradient(from 0deg,#2563eb,#7c3aed,#db2777,#f59e0b,#2563eb);
-  border:1.5px solid #fff;
-  box-shadow:0 3px 10px rgba(180,83,9,0.28);
+  object-fit:cover;padding:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  filter:drop-shadow(0 4px 8px rgba(127,29,29,0.22));
   backface-visibility:visible;-webkit-backface-visibility:visible;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
-  animation:glhLogoFlip3D 5s linear infinite;
+  animation:glhLogoFlip3D 4.2s ease-in-out infinite;
 }
 .footer-banner-text h3{
   font-size:13.5px;font-weight:900;color:#7f1d1d;margin-bottom:1px;
@@ -783,23 +790,29 @@ header{
 }
 .logo{display:flex;align-items:center;gap:11px;color:#172554;font-size:19px;font-weight:900;white-space:nowrap}
 .logo-image-wrap{
-  position:relative;width:64px;height:64px;min-width:64px;border-radius:50%;padding:5px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-  perspective:600px;-webkit-perspective:600px;
-  background:conic-gradient(from 0deg,#2563eb,#7c3aed,#db2777,#f59e0b,#06b6d4,#2563eb);
-  box-shadow:0 0 18px rgba(124,58,237,.38),0 6px 15px #17255435,inset 0 0 0 2px rgba(255,255,255,.88);
-  transition:transform .4s ease,box-shadow .4s ease;
+  position:relative;width:64px;height:64px;min-width:64px;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;overflow:visible;
+  perspective:800px;-webkit-perspective:800px;
+  background:transparent;box-shadow:none;border:none;
+  transition:transform .4s ease;
 }
 .logo-image{
   position:relative;z-index:1;width:100%;height:100%;display:block;
   object-fit:cover;object-position:center;border-radius:50%;
-  border:2px solid rgba(255,255,255,.92);background:#fff;
+  border:none;background:transparent;
+  filter:drop-shadow(0 6px 14px rgba(23,37,84,.24));
   backface-visibility:visible;-webkit-backface-visibility:visible;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
-  animation:glhLogoFlip3D 5s linear infinite;
+  animation:glhLogoFlip3D 4.2s ease-in-out infinite;
 }
-.logo:hover .logo-image-wrap{transform:scale(1.06);box-shadow:0 0 24px rgba(124,58,237,.55),0 10px 25px #7c3aed55}
-@keyframes glhLogoFlip3D{from{transform:perspective(500px) rotateY(0deg)}to{transform:perspective(500px) rotateY(360deg)}}
+.logo:hover .logo-image-wrap{transform:scale(1.08)}
+@keyframes glhLogoFlip3D{
+  0%{transform:perspective(750px) rotateY(0deg) scale(0.92)}
+  25%{transform:perspective(750px) rotateY(90deg) scale(1.14)}
+  50%{transform:perspective(750px) rotateY(180deg) scale(1.22)}
+  75%{transform:perspective(750px) rotateY(270deg) scale(1.14)}
+  100%{transform:perspective(750px) rotateY(360deg) scale(0.92)}
+}
 .logo-title{color:#172554;font-size:19px;font-weight:900}
 .nav-links{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
 .nav-links a{color:#172554;font-size:12px;font-weight:800;transition:.3s}
@@ -1224,13 +1237,14 @@ footer{
 }
 .footer-banner-logo{
   width:34px;height:34px;min-width:34px;border-radius:50%;
-  object-fit:cover;padding:2px;
-  background:conic-gradient(from 0deg,#2563eb,#7c3aed,#db2777,#f59e0b,#2563eb);
-  border:1.5px solid #fff;
-  box-shadow:0 3px 10px rgba(180,83,9,0.28);
+  object-fit:cover;padding:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  filter:drop-shadow(0 4px 8px rgba(127,29,29,0.22));
   backface-visibility:visible;-webkit-backface-visibility:visible;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
-  animation:glhLogoFlip3D 5s linear infinite;
+  animation:glhLogoFlip3D 4.2s ease-in-out infinite;
 }
 .footer-banner-text h3{
   font-size:13.5px;font-weight:900;color:#7f1d1d;margin-bottom:1px;
