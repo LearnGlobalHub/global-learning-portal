@@ -112,20 +112,62 @@ header{
   cursor:pointer;
 }
 
-/* MODERN LIGHT LUMINOUS HERO */
+/* MODERN LIGHT LUMINOUS HERO WITH AUTOMATIC COURSE IMAGE TRANSITION */
 .hero{
+  position:relative;
+  overflow:hidden;
   padding:64px 20px 68px;
   text-align:center;
   color:var(--navy);
-  background-color:#ffffff;
-  background-image:
-    radial-gradient(circle at 12% 20%,rgba(59,130,246,0.12),transparent 42%),
-    radial-gradient(circle at 88% 18%,rgba(124,58,237,0.11),transparent 42%),
-    linear-gradient(to right,rgba(30,58,138,0.035) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(30,58,138,0.035) 1px,transparent 1px),
-    linear-gradient(135deg,#ffffff 0%,#eff6ff 55%,#f5f3ff 100%);
-  background-size:auto,auto,36px 36px,36px 36px,auto;
+  background-color:#eff6ff;
   border-bottom:1px solid #dbeafe;
+}
+.hero-bg-stage{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.hero-bg-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transform:translateX(6%) scale(1.04);
+  transition:opacity 1.15s cubic-bezier(0.22,1,0.36,1),transform 4.2s cubic-bezier(0.22,1,0.36,1);
+  will-change:transform,opacity;
+}
+.hero-bg-slide.active{
+  opacity:1;
+  transform:translateX(0) scale(1);
+  z-index:2;
+}
+.hero-bg-slide.is-exiting{
+  opacity:0;
+  transform:translateX(-6%) scale(1.02);
+  z-index:1;
+}
+.hero-bg-slide img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 30%;
+}
+.hero-bg-veil{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,255,255,0.68) 0%,rgba(239,246,255,0.42) 100%),
+    linear-gradient(135deg,rgba(255,255,255,0.78) 0%,rgba(239,246,255,0.72) 52%,rgba(245,243,255,0.78) 100%);
+}
+.hero-inner{
+  position:relative;
+  z-index:4;
 }
 .hero-tag{
   display:inline-flex;
@@ -620,13 +662,30 @@ footer a:hover{color:#1d4ed8}
 </header>
 <main>
 <section class="hero">
-  <div class="hero-tag">📚 Discover Your Potential</div>
-  <h1>Explore Your <span>Learning Journey</span></h1>
-  <p>Discover courses, develop valuable skills and move confidently towards your academic and professional goals.</p>
-  <div class="hero-stats">
-    <div class="hero-stat-pill"><strong>12</strong><span>Curated Tracks</span></div>
-    <div class="hero-stat-pill"><strong>5</strong><span>Learning Pathways</span></div>
-    <div class="hero-stat-pill"><strong>100%</strong><span>Guided Support</span></div>
+  <div class="hero-bg-stage" id="heroBgStage" aria-hidden="true">
+    <div class="hero-bg-slide active"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCGyN0BciqQckxZNzRWk-fc8tacG9gt2hTfCaJL-lO-Eefx-nu2mdYrbgOAVs4Zw5yVrp0Il84t4LXwU_6N-cKca-Nw6KWot-hkTnLkLg5PHon2WzObepZ51pM10HnC9_CpR1ptwJIxCwKw_9jsgY6N2dHY5M59LibjsgOiYvrkbezy8DwsGfXFtCxMiZBtmBh50KJ8XGaESi5qJ7IQm95kBzqUs0Cqplx6MDLlhRxyD5YRBaUpgzOf" alt loading="eager" data-stitch-original-src="865d3eb22878d8b7===../../images/course_1_school.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAuSc-JMTZIvD6EbQ6jdDFJs1trbZSpX5AikqCxcSDBF2_3Wa2fqxT6C5Tf809TnfrD-ZPU6Sw7vXzc0oNuHR8c3UxuoVvvB_t5qJQGH28ZCkongQRKfn366Hr5gp9v7h7lMGZWUGQm-KEk3fHJD9U-UTVW8tcE6A6WF7QrhopHRsWKyfvLSbZPAWaqR3itGzUMxjOiZb-65gFV2Pnh9ibF6pLAhMCUrOwrrOKlyyq4jnmvyBMntQ" alt loading="eager" data-stitch-original-src="e7102045945e9eca===../../images/course_2_inter.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBWosoBICUpqAVlxm5vYIPxmZ8_Ke_WNYsEfpIQEDet-vHbr-kHPzvW_G6-mwmbvA8abyUoS9Ns4MogxZZwCo-koZrW6aalriDABrC_RLAyXZEdNGWclH0a3BqDgfSqrbjPsb9ggFAKZRB2A4LAy6AV-O70WIYyn0pVerpgQdi5W-NHdU-yn0dejhWDFGWcmlaW-gOxrpccsf11KR8Ly6c3MXvJ4kWU-1NTQht5V4_MfDxg_MIaQqQ_WQ" alt loading="eager" data-stitch-original-src="7d4ccf5e4aa50aad===../../images/course_3_scimath.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBvo0O5BV_sopwZbR0kSjl5wkUsyOHbyDXgyaybRZ2_uXp0spLSfwM3Toa7SRAMzywIH0Mhl0p6Ozz4cakAWJkqzAJ4QXGfQgfVl0w0N3Q4tZvCcKZTE06P3Crup-t1MqFBNB_38tYj5478dLhq3HKjAdUo4dCHJNOl70KMPAZoYQKywGd7GkfvFqGzgW46U_KI3QWu6nmg9XEqyt5__IHjw_UjzW2BKCtAj7g0DOe-DsS2q5j7tT7PBg" alt loading="eager" data-stitch-original-src="0986ce47308f1eef===../../images/course_4_engtech.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD66rrCpbTvpywsJu19jhSxWRndk9otwf33e1utiRyhVhrPbphyoOobTUTqkKRL35AmOupfcHkOMmO3UC70t61figfH-vbJBgc-EzLBpbbNKp0nCmDd0NhsxHlzZiBminSTjjNKsu6F33KlBFk7lqFPZFnLAFwhUBCe3liUJAyy65GqDoOiJxSACX2x8awdQy2XEQLK14TtzX0V8AlmJ_xUlfDXfRD6xY2fGEJUfDCfqxpi" alt loading="eager" data-stitch-original-src="8c05284c89aabe61===../../images/course_5_ug.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDShXV_PSVT8tByqrjeJOl3ASJ_DEGtsGm4PJQCq19fd6q4TwQckSNh3tynEK_fLpMHorXhZwhtfM6hUYuUJKlsq6AL5HnpBqQc9dlsss0dJ5c8jVi77CqIgShk9rx18y2aFQw26R91kUzvrHWB1FDv78SGWT7j8GZ2gvC7Ox1uSsKdxg6PGylzcP1ttc7ycW_TfABeRh2-l6hprN509bd-yp8ckbkmXBw-vs0y-n-CxCZX" alt loading="eager" data-stitch-original-src="081ee7756abd4a7d===../../images/course_6_pg.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrALN0ok9F9PPCWNCGOg5msppcB922Zv2wWirYHL7OMzkmoBmFm33lpu1ktZVLKB4wisqtLzH0nEiLRjQDL0eo9X-RC3IxWE1J4Az54pfNctHPm0LAAktBi36Sd61uuKNbagvNziH2GrIGJoQ4ksR6XZORuhHDScpgXVkfDMeZ5NM6CDaVI7kR6-5UnUACySrL0rplDMIVs8wp57WEaQ5R4spPhpZWbX5_WfUsjvkSRTJg_VkBlz-unVKzc" alt loading="eager" data-stitch-original-src="62a59dd86cbf23e3===../../images/course_7_compexam.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAjix2j109dq4DyYnadThrK--v2d9hIpWen2BbC316jebSC6flAWMp7YFaNPpDpqdWqCPQZva1bq4uIsIboygimdMWIXjF7V5OnmoEJci9kv_UwipTUUFuMlq-adHEDNQOtiHF2fnbjKvKw30_QsMRlByYd902M_0WZS3GqTEVuEZ5eqqVOivi_WF3qioBq5w8bGVs2Zugw9_SCluxZy_hlSkVF5Nk8y4dHHi019dxI23CF" alt loading="eager" data-stitch-original-src="5c2bb2183ac858ca===../../images/course_8_cs.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD9ddzhChZvaLFVLmlXkG6CLfRewWfQ-8EZgIGXiQBEvyMhrgLOXj9M3R3n6Odto6j1Q5rf27jQI6GMyaTq8MuF4uFpIctokgzYD-qaNTsmjv0STIGfY4kRpDWDRZP2WASDuX5F_TGHXEsAa-Fo2rJDJ33DCrUtJAKKQ2UHY8IAWPbyisjGjVNX28kARz-fVsV4arltcvyazsS3Lj_0gGXMOn_pffGUI_XYTxuaa_53geW2b8eagecCEma4" alt loading="eager" data-stitch-original-src="fd2b2899b14478a5===../../images/course_9_profskills.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCisvgMQtAs1tPShWw8YJt2IufJ0RkkAAFpCVXFtuLeL6A7ubpxNO7cQH_War6rmX6yxVWENjSv0FrFNW8zAFFEiEHq3wXmxIL2w1ehWwLPgWN_T9tomvJY024o7B2GESsotUk-WJJOqjse-c_hoGFwCzZpD_tW8LGhYTTTAhcK9FybmjGMM_v-E6dofVCi9YZrmo_ih3gH0cp9I35fNK7lyI4ZslJtsKU6UV8vNMePM3OjVIc" alt loading="eager" data-stitch-original-src="a57224732f517c12===../../images/course_10_ai.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCE8jEyXo23LdSb8B0oUnL8npnWmmVLdJwoNGmHSyTmv0w00BykGu5o4GXsIgvjFF07SRLPdfBayYTlCCIpz8ipzsNKQ7w4bwus1O48i0ezNwNaL85ArvdA3EifUgDKWq8_3ZorqX27mrD0dwSgYcjHQF5NUqKCfn4PsCjU9y0C2B-NE5ih7cOj9KcWBAVmB1WlEu-vJbN-kxyxjP5mCZqSh-wJqF343HTOwTTsnJMZ0LYpNsCRP9ofJ90g" alt loading="eager" data-stitch-original-src="b7a4ec2e9cf83839===../../images/course_11_personal.jpg"></div>
+    <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCIaGkw4c1PLZOYQOjgLx7xoUjUH7DwJfyYA8YoZgZ_dyS4jKfgmDZ0yxrWcTrn4ZIsDYlfnC3ubiyUiVnvM-oFJnN4mekwarCWth_6QWH_IR7RMz_X7j5o9PPPnGY3Xizhn5c2jRLf7Z5tYTJVAPu5iw40toO0cAiEiK2LAnu92K6kvk9HxM0AhGzsszbvfOtq5yMG7bu0EGEaroA67hktIDxyIbs8jPFXDKk8oYjmzfuA1BBI" alt loading="eager" data-stitch-original-src="ebefbdc0be965391===../../images/course_12_lang.jpg"></div>
+  </div>
+  <div class="hero-bg-veil" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">📚 Discover Your Potential</div>
+    <h1>Explore Your <span>Learning Journey</span></h1>
+    <p>Discover courses, develop valuable skills and move confidently towards your academic and professional goals.</p>
+    <div class="hero-stats">
+      <div class="hero-stat-pill"><strong>12</strong><span>Curated Tracks</span></div>
+      <div class="hero-stat-pill"><strong>5</strong><span>Learning Pathways</span></div>
+      <div class="hero-stat-pill"><strong>100%</strong><span>Guided Support</span></div>
+    </div>
   </div>
 </section>
 <section class="section">
@@ -679,7 +738,7 @@ footer a:hover{color:#1d4ed8}
     </div>
     <div class="card no-glh-theme" data-category="higher">
       <div class="card-media">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqcOqQ-RHLRfDcCGiYmZd1ZephcuLJiOdI_jkeAV5gJkLrGOSPDBJWRA1Akc5lkRuCBXLp3eYU6GvfhJCuQlcMmbJPbSRGZoA0UVpV4GYRlASwByndR4DFqwuLiLTEXMON8Qt0mm5Ie6cia1YAS1rwrXf-TFsUNN_J4ECsBxgXEv-uSwN4670HAdf0mLm72_j2G7qw4p7rxrTUaYW_nly3bCkxGOpQ6cSGY2nt48qyP9_LbbQpISQJMg" alt="Science &amp; Mathematics" loading="eager" data-stitch-original-src="d30b2ea16248671f===../../images/course_3_scimath.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWosoBICUpqAVlxm5vYIPxmZ8_Ke_WNYsEfpIQEDet-vHbr-kHPzvW_G6-mwmbvA8abyUoS9Ns4MogxZZwCo-koZrW6aalriDABrC_RLAyXZEdNGWclH0a3BqDgfSqrbjPsb9ggFAKZRB2A4LAy6AV-O70WIYyn0pVerpgQdi5W-NHdU-yn0dejhWDFGWcmlaW-gOxrpccsf11KR8Ly6c3MXvJ4kWU-1NTQht5V4_MfDxg_MIaQqQ_WQ" alt="Science &amp; Mathematics" loading="eager" data-stitch-original-src="7d4ccf5e4aa50aad===../../images/course_3_scimath.jpg">
         <span class="card-cat-badge">Higher Ed</span>
       </div>
       <div class="card-content">
@@ -763,7 +822,7 @@ footer a:hover{color:#1d4ed8}
     </div>
     <div class="card no-glh-theme" data-category="skills">
       <div class="card-media">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQssxStFfHz_Nwp5EPgB4_GsUIMi593438CQVVHyvUBvLCLOOUlXM5-mvbkmVOfTzEguS91gwKszToCHN3FxEwteWgVgTC5m_4SSY9avic5K1WX9E3i0xkaC4QmFp7Kyhd2gGXVXyCwmjNip596coyOnQY23DFRO7Tz8kLqYORT0ImFY3ALJ4N_SPct5lMj9zBXpM2nmIJdWhtNTUpa2ZjnGSIjWps4tgIaVMstbg6MGSn63XIqhrr-66f" alt="Professional Skills" loading="eager" data-stitch-original-src="c7fff17e61774a8d===../../images/course_9_profskills.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9ddzhChZvaLFVLmlXkG6CLfRewWfQ-8EZgIGXiQBEvyMhrgLOXj9M3R3n6Odto6j1Q5rf27jQI6GMyaTq8MuF4uFpIctokgzYD-qaNTsmjv0STIGfY4kRpDWDRZP2WASDuX5F_TGHXEsAa-Fo2rJDJ33DCrUtJAKKQ2UHY8IAWPbyisjGjVNX28kARz-fVsV4arltcvyazsS3Lj_0gGXMOn_pffGUI_XYTxuaa_53geW2b8eagecCEma4" alt="Professional Skills" loading="eager" data-stitch-original-src="fd2b2899b14478a5===../../images/course_9_profskills.jpg">
         <span class="card-cat-badge">Skills</span>
       </div>
       <div class="card-content">
@@ -1379,6 +1438,28 @@ body video {
 })();
 </script>
 <!-- END GLOBAL LEARNING HUB RANDOM 3D THEME -->
+<script>
+(function initHeroCourseTransition() {
+  const stage = document.getElementById("heroBgStage");
+  if (!stage) return;
+  const slides = Array.from(stage.querySelectorAll(".hero-bg-slide"));
+  if (slides.length < 2) return;
+  let current = 0;
+  setInterval(function () {
+    const prev = current;
+    current = (current + 1) % slides.length;
+    slides.forEach(function (slide, idx) {
+      if (idx !== prev && idx !== current) {
+        slide.classList.remove("active", "is-exiting");
+      }
+    });
+    slides[prev].classList.remove("active");
+    slides[prev].classList.add("is-exiting");
+    slides[current].classList.remove("is-exiting");
+    slides[current].classList.add("active");
+  }, 3200);
+})();
+</script>
 
 
 </body></html>
