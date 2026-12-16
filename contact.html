@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Contact Global Learning Hub for courses, tutoring, examinations and teaching opportunities.">
 <title>Contact Us | Global Learning Hub</title>
-<style data-stitch-css-vh="55b8fa5d8c57561a===
+<style data-stitch-css-vh="ddc61f1821632096===
 :root{
   --navy:#101b50;
   --blue:#1769e8;
@@ -36,17 +36,23 @@ body{
   z-index:-2;
   overflow:hidden;
   pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   perspective:1400px;
   -webkit-perspective:1400px;
   background:linear-gradient(135deg,#f8fbff,#eef2ff);
 }
 .glh-video-bg{
-  width:100%;
-  height:100%;
-  object-fit:cover;
+  width:min(46vw,340px);
+  height:auto;
+  max-height:48vh;
+  object-fit:contain;
   object-position:center;
+  border-radius:24px;
   display:block;
-  opacity:0.92;
+  opacity:0.98;
+  box-shadow:0 16px 40px rgba(23,37,84,0.16);
   backface-visibility:visible;
   -webkit-backface-visibility:visible;
   transform-style:preserve-3d;
@@ -54,19 +60,33 @@ body{
   animation:glhBgVideoFlip 10s ease-in-out infinite;
 }
 @keyframes glhBgVideoFlip{
-  0%{transform:perspective(1400px) rotateY(0deg) scale(1)}
-  20%{transform:perspective(1400px) rotateY(0deg) scale(1.04)}
-  45%{transform:perspective(1400px) rotateY(180deg) scale(1.08)}
-  70%{transform:perspective(1400px) rotateY(180deg) scale(1.04)}
-  95%{transform:perspective(1400px) rotateY(360deg) scale(1)}
-  100%{transform:perspective(1400px) rotateY(360deg) scale(1)}
+  0%{transform:perspective(1400px) rotateY(0deg) scale(0.96)}
+  20%{transform:perspective(1400px) rotateY(0deg) scale(1.03)}
+  45%{transform:perspective(1400px) rotateY(180deg) scale(1.06)}
+  70%{transform:perspective(1400px) rotateY(180deg) scale(1.03)}
+  95%{transform:perspective(1400px) rotateY(360deg) scale(0.96)}
+  100%{transform:perspective(1400px) rotateY(360deg) scale(0.96)}
 }
 .glh-video-veil{
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background:rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.06);
+}
+.glh-sound-btn{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:1200;
+  padding:9px 15px;
+  border-radius:999px !important;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.2px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 }
 header{
   background:linear-gradient(110deg,rgba(16,27,80,0.92),rgba(76,43,182,0.90),rgba(14,116,144,0.90));
@@ -329,30 +349,30 @@ footer{
     justify-content:center;
   }
   .glh-video-bg{
-    width:min(74vw,270px);
+    width:min(48vw,175px);
     height:auto;
-    max-height:55vh;
+    max-height:34vh;
     object-fit:contain;
-    border-radius:24px;
-    opacity:0.96;
+    border-radius:18px;
+    opacity:0.98;
     animation:glhBgVideoFlipMobile 9s ease-in-out infinite;
   }
   .glh-video-veil{
-    background:rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.04);
   }
   .hero{
-    background:linear-gradient(120deg,rgba(233,237,255,0.58),rgba(228,248,255,0.58));
-    backdrop-filter:blur(3px);
-    -webkit-backdrop-filter:blur(3px);
+    background:linear-gradient(120deg,rgba(233,237,255,0.56),rgba(228,248,255,0.56));
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
   }
   .panel,.glh-random-panel{
-    backdrop-filter:blur(3px) !important;
-    -webkit-backdrop-filter:blur(3px) !important;
+    backdrop-filter:blur(2px) !important;
+    -webkit-backdrop-filter:blur(2px) !important;
   }
   .info{
-    background:rgba(255,255,255,0.62);
-    backdrop-filter:blur(3px);
-    -webkit-backdrop-filter:blur(3px);
+    background:rgba(255,255,255,0.60);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
   }
 }
 @keyframes glhBgVideoFlipMobile{
@@ -407,17 +427,23 @@ body{
   z-index:-2;
   overflow:hidden;
   pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   perspective:1400px;
   -webkit-perspective:1400px;
   background:linear-gradient(135deg,#f8fbff,#eef2ff);
 }
 .glh-video-bg{
-  width:100%;
-  height:100%;
-  object-fit:cover;
+  width:min(46vw,340px);
+  height:auto;
+  max-height:491px;
+  object-fit:contain;
   object-position:center;
+  border-radius:24px;
   display:block;
-  opacity:0.92;
+  opacity:0.98;
+  box-shadow:0 16px 40px rgba(23,37,84,0.16);
   backface-visibility:visible;
   -webkit-backface-visibility:visible;
   transform-style:preserve-3d;
@@ -425,19 +451,33 @@ body{
   animation:glhBgVideoFlip 10s ease-in-out infinite;
 }
 @keyframes glhBgVideoFlip{
-  0%{transform:perspective(1400px) rotateY(0deg) scale(1)}
-  20%{transform:perspective(1400px) rotateY(0deg) scale(1.04)}
-  45%{transform:perspective(1400px) rotateY(180deg) scale(1.08)}
-  70%{transform:perspective(1400px) rotateY(180deg) scale(1.04)}
-  95%{transform:perspective(1400px) rotateY(360deg) scale(1)}
-  100%{transform:perspective(1400px) rotateY(360deg) scale(1)}
+  0%{transform:perspective(1400px) rotateY(0deg) scale(0.96)}
+  20%{transform:perspective(1400px) rotateY(0deg) scale(1.03)}
+  45%{transform:perspective(1400px) rotateY(180deg) scale(1.06)}
+  70%{transform:perspective(1400px) rotateY(180deg) scale(1.03)}
+  95%{transform:perspective(1400px) rotateY(360deg) scale(0.96)}
+  100%{transform:perspective(1400px) rotateY(360deg) scale(0.96)}
 }
 .glh-video-veil{
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background:rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.06);
+}
+.glh-sound-btn{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:1200;
+  padding:9px 15px;
+  border-radius:999px !important;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.2px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 }
 header{
   background:linear-gradient(110deg,rgba(16,27,80,0.92),rgba(76,43,182,0.90),rgba(14,116,144,0.90));
@@ -700,30 +740,30 @@ footer{
     justify-content:center;
   }
   .glh-video-bg{
-    width:min(74vw,270px);
+    width:min(48vw,175px);
     height:auto;
-    max-height:563px;
+    max-height:348px;
     object-fit:contain;
-    border-radius:24px;
-    opacity:0.96;
+    border-radius:18px;
+    opacity:0.98;
     animation:glhBgVideoFlipMobile 9s ease-in-out infinite;
   }
   .glh-video-veil{
-    background:rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.04);
   }
   .hero{
-    background:linear-gradient(120deg,rgba(233,237,255,0.58),rgba(228,248,255,0.58));
-    backdrop-filter:blur(3px);
-    -webkit-backdrop-filter:blur(3px);
+    background:linear-gradient(120deg,rgba(233,237,255,0.56),rgba(228,248,255,0.56));
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
   }
   .panel,.glh-random-panel{
-    backdrop-filter:blur(3px) !important;
-    -webkit-backdrop-filter:blur(3px) !important;
+    backdrop-filter:blur(2px) !important;
+    -webkit-backdrop-filter:blur(2px) !important;
   }
   .info{
-    background:rgba(255,255,255,0.62);
-    backdrop-filter:blur(3px);
-    -webkit-backdrop-filter:blur(3px);
+    background:rgba(255,255,255,0.60);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
   }
 }
 @keyframes glhBgVideoFlipMobile{
@@ -750,11 +790,12 @@ footer{
 <body>
 <!-- ENTIRE PAGE TRANSPARENT 3D FLIPPING VIDEO BACKGROUND -->
 <div class="glh-video-bg-wrap" aria-hidden="true">
-  <video class="glh-video-bg" autoplay loop muted playsinline preload="auto" poster="https://lh3.googleusercontent.com/aida/ALJJyrCI8u8zBJOLAWXu9B-GutbtZ0ItjG3fUsWfOUI4N-ZLZ3URawp54lmmaap0TLtsqzMFUPDfC6AlacM3eGhY5RYdRp-2uOJrxIUUBzEdtYUmmie8qDwQ_bzJtinvbL1iOr20VVpXs00rqoHibKf0lktzBxSz3MTIREFB3NyfFMOKOEjKQdtIvU7YykXlYVA3xh2RIDKv7par79uYlWccGOuA4BxiKPXbxXY0zvEOKlA-VcWvjxTp1qhhng" data-stitch-original-poster="e8d1c896fe0ac341===../../uploads/971356208_1797424750230741-jpg-534054.jpg">
+  <video id="glhBgVideo" class="glh-video-bg" autoplay loop muted playsinline preload="auto" poster="https://lh3.googleusercontent.com/aida/ALJJyrCI8u8zBJOLAWXu9B-GutbtZ0ItjG3fUsWfOUI4N-ZLZ3URawp54lmmaap0TLtsqzMFUPDfC6AlacM3eGhY5RYdRp-2uOJrxIUUBzEdtYUmmie8qDwQ_bzJtinvbL1iOr20VVpXs00rqoHibKf0lktzBxSz3MTIREFB3NyfFMOKOEjKQdtIvU7YykXlYVA3xh2RIDKv7par79uYlWccGOuA4BxiKPXbxXY0zvEOKlA-VcWvjxTp1qhhng" data-stitch-original-poster="e8d1c896fe0ac341===../../uploads/971356208_1797424750230741-jpg-534054.jpg">
     <source src="../../uploads/22595427_1797425422024380-42fc1e.mp4" type="video/mp4">
   </video>
 </div>
 <div class="glh-video-veil" aria-hidden="true"></div>
+<button type="button" id="glhSoundBtn" class="glh-sound-btn" aria-label="Toggle background video sound">Sound: Off</button>
 
 <header>
   <h1>Global Learning Hub</h1>
@@ -917,6 +958,48 @@ contactForm.addEventListener("submit", async function(event){
     submitButton.textContent = "Send Your Enquiry";
   }
 });
+(function(){
+  const video = document.getElementById("glhBgVideo");
+  const soundBtn = document.getElementById("glhSoundBtn");
+  if(!video || !soundBtn) return;
+  function syncLabel(){
+    soundBtn.textContent = video.muted ? "Sound: Off" : "Sound: On";
+  }
+  function enableSound(){
+    video.muted = false;
+    video.volume = 1;
+    const p = video.play();
+    if(p && typeof p.catch === "function"){
+      p.catch(function(){});
+    }
+    syncLabel();
+  }
+  // Try unmuted play if browser permits; otherwise unlock on first user interaction
+  video.muted = false;
+  video.play().then(function(){
+    syncLabel();
+  }).catch(function(){
+    video.muted = true;
+    video.play().catch(function(){});
+    syncLabel();
+    function unlock(){
+      enableSound();
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("keydown", unlock);
+    }
+    document.addEventListener("pointerdown", unlock, { once: true });
+    document.addEventListener("keydown", unlock, { once: true });
+  });
+  soundBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(video.muted){
+      enableSound();
+    }else{
+      video.muted = true;
+      syncLabel();
+    }
+  });
+})();
 </script>
 
 <!-- =====================================================
