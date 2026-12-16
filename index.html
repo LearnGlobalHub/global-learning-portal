@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#172554">
 <title>Global Learning Hub | Learn Without Limits</title>
 <script src="./global.js" defer></script>
-<style data-stitch-css-vh="2ee70d51c1c188fe===
+<style data-stitch-css-vh="d5ee693c933f3092===
 :root{
   --ink:#172033;--muted:#475569;--blue:#2563eb;
   --purple:#7c3aed;--pink:#db2777;--cyan:#0891b2;
@@ -396,9 +396,9 @@ header{
   .student-flip-caption{font-size:10.5px}
 }
 .student-flip-shell{position:relative}
-.student-flip-expand{
-  position:absolute;top:14px;right:14px;z-index:6;
-  width:32px;height:32px;border-radius:50%;
+body button.student-flip-expand{
+  position:absolute;top:14px;right:14px;z-index:10;
+  width:32px;height:32px;border-radius:50%!important;
   display:inline-flex;align-items:center;justify-content:center;
   background:#ffffff!important;color:#172554!important;
   border:1.5px solid #c7d2fe!important;
@@ -406,9 +406,11 @@ header{
   font-size:14px;font-weight:900;line-height:1;padding:0!important;
   touch-action:manipulation;
 }
-.student-flip-expand:hover{background:#ffffff!important;transform:scale(1.08)!important}
+body button.student-flip-expand:hover{background:#ffffff!important;transform:scale(1.08)!important}
 .stat-thumb,.opportunity-thumb,.learning-thumb,.gallery-glimpse-card img,.home-media-display img{
+  position:relative;z-index:2;
   cursor:zoom-in;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 /* IMAGE LIGHTBOX MODAL */
 .glh-lightbox[hidden]{display:none!important}
@@ -423,9 +425,9 @@ header{
   position:relative;max-width:94vw;max-height:90vh;
   display:flex;flex-direction:column;align-items:center;gap:12px;
 }
-.glh-lightbox-close{
+body button.glh-lightbox-close{
   position:absolute;top:-14px;right:-14px;z-index:2;
-  width:38px;height:38px;border-radius:50%;
+  width:38px;height:38px;border-radius:50%!important;
   display:inline-flex;align-items:center;justify-content:center;
   background:#ffffff!important;color:#172554!important;
   border:2px solid #c7d2fe!important;
@@ -657,12 +659,14 @@ footer{
   .tilt-panel{transform-style:flat;will-change:auto;backface-visibility:visible;transform:none}
   .depth-content{transform:none}
   .small-3d{transform-style:flat}
-  .stat-thumb img,.opportunity-thumb img,.learning-thumb img,.gallery-glimpse-card img,.home-media-display img{position:relative;z-index:1;opacity:1;visibility:visible}
+  .stat-thumb,.opportunity-thumb,.learning-thumb{position:relative;z-index:2;opacity:1;visibility:visible}
+  .stat-thumb img,.opportunity-thumb img,.learning-thumb img,.gallery-glimpse-card img,.home-media-display img{position:relative;z-index:2;display:block;width:100%;height:100%;opacity:1!important;visibility:visible!important}
   .hero{padding:200px 0 55px}
   .hero-grid{grid-template-columns:1fr;gap:24px}
-  .hero-bg-marquee::after{background:linear-gradient(180deg,rgba(239,246,255,.05) 0%,rgba(239,246,255,.10) 180px,rgba(245,243,255,.52) 260px,rgba(253,242,248,.76) 100%)}
-  .hero-bg-slide{will-change:auto}
-  .hero-bg-slide.active{opacity:1}
+  .hero-bg-marquee::after{background:linear-gradient(180deg,rgba(239,246,255,0) 0%,rgba(239,246,255,0) 185px,rgba(245,243,255,.45) 260px,rgba(253,242,248,.76) 100%)}
+  .hero-bg-slide{will-change:opacity;transform:none!important;transition:opacity .85s ease}
+  .hero-bg-slide.active{opacity:1;visibility:visible;transform:none!important;z-index:2}
+  .hero-bg-slide.exit{opacity:0;visibility:visible;transform:none!important;z-index:1}
   .hero-content{background:rgba(255,255,255,.86);padding:20px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(23,37,84,.10)}
   .opportunity-grid{grid-template-columns:repeat(2,1fr)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -1106,9 +1110,9 @@ header{
   .student-flip-caption{font-size:10.5px}
 }
 .student-flip-shell{position:relative}
-.student-flip-expand{
-  position:absolute;top:14px;right:14px;z-index:6;
-  width:32px;height:32px;border-radius:50%;
+body button.student-flip-expand{
+  position:absolute;top:14px;right:14px;z-index:10;
+  width:32px;height:32px;border-radius:50%!important;
   display:inline-flex;align-items:center;justify-content:center;
   background:#ffffff!important;color:#172554!important;
   border:1.5px solid #c7d2fe!important;
@@ -1116,9 +1120,11 @@ header{
   font-size:14px;font-weight:900;line-height:1;padding:0!important;
   touch-action:manipulation;
 }
-.student-flip-expand:hover{background:#ffffff!important;transform:scale(1.08)!important}
+body button.student-flip-expand:hover{background:#ffffff!important;transform:scale(1.08)!important}
 .stat-thumb,.opportunity-thumb,.learning-thumb,.gallery-glimpse-card img,.home-media-display img{
+  position:relative;z-index:2;
   cursor:zoom-in;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 /* IMAGE LIGHTBOX MODAL */
 .glh-lightbox[hidden]{display:none!important}
@@ -1133,9 +1139,9 @@ header{
   position:relative;max-width:94vw;max-height:921px;
   display:flex;flex-direction:column;align-items:center;gap:12px;
 }
-.glh-lightbox-close{
+body button.glh-lightbox-close{
   position:absolute;top:-14px;right:-14px;z-index:2;
-  width:38px;height:38px;border-radius:50%;
+  width:38px;height:38px;border-radius:50%!important;
   display:inline-flex;align-items:center;justify-content:center;
   background:#ffffff!important;color:#172554!important;
   border:2px solid #c7d2fe!important;
@@ -1367,12 +1373,14 @@ footer{
   .tilt-panel{transform-style:flat;will-change:auto;backface-visibility:visible;transform:none}
   .depth-content{transform:none}
   .small-3d{transform-style:flat}
-  .stat-thumb img,.opportunity-thumb img,.learning-thumb img,.gallery-glimpse-card img,.home-media-display img{position:relative;z-index:1;opacity:1;visibility:visible}
+  .stat-thumb,.opportunity-thumb,.learning-thumb{position:relative;z-index:2;opacity:1;visibility:visible}
+  .stat-thumb img,.opportunity-thumb img,.learning-thumb img,.gallery-glimpse-card img,.home-media-display img{position:relative;z-index:2;display:block;width:100%;height:100%;opacity:1!important;visibility:visible!important}
   .hero{padding:200px 0 55px}
   .hero-grid{grid-template-columns:1fr;gap:24px}
-  .hero-bg-marquee::after{background:linear-gradient(180deg,rgba(239,246,255,.05) 0%,rgba(239,246,255,.10) 180px,rgba(245,243,255,.52) 260px,rgba(253,242,248,.76) 100%)}
-  .hero-bg-slide{will-change:auto}
-  .hero-bg-slide.active{opacity:1}
+  .hero-bg-marquee::after{background:linear-gradient(180deg,rgba(239,246,255,0) 0%,rgba(239,246,255,0) 185px,rgba(245,243,255,.45) 260px,rgba(253,242,248,.76) 100%)}
+  .hero-bg-slide{will-change:opacity;transform:none!important;transition:opacity .85s ease}
+  .hero-bg-slide.active{opacity:1;visibility:visible;transform:none!important;z-index:2}
+  .hero-bg-slide.exit{opacity:0;visibility:visible;transform:none!important;z-index:1}
   .hero-content{background:rgba(255,255,255,.86);padding:20px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(23,37,84,.10)}
   .opportunity-grid{grid-template-columns:repeat(2,1fr)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -1522,7 +1530,7 @@ footer{
   <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD6EO8jAAqLKAkgcmlesAYf3NmdAETRB2fuDCTsb-JdwBD1eWZGFqnB_BnmNCGCjM6-nQPLtS2c3WSfRll0EE1xXzQWgP08KsjEJ7SigfVkg1gp-Qj4E8yHHaS0yTpx2-Bj1j_gTeKp2Y777TsL5ZTDtj9HmidxH2qYAe1oV_sJ-Qh2myg7AJ8WzCZV4eURbEnLxQ6xB9j0IadPXLeFoxy8mBSV5kXiE4iH5LSHF5k2yfGkyeinCQ" alt data-stitch-original-src="5c5d9f2faa3d036f===../../images/glh_hero_new_4.jpg"></div>
   <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCW3yXL-rqXiQjxH5RMmkPMTBPO05Y9zG1Vi88ZfKZIGTN_RKIWFc7g30eFIMZVZ3QkQNimm72TFmLQv6f1YtcLjAaYq0XNENHtq8Wz4KIPukyxo9kg5tAVyhMR7BkzdSW9coYQpAPsxlifD-weJKGdxUVBOXBRr0k7DRK0EkdpOqAKbjcsMaaxnd82U8-wyTmhbcqJsL3Wgw-Wlu3Oj_SFGL_2RbghW109hA-3CODUnIPIh5lH" alt data-stitch-original-src="e675a00c23ea0cc3===../../images/glh_hero_new_5.jpg"></div>
   <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDh795As0sOzu0jybW6MKA6CELuvsCAqux_CKxwW5tTLAMx8_Mxc8jaPiWCxhB4lXrKQ2pXl-o3QjDdq1LNk8JTuFyiVL-1V836nPCCjVyX1vUIHLJyT0_muiwMYaIj2GOcDFRl7-skWJbpYudCbjD2qb1TctHTszrW1OXFMYSrJak7F2LiOUy0btvk0CQg0-k_BVkitAeNU-dcfrKWdL0fBTbEWeM7vYv_eHoW-NKwLKXjMt3Zkw" alt data-stitch-original-src="53373d5ed0ca38ce===../../images/glh_hero_new_6.jpg"></div>
-  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAqzMeChT86w8vdRYOO9PnZ6cn48PUl5OZ9k1qJY3XVtFZ74fSXqAz4eS2oDQUacU0sekq3DOaK2W8do680hzER0BxM-ZcESe9nDPLi1AGC56bgUe_2tAE0-beazIc8grXM65OBF5N6HCbV9IfPqd2uml17Fi3HudKVQ4OtuUnlxMbUIED4bJuMLfKAtk0ywpyRHiSmZgqpqV0chwfG-5Uv1167LmM7Ee6-9BW-Ou_jRU7-dr48" alt data-stitch-original-src="96b7648326e40e34===../../images/glh_hero_new_7.jpg"></div>
+  <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAHDvmvcUC8gI9V0Yi6DlDQZUIWyIcQcsK2_Ubynoh5Hx9lH2mCUTJua-rO85hvvlc6CTMbf-Gm5Q-1ZhzyN6S_xcwXvPlZNIpoO4_NvdFlHfp7P5X6UTrvAY8HnZsw-YRk3b-MAZHFys9wYhLg371X9GvAdmq3TSmhmtsM0w1n1K9Po47n0SbPTBtwVMW8h64CdvvRKSwxSmQPGg2f_soWSiv9HTl1_yRefwSs7dAK8BjR1m-l" alt data-stitch-original-src="00691a2de83eca9b===../../images/glh_hero_new_7.jpg"></div>
   <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAWfuPgmTb7uaSmacFvgn99Kx8Okx2PQ4Y4YGQxDvA1EKjYku8hWleX-NdKiHkWiwDFNTyCaY8d-UaVIhIBPLlCG7sW6OAF3BqnnHEvATw2Qs2jsuIIVpjqem_tYS8dk1DmVM1DxqFitVuYrr8uln8wapGZ9rLJxXzep8wzb-HK9j92a6bMitOly-IY3sY7XKUUgiGivTF4r0rliCTmJM3KQBFGeF3uchzganMcIiEjOuC6b2NfOQ" alt data-stitch-original-src="00c95084f07ad479===../../images/glh_hero_new_8.jpg"></div>
   <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCQgnVBkoDuyDeElivKE3oPJs0VZnX4mC4LDYXpJzoOKosrloApUFAvPWWlLELOodiRZzvREmo94b3g4igDMsZU_mmHs9OVd6Vk77SuDZaMJuAlpsq-JxJGsoBjb7rrrGfK4hmlrNCZqCd0vvHtIJ60E7eXd3sXHjjx9hukTGWF7-IQKLsMspcZngduWNgdrUcrSAXn3oTF3tLtZO5z9xhPn7q_f1_lqtczlmBC28GkILvG57OO" alt data-stitch-original-src="e8652d9c8deb3723===../../images/glh_hero_new_9.jpg"></div>
   <div class="hero-bg-slide"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCSg1IWc8oTjzk_SZq9rovU35uVTJWJLlHoNpkpohrc_NnBfyDgRl4oirZlSbADZ0XRI95F7xQnRwN4ZD8JqZGisSxK6iqjcSscuBw9bE54YZOughXoUQTC0D40sXMW1qCwkReF5NYxpjLloAzK9Ge-TaAykBYaQNix-vYLWZH57d2Wrlvrebcr1NJEjpmctLXXUkaIYWlBhV_u92e8VK7eQslWFsVgxmMPkTKDcSPKQfjcIFW3P08a" alt data-stitch-original-src="381204ebd786641f===../../images/glh_hero_new_10.jpg"></div>
@@ -1535,11 +1543,16 @@ footer{
 <script>(function(){
   var slides=document.querySelectorAll("#heroBgMarquee .hero-bg-slide");
   if(!slides.length)return;
-  var idx=0,lastScrollStep=0;
+  var idx=0,lastScrollStep=0,lastSwitch=0;
   function go(next){
+    var now=Date.now();
     var prev=idx;
     idx=(next+slides.length)%slides.length;
     if(prev===idx)return;
+    lastSwitch=now;
+    slides.forEach(function(s,i){
+      if(i!==prev&&i!==idx)s.classList.remove("active","exit");
+    });
     slides[prev].classList.remove("active");
     slides[prev].classList.add("exit");
     slides[idx].classList.remove("exit");
@@ -1549,7 +1562,10 @@ footer{
   setInterval(function(){go(idx+1);},3000);
   window.addEventListener("scroll",function(){
     var step=Math.floor(window.scrollY/180);
-    if(step!==lastScrollStep){lastScrollStep=step;go(idx+1);}
+    if(step!==lastScrollStep&&Date.now()-lastSwitch>900){
+      lastScrollStep=step;
+      go(idx+1);
+    }
   },{passive:true});
 })();</script>
 <div class="container hero-grid">
@@ -1606,7 +1622,7 @@ footer{
     <div class="stat-card tilt-panel"><div class="depth-content"><div class="stat-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBR3QIdqzDwyx1i-F43ycZHthLJlKLdPHG_DcaCOwnAbm5e1qOMVwGqvW8t7nUTu79Strf6tfsnGR2_YrF-dhJWf-v5XnEmsnJ6YznOOcvFy3ZaVYbvRhlTRIMKflt7e3YtQuGl4-C0_a7IT_OVXcHSVpFhzmYEfcVJObPvz2Svbx-mwDzbDjoKHbQls-DG9SMV1RdwIDXLQvrx5QmnhYyw898kOfAIq-bSy6ljnUO4kZunP4Fdt0hg" alt="Academic Courses" data-stitch-original-src="470b9c849c560181===../../images/glh_opp_courses.jpg"></div><p>Academic Courses</p></div></div>
     <div class="stat-card tilt-panel"><div class="depth-content"><div class="stat-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCgpIQdxIYGjcmF-Y_mPonthdxfHBtn0qTxpJ9Wkq8zCfm12QcfOaKKNq69uMjjOO0Jfv8ZpW3h-fvq9V0CMqvoBbEeaWf5LJ_-1qyPYPYuhUHhPxGIN3aIxKnTKQMTkollL3rwD7wz9TXd48A7XfSJJumrQLGqmvTxRhkmRUUYqFndIpCo07mRGQGmAH5irWh9rrDJSokytBZ-1Bd3oyjwEzAQHm39bwVbIxGAiCfDEMi_9cfqtg" alt="Online Learning" data-stitch-original-src="c5c7091ee399f290===../../images/glh_opp_online.jpg"></div><p>Online Learning</p></div></div>
     <div class="stat-card tilt-panel"><div class="depth-content"><div class="stat-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD7hPpz6Y-kQpvjuG6E5wqL5npQr5hyKARuUxDfRhXPiq0IOhljde2XV4bsYKtDEbVJUdmTkNPr7HjVPbc-0Hgjit568znf_LslmfBEtF5xuN2mE14NaAxPwgS3R2XB7OtbOlZ-chrAXADRYtzNZiq1yLjhmDmXBTflFbLXGP8ZMERZ17rrIaTatkm3a2cGJmS8lMwTZPkVsj5w7hSufXbkbhxA_4HT3wjD17sOhyla4H5nyboArQ" alt="Learning Guidance" data-stitch-original-src="6921e1f7c51b4344===../../images/glh_opp_tutors.jpg"></div><p>Learning Guidance</p></div></div>
-    <div class="stat-card tilt-panel"><div class="depth-content"><div class="stat-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCmfLG9zxXTFA4bLm4Vdje21yp7Au30G0URcI2wDqiv32sANdXk0HP6CTJy0UP4Ug_dLdHlW6inSt9dYYkGB7lCShRWfE6MH5gvXPMomK_5TCo7A9pIQKKWRUHTPUeTBT1bgB4-bqzRJgvG_PTkbThzTBP2Wn9W33iORq2TlHUJsz369jqEou9xPXJvrn3_V7ocd3UZINnPMt9_dMmqGBKIn-HdMO3EV6mHfNxwBvhVYwKoiH4" alt="Skill Development" data-stitch-original-src="c01063a8f5533190===../../images/glh_skill_dev.jpg"></div><p>Skill Development</p></div></div>
+    <div class="stat-card tilt-panel"><div class="depth-content"><div class="stat-thumb"><img src="https://lh3.googleusercontent.com/aida/ALJJyrArMXEoY7rfZqbY3YYeaFnxYNncm4dGaQyxIcdbcSQD8O0NaQgv1QRbj08rPCiYDruiNop_gz62M69zSC5LWcArrmOSf-v59eAgiPxDuqIBwQdMOJIyEDvFdjxpF0VL1atfrva6tufSWpXQISEKj2rnzeEowCZZjduSIFxlahCvQzmddI8yoXlIGoinnU5lC2V4ASY9v7Ka2fdMLUONNM-qbARFITqxc2buJFRYHzcdeIJL0pk" alt="Skill Development" data-stitch-original-src="cd738be00e7a2629===../../images/glh_skill_dev.jpg"></div><p>Skill Development</p></div></div>
   </div>
 </div>
 </section>
@@ -1882,17 +1898,31 @@ footer{
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&!lightbox.hidden)closeLightbox();
   });
-  document.addEventListener("click",e=>{
-    const thumb=e.target.closest(".stat-thumb,.opportunity-thumb,.learning-thumb,.gallery-glimpse-card,.home-media-display");
-    if(!thumb)return;
+  function openThumb(thumb,e){
     const img=thumb.querySelector("img");
     if(!img||!img.getAttribute("src"))return;
-    e.preventDefault();
-    e.stopPropagation();
+    if(e){e.preventDefault();e.stopPropagation();}
     const card=thumb.closest(".stat-card,.opportunity-card,.learning-panel,.gallery-glimpse-card,.home-media-card");
     const heading=card?card.querySelector("h3,p,.gallery-glimpse-caption"):null;
     const caption=(heading&&heading.textContent.trim())||img.getAttribute("alt")||"";
-    openImage(img.src,caption);
+    openImage(img.currentSrc||img.src,caption);
+  }
+  document.querySelectorAll(".stat-thumb,.opportunity-thumb,.learning-thumb").forEach(thumb=>{
+    thumb.setAttribute("role","button");
+    thumb.setAttribute("tabindex","0");
+    if(!thumb.getAttribute("aria-label")){
+      const img=thumb.querySelector("img");
+      thumb.setAttribute("aria-label",(img&&img.getAttribute("alt")?img.getAttribute("alt")+" — ":"")+"Open image");
+    }
+    thumb.addEventListener("click",e=>openThumb(thumb,e));
+    thumb.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){openThumb(thumb,e);}
+    });
+  });
+  document.addEventListener("click",e=>{
+    const thumb=e.target.closest(".gallery-glimpse-card,.home-media-display");
+    if(!thumb)return;
+    openThumb(thumb,e);
   });
   document.querySelectorAll(".student-flip-card .student-flip-shell").forEach(shell=>{
     if(shell.querySelector(".student-flip-expand"))return;
@@ -1916,7 +1946,7 @@ footer{
   });
 })();
 </script>
-<script>
+<script data-stitch-original-script="470b9c849c560181===../../images/glh_opp_courses.jpg">
 "use strict";
 /* MOBILE MENU */
 const menuToggle=document.getElementById("menuToggle");
@@ -2390,6 +2420,15 @@ loadHomeMedia();
     const pre=new Image();
     pre.src=item.src;
   });
+  function attachFallback(img){
+    if(!img||img.dataset.fbBound)return;
+    img.dataset.fbBound="1";
+    img.addEventListener("error",function(){
+      if(img.dataset.fbTried)return;
+      img.dataset.fbTried="1";
+      img.src="https://lh3.googleusercontent.com/aida/ALJJyrBR3QIdqzDwyx1i-F43ycZHthLJlKLdPHG_DcaCOwnAbm5e1qOMVwGqvW8t7nUTu79Strf6tfsnGR2_YrF-dhJWf-v5XnEmsnJ6YznOOcvFy3ZaVYbvRhlTRIMKflt7e3YtQuGl4-C0_a7IT_OVXcHSVpFhzmYEfcVJObPvz2Svbx-mwDzbDjoKHbQls-DG9SMV1RdwIDXLQvrx5QmnhYyw898kOfAIq-bSy6ljnUO4kZunP4Fdt0hg";
+    });
+  }
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cards=document.querySelectorAll("#studentFlipGrid .student-flip-card");
   cards.forEach((card,idx)=>{
