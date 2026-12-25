@@ -2776,5 +2776,64 @@ if(document.readyState==="loading"){
 }
 </style>
 
+<style>
+#glhThemeToggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 13px;
+  border-radius:12px!important;
+  background:linear-gradient(135deg,#fbbf24,#f97316)!important;
+  color:#172033!important;
+  border:1px solid white!important;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+  cursor:pointer;
+}
 
+body[data-glh-theme="night"] {
+  background:#0f172a!important;
+  color:#e2e8f0!important;
+}
+
+body[data-glh-theme="night"] header {
+  background:linear-gradient(110deg,#172554,#312e81,#4c1d95)!important;
+  border-color:#334155!important;
+}
+
+body[data-glh-theme="night"] .nav-links a,
+body[data-glh-theme="night"] .logo-title {
+  color:#ffffff!important;
+}
+
+body[data-glh-theme="night"] .hero {
+  background:linear-gradient(135deg,#172554,#312e81,#1e293b)!important;
+}
+
+body[data-glh-theme="night"] .hero-content,
+body[data-glh-theme="night"] .hero-card {
+  background:linear-gradient(135deg,#1e293b,#312e81)!important;
+  color:#ffffff!important;
+}
+
+body[data-glh-theme="night"] .hero-content h1,
+body[data-glh-theme="night"] .hero-content p,
+body[data-glh-theme="night"] .hero-card h3 {
+  color:#ffffff!important;
+}
+
+body[data-glh-theme="night"] #glhThemeToggle {
+  background:linear-gradient(135deg,#64748b,#334155)!important;
+  color:#ffffff!important;
+}
+
+@media(max-width:560px) {
+  #glhThemeToggle {
+    width:100%;
+    margin-top:5px;
+  }
+}
+</style>
 </body></html>
