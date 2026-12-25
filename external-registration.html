@@ -752,19 +752,32 @@ body.popup-open {
   </div>
 </div>
 <script>
+
 // LATEST GOOGLE APPS SCRIPT URL
 const portalURL =
 "https://script.google.com/macros/s/AKfycbwndXO59TcQ4ddfK84CYa5Uvfjb0jN1CdCLtzA8UK3W2d93S5No_edmpj81MDq-E9w9/exec";
+
+// OPEN PORTAL DIRECTLY - MOBILE AND DESKTOP
 function openPortal() {
-  const popup = document.getElementById("portalPopup");
-  const frame = document.getElementById("portalFrame");
-  const loading = document.getElementById("portalLoading");
-  popup.classList.add("active");
-  document.body.classList.add("popup-open");
-  if (!frame.getAttribute("src")) {
-    loading.style.display = "flex";
-    frame.src = portalURL;
+  const newTab = window.open(portalURL, "_blank");
+
+  if (!newTab) {
+    // Fallback if the browser blocks the new tab
+    window.location.href = portalURL;
   }
+}
+
+// CLOSE OLD POPUP IF STILL PRESENT
+function closePortal() {
+  const popup = document.getElementById("portalPopup");
+
+  if (popup) {
+    popup.classList.remove("active");
+  }
+
+  document.body.classList.remove("popup-open");
+}
+
 }
 function closePortal() {
   document.getElementById("portalPopup")
