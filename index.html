@@ -2695,30 +2695,57 @@ if(document.readyState==="loading"){
 }
 })();
 </script>
+
+
 <!-- GLOBAL LEARNING HUB AI HELP DESK -->
 <script src="./ai-helpdesk.js" defer></script>
+
 <!-- GLOBAL LEARNING HUB PWA SERVICE WORKER: SINGLE REGISTRATION -->
 <script>
-(function(){
-"use strict";
-if(!("serviceWorker" in navigator))return;
-window.addEventListener("load",function(){
-  if(window.__GLH_SERVICE_WORKER_STARTED)return;
-  window.__GLH_SERVICE_WORKER_STARTED=true;
-  navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
-    .then(registration=>{
+(function () {
+  "use strict";
+
+  if (!("serviceWorker" in navigator)) {
+    console.warn("Service Workers are not supported in this browser.");
+    return;
+  }
+
+  window.addEventListener("load", function () {
+
+    // Prevent duplicate registration
+    if (window.__GLH_SERVICE_WORKER_STARTED) {
+      return;
+    }
+
+    window.__GLH_SERVICE_WORKER_STARTED = true;
+
+    navigator.serviceWorker.register("./service-worker.js", {
+      scope: "./"
+    })
+    .then(function (registration) {
+
       console.log(
         "Global Learning Hub PWA successfully registered:",
         registration.scope
       );
+
     })
-    .catch(error=>{
-      console.error("Global Learning Hub PWA registration failed:",error);
-      window.__GLH_SERVICE_WORKER_STARTED=false;
+    .catch(function (error) {
+
+      console.error(
+        "Global Learning Hub PWA registration failed:",
+        error
+      );
+
+      window.__GLH_SERVICE_WORKER_STARTED = false;
+
     });
-},{once:true});
+
+  }, { once: true });
+
 })();
 </script>
+
 <!-- GLOBAL LEARNING HUB DYNAMIC 3D IMAGE SYSTEM -->
 <link rel="stylesheet" href="./glh-dynamic-images.css">
 <script src="./glh-dynamic-images.js"></script>
