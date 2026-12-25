@@ -110,20 +110,21 @@
       box-shadow: 0 12px 25px rgba(23,105,232,.35);
     }
 
-    /* Responsive full-screen portal popup */
+    /* Responsive full-screen portal popup: desktop, tablet and mobile */
     .popup {
       display: none;
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100%;
-      height: 100vh;
-      height: 100dvh;
-      max-width: 100vw;
-      max-height: 100dvh;
+      height: 100vh;              /* fallback for older browsers */
+      height: 100svh;              /* stable mobile viewport */
+      height: var(--portal-vh, 100dvh);
+      max-width: 100%;
+      max-height: var(--portal-vh, 100dvh);
       z-index: 99999;
       background: #fff;
       overflow: hidden;
+      overscroll-behavior: contain;
     }
 
     .popup.active {
@@ -133,28 +134,31 @@
 
     .popup-header {
       flex: 0 0 auto;
-      min-height: 60px;
-      padding: 9px 16px;
-      padding-top: max(9px, env(safe-area-inset-top));
+      min-height: 54px;
+      padding: 8px 14px;
+      padding-top: max(8px, env(safe-area-inset-top));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
       background: linear-gradient(120deg, #101b50, #1769e8, #7042e8);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .popup-header h3 {
       min-width: 0;
-      font-size: 18px;
-      line-height: 1.3;
+      margin: 0;
+      font-size: clamp(14px, 2.2vw, 18px);
+      line-height: 1.25;
       overflow-wrap: anywhere;
     }
 
     .popup-actions {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       flex: 0 0 auto;
     }
 
@@ -166,6 +170,7 @@
       border-radius: 50%;
       width: 42px;
       height: 42px;
+      min-width: 42px;
       min-height: 42px;
       display: inline-flex;
       justify-content: center;
@@ -174,18 +179,21 @@
       font-size: 28px;
       line-height: 1;
       flex: 0 0 auto;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .close-btn:hover { background: rgba(255,255,255,.32); }
 
     .popup-content {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       min-width: 0;
       min-height: 0;
       width: 100%;
+      height: 0;
       position: relative;
       overflow: hidden;
       background: #fff;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     .popup-content iframe {
@@ -194,9 +202,11 @@
       display: block;
       width: 100%;
       height: 100%;
-      min-width: 0;
-      min-height: 0;
+      min-width: 100%;
+      min-height: 100%;
       border: 0;
+      margin: 0;
+      padding: 0;
       background: #fff;
     }
 
@@ -215,6 +225,38 @@
 
     body.popup-open {
       overflow: hidden;
+      position: fixed;
+      width: 100%;
+      inset-inline: 0;
+    }
+
+    @media (max-width: 768px) {
+      .popup-header {
+        min-height: 48px;
+        gap: 6px;
+        padding: 5px 8px;
+        padding-top: max(5px, env(safe-area-inset-top));
+      }
+      .popup-header h3 { font-size: 14px; }
+      .close-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+      }
+      .popup-content { width: 100%; }
+    }
+
+    @media (max-width: 360px) {
+      .popup-header { padding-left: 6px; padding-right: 6px; }
+      .popup-header h3 { font-size: 12px; }
+      .close-btn {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        font-size: 24px;
+      }
     }
 
     /* Student photo showcase */
@@ -512,12 +554,36 @@
     <div class="loading" id="portalLoading">
       Loading online portal...
     </div>
-    <iframe id="portalFrame" title="Global Learning Hub Online Portal" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin">
+    <iframe id="portalFrame" title="Global Learning Hub Online Portal" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin">
     </iframe>
   </div>
 </div>
 <script>
 "use strict";
+
+/*
+ * Keep the popup matched to the visible browser viewport.
+ * visualViewport handles mobile browser bars and orientation changes.
+ */
+function updatePortalViewport() {
+  const viewportHeight = window.visualViewport
+    ? window.visualViewport.height
+    : window.innerHeight;
+  document.documentElement.style.setProperty(
+    "--portal-vh",
+    Math.max(1, Math.round(viewportHeight)) + "px"
+  );
+}
+
+updatePortalViewport();
+window.addEventListener("resize", updatePortalViewport, { passive: true });
+window.addEventListener("orientationchange", function () {
+  window.setTimeout(updatePortalViewport, 150);
+}, { passive: true });
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", updatePortalViewport, { passive: true });
+}
 
 // Published Google Apps Script web-app URL.
 const portalURL = "https://script.google.com/macros/s/AKfycbwndXO59TcQ4ddfK84CYa5Uvfjb0jN1CdCLtzA8UK3W2d93S5No_edmpj81MDq-E9w9/exec";
@@ -532,6 +598,7 @@ function openPortal() {
     return;
   }
 
+  updatePortalViewport();
   loading.style.display = "flex";
   popup.classList.add("active");
   document.body.classList.add("popup-open");
