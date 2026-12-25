@@ -1,4 +1,4 @@
- 
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,8 +116,11 @@
       position: fixed;
       inset: 0;
       width: 100%;
+      height: 100%;
       height: 100vh;
       height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
       z-index: 99999;
       background: #fff;
       overflow: hidden;
@@ -132,6 +135,7 @@
       flex: 0 0 auto;
       min-height: 60px;
       padding: 9px 16px;
+      padding-top: max(9px, env(safe-area-inset-top));
       background: linear-gradient(120deg, #101b50, #1769e8, #7042e8);
       color: #fff;
       display: flex;
@@ -144,6 +148,7 @@
       min-width: 0;
       font-size: 18px;
       line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
     .popup-actions {
@@ -153,37 +158,29 @@
       flex: 0 0 auto;
     }
 
-    .open-new-tab,
     .close-btn {
       border: 0;
       color: #fff;
       cursor: pointer;
-      text-decoration: none;
       background: rgba(255,255,255,.18);
-      border-radius: 10px;
-      min-height: 40px;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      min-height: 42px;
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      padding: 8px 13px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .close-btn {
-      width: 42px;
-      height: 42px;
       padding: 0;
       font-size: 28px;
-      border-radius: 50%;
       line-height: 1;
+      flex: 0 0 auto;
     }
 
-    .open-new-tab:hover,
     .close-btn:hover { background: rgba(255,255,255,.32); }
 
     .popup-content {
-      flex: 1 1 auto;
+      flex: 1 1 0;
+      min-width: 0;
       min-height: 0;
       width: 100%;
       position: relative;
@@ -197,6 +194,7 @@
       display: block;
       width: 100%;
       height: 100%;
+      min-width: 0;
       min-height: 0;
       border: 0;
       background: #fff;
@@ -217,7 +215,6 @@
 
     body.popup-open {
       overflow: hidden;
-      touch-action: none;
     }
 
     /* Student photo showcase */
@@ -366,7 +363,6 @@
       .register-btn { width: 100%; }
       .popup-header { min-height: 54px; padding: 7px 9px; }
       .popup-header h3 { font-size: 14px; }
-      .open-new-tab { font-size: 12px; padding: 7px 9px; }
       .close-btn { width: 38px; height: 38px; min-height: 38px; }
       .student-flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .student-flip-card:nth-child(5) {
@@ -378,9 +374,21 @@
     }
 
     @media (max-width: 360px) {
+      .popup-header { gap: 6px; padding-left: 8px; padding-right: 8px; }
       .popup-header h3 { font-size: 12px; }
-      .open-new-tab { padding: 6px; font-size: 11px; }
       .popup-actions { gap: 5px; }
+    }
+
+    @media (max-width: 600px) {
+      .popup {
+        width: 100vw;
+        max-width: 100vw;
+      }
+      .popup-content,
+      .popup-content iframe {
+        width: 100%;
+        max-width: 100%;
+      }
     }
   </style>
 </head>
@@ -497,7 +505,6 @@
   <div class="popup-header">
     <h3>🌐 Global Learning Hub | Online Portal</h3>
     <div class="popup-actions">
-      <a class="open-new-tab" href="https://script.google.com/macros/s/AKfycbwndXO59TcQ4ddfK84CYa5Uvfjb0jN1CdCLtzA8UK3W2d93S5No_edmpj81MDq-E9w9/exec" target="_blank" rel="noopener">Open in new tab ↗</a>
       <button type="button" class="close-btn" onclick="closePortal()" aria-label="Close portal">×</button>
     </div>
   </div>
@@ -521,8 +528,7 @@ function openPortal() {
   const loading = document.getElementById("portalLoading");
 
   if (!popup || !frame || !loading) {
-    // Keep a working route if the popup markup is unavailable.
-    window.open(portalURL, "_blank", "noopener");
+    console.error("The online portal popup could not be found. Check the portalPopup, portalFrame and portalLoading elements.");
     return;
   }
 
