@@ -1510,11 +1510,16 @@ footer{
 </style>
 
 <style id="GLH_HOME_TITLE_FALL_ANIMATION">
-/* Isolated animation: only the existing header brand title is affected. */
+/* Uniform, isolated animation for the Global Learning Hub header title only. */
 .logo .glh-falling-title{
   display:inline-flex;
   align-items:center;
+  justify-content:flex-start;
   white-space:nowrap;
+  color:#172554;
+  font-size:19px;
+  font-weight:900;
+  line-height:1.2;
   transform-origin:center center;
   animation:glhTitleZoomOut 6.8s ease-in-out infinite;
   will-change:transform,opacity;
@@ -1527,24 +1532,25 @@ footer{
   animation:glhTitleLetterFall 6.8s cubic-bezier(.2,.75,.25,1) infinite;
   will-change:transform,opacity;
 }
-.logo .glh-title-letter:nth-of-type(1){animation-delay:0s}
-.logo .glh-title-letter:nth-of-type(2){animation-delay:.075s}
-.logo .glh-title-letter:nth-of-type(3){animation-delay:.15s}
-.logo .glh-title-letter:nth-of-type(4){animation-delay:.225s}
-.logo .glh-title-letter:nth-of-type(5){animation-delay:.30s}
-.logo .glh-title-letter:nth-of-type(6){animation-delay:.375s}
-.logo .glh-title-letter:nth-of-type(7){animation-delay:.45s}
-.logo .glh-title-letter:nth-of-type(8){animation-delay:.525s}
-.logo .glh-title-letter:nth-of-type(9){animation-delay:.60s}
-.logo .glh-title-letter:nth-of-type(10){animation-delay:.675s}
-.logo .glh-title-letter:nth-of-type(11){animation-delay:.75s}
-.logo .glh-title-letter:nth-of-type(12){animation-delay:.825s}
-.logo .glh-title-letter:nth-of-type(13){animation-delay:.90s}
-.logo .glh-title-letter:nth-of-type(14){animation-delay:.975s}
-.logo .glh-title-letter:nth-of-type(15){animation-delay:1.05s}
-.logo .glh-title-letter:nth-of-type(16){animation-delay:1.125s}
-.logo .glh-title-letter:nth-of-type(17){animation-delay:1.20s}
-.logo .glh-title-space{display:inline-block;width:.28em}
+/* Stagger each visible letter evenly; spaces occupy child positions 7 and 16. */
+.logo .glh-title-letter:nth-child(1){animation-delay:0s}
+.logo .glh-title-letter:nth-child(2){animation-delay:.075s}
+.logo .glh-title-letter:nth-child(3){animation-delay:.15s}
+.logo .glh-title-letter:nth-child(4){animation-delay:.225s}
+.logo .glh-title-letter:nth-child(5){animation-delay:.30s}
+.logo .glh-title-letter:nth-child(6){animation-delay:.375s}
+.logo .glh-title-letter:nth-child(8){animation-delay:.45s}
+.logo .glh-title-letter:nth-child(9){animation-delay:.525s}
+.logo .glh-title-letter:nth-child(10){animation-delay:.60s}
+.logo .glh-title-letter:nth-child(11){animation-delay:.675s}
+.logo .glh-title-letter:nth-child(12){animation-delay:.75s}
+.logo .glh-title-letter:nth-child(13){animation-delay:.825s}
+.logo .glh-title-letter:nth-child(14){animation-delay:.90s}
+.logo .glh-title-letter:nth-child(15){animation-delay:.975s}
+.logo .glh-title-letter:nth-child(17){animation-delay:1.05s}
+.logo .glh-title-letter:nth-child(18){animation-delay:1.125s}
+.logo .glh-title-letter:nth-child(19){animation-delay:1.20s}
+.logo .glh-title-space{display:inline-block;width:.28em;flex:0 0 .28em}
 @keyframes glhTitleLetterFall{
   0%,2%{opacity:0;transform:translate3d(0,-75px,0) rotateX(75deg)}
   8%,15%{opacity:1;transform:translate3d(0,0,0) rotateX(0deg)}
@@ -1557,7 +1563,9 @@ footer{
 }
 @media(prefers-reduced-motion:reduce){
   .logo .glh-falling-title,.logo .glh-title-letter{
-    animation:none!important;opacity:1!important;transform:none!important
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important
   }
 }
 </style>
